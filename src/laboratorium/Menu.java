@@ -56,13 +56,15 @@ public class Menu extends javax.swing.JFrame {
         execute();
         applyAccess();
         
-        ImageIcon logo = new ImageIcon(getClass().getResource("/img/logo_lab.png"));
-        ImageIcon Nama_lab = new ImageIcon(getClass().getResource("/img/logotulisan.png"));
-        ImageIcon Logo_pn = new ImageIcon(getClass().getResource("/img/pn_utama.jpg"));
+        ImageIcon logo = new ImageIcon(getClass().getResource("/Img/logo_lab.png"));
+        ImageIcon Nama_lab = new ImageIcon(getClass().getResource("/Img/logotulisan.png"));
+        ImageIcon Logo_pn = new ImageIcon(getClass().getResource("/Img/pn_utama.jpg"));
         
         Logo.setIcon(logo);
         nama_lab.setIcon(Nama_lab);
     }
+
+    
      private void showDateTime() {
         Timer timer = new Timer(200, new ActionListener() {
         int i = 0;
@@ -230,7 +232,13 @@ public class Menu extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
+public static void main(String[] args) {
+    new Menu("petugas").setVisible(true);  
+}
 
+Menu() {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel Logo;
     private javax.swing.JPanel jPanel1;
@@ -246,20 +254,20 @@ public class Menu extends javax.swing.JFrame {
     // End of variables declaration//GEN-END:variables
 
     private void execute() {
-        ImageIcon iconMaster = new ImageIcon(getClass().getResource("/img/Master.png"));
-        ImageIcon iconTransaksi = new ImageIcon(getClass().getResource("/img/transaction.png"));
-        ImageIcon iconReport = new ImageIcon(getClass().getResource("/img/laporan.png"));
-        ImageIcon iconDokter = new ImageIcon(getClass().getResource("/img/ms_doctor.png"));
-        ImageIcon iconPasien = new ImageIcon(getClass().getResource("/img/ms_pasien.png"));
-        ImageIcon iconLayanan = new ImageIcon(getClass().getResource("/img/ms_layanan.png"));
-        ImageIcon iconPendaftaran = new ImageIcon(getClass().getResource("/img/tr_Pedaftaran.png"));
-        ImageIcon iconHasil = new ImageIcon(getClass().getResource("/img/tr_hasil.png"));
-        ImageIcon iconPembayaran = new ImageIcon(getClass().getResource("/img/tr_pembayaran.png"));
-        ImageIcon iconLpPriksa = new ImageIcon(getClass().getResource("/img/lp_Pemeriksaan.png"));
-        ImageIcon iconLpKinerja = new ImageIcon(getClass().getResource("/img/lp_Hasil.png"));
-        ImageIcon iconLpKeuangan = new ImageIcon(getClass().getResource("/img/lp_keuangan.png"));
-        ImageIcon iconLphasil = new ImageIcon(getClass().getResource("/img/lp_Hasil.png"));
-        ImageIcon Logo_pn = new ImageIcon(getClass().getResource("/img/pn_utama.jpg"));
+        ImageIcon iconMaster = new ImageIcon(getClass().getResource("/Img/Master.png"));
+        ImageIcon iconTransaksi = new ImageIcon(getClass().getResource("/Img/transaction.png"));
+        ImageIcon iconReport = new ImageIcon(getClass().getResource("/Img/laporan.png"));
+        ImageIcon iconDokter = new ImageIcon(getClass().getResource("/Img/ms_doctor.png"));
+        ImageIcon iconPasien = new ImageIcon(getClass().getResource("/Img/ms_pasien.png"));
+        ImageIcon iconLayanan = new ImageIcon(getClass().getResource("/Img/ms_layanan.png"));
+        ImageIcon iconPendaftaran = new ImageIcon(getClass().getResource("/Img/tr_Pedaftaran.png"));
+        ImageIcon iconHasil = new ImageIcon(getClass().getResource("/Img/tr_hasil.png"));
+        ImageIcon iconPembayaran = new ImageIcon(getClass().getResource("/Img/tr_pembayaran.png"));
+        ImageIcon iconLpPriksa = new ImageIcon(getClass().getResource("/Img/lp_Pemeriksaan.png"));
+        ImageIcon iconLpKinerja = new ImageIcon(getClass().getResource("/Img/lp_Hasil.png"));
+        ImageIcon iconLpKeuangan = new ImageIcon(getClass().getResource("/Img/lp_keuangan.png"));
+        ImageIcon iconLphasil = new ImageIcon(getClass().getResource("/Img/lp_Hasil.png"));
+        ImageIcon Logo_pn = new ImageIcon(getClass().getResource("/Img/pn_utama.jpg"));
         
         masDokter = new Item_menu(null, true, iconDokter, "Dokter", new ActionListener() {
             @Override
