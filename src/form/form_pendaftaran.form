@@ -290,7 +290,7 @@
                               <Group type="103" groupAlignment="2" attributes="0">
                                   <Component id="jLabel5" alignment="2" min="-2" max="-2" attributes="0"/>
                                   <Component id="Layanan" alignment="2" min="-2" pref="28" max="-2" attributes="0"/>
-                                  <Component id="bt_layanan" alignment="1" min="-2" pref="28" max="-2" attributes="0"/>
+                                  <Component id="bt_layanan" alignment="1" pref="38" max="32767" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" pref="55" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
