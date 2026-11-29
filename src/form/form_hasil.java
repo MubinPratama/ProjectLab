@@ -218,73 +218,79 @@ private void loadLayanan() {
         TabHasil = new javax.swing.JTabbedPane();
         URINE = new javax.swing.JPanel();
         jPanel10 = new javax.swing.JPanel();
-        jLabel327 = new javax.swing.JLabel();
-        jLabel328 = new javax.swing.JLabel();
-        jLabel329 = new javax.swing.JLabel();
+        h1_urine = new javax.swing.JLabel();
+        h2_pemeriksaan = new javax.swing.JLabel();
+        h2_hasil = new javax.swing.JLabel();
+        h2_permeriksaan2 = new javax.swing.JLabel();
+        h2_hasil2 = new javax.swing.JLabel();
         jLabel330 = new javax.swing.JLabel();
+        cmbWarna = new javax.swing.JComboBox<>();
         jLabel331 = new javax.swing.JLabel();
+        cmbKejernihan = new javax.swing.JComboBox<>();
         jLabel332 = new javax.swing.JLabel();
+        cmbBeratJenis = new javax.swing.JComboBox<>();
         jLabel333 = new javax.swing.JLabel();
+        cmbReaksi = new javax.swing.JComboBox<>();
         jLabel334 = new javax.swing.JLabel();
+        cmbProtein = new javax.swing.JComboBox<>();
         jLabel335 = new javax.swing.JLabel();
+        pos_PE = new javax.swing.JRadioButton();
+        neg_PE = new javax.swing.JRadioButton();
         jLabel336 = new javax.swing.JLabel();
+        pos_PBJ = new javax.swing.JRadioButton();
+        neg_PBJ = new javax.swing.JRadioButton();
         jLabel337 = new javax.swing.JLabel();
+        cmbReduksi = new javax.swing.JComboBox<>();
         jLabel338 = new javax.swing.JLabel();
         jLabel339 = new javax.swing.JLabel();
-        jLabel340 = new javax.swing.JLabel();
-        jLabel341 = new javax.swing.JLabel();
-        cmbWarna = new javax.swing.JComboBox<>();
-        cmbKejernihan = new javax.swing.JComboBox<>();
-        cmbBeratJenis = new javax.swing.JComboBox<>();
-        cmbReaksi = new javax.swing.JComboBox<>();
-        cmbProtein = new javax.swing.JComboBox<>();
-        neg_PE = new javax.swing.JRadioButton();
-        pos_PE = new javax.swing.JRadioButton();
-        neg_PBJ = new javax.swing.JRadioButton();
-        pos_PBJ = new javax.swing.JRadioButton();
-        cmbReduksi = new javax.swing.JComboBox<>();
         neg_BK = new javax.swing.JRadioButton();
         pos_BK = new javax.swing.JRadioButton();
+        jLabel340 = new javax.swing.JLabel();
         pos_DS = new javax.swing.JRadioButton();
         neg_DS = new javax.swing.JRadioButton();
+        jLabel341 = new javax.swing.JLabel();
         neg_TK = new javax.swing.JRadioButton();
         pos_TK = new javax.swing.JRadioButton();
         jLabel342 = new javax.swing.JLabel();
         jLabel343 = new javax.swing.JLabel();
         jLabel344 = new javax.swing.JLabel();
         jLabel345 = new javax.swing.JLabel();
-        jLabel346 = new javax.swing.JLabel();
-        jLabel347 = new javax.swing.JLabel();
         jLabel348 = new javax.swing.JLabel();
-        jLabel349 = new javax.swing.JLabel();
-        jLabel350 = new javax.swing.JLabel();
-        jLabel351 = new javax.swing.JLabel();
-        jLabel352 = new javax.swing.JLabel();
-        jLabel353 = new javax.swing.JLabel();
-        jLabel354 = new javax.swing.JLabel();
-        jLabel355 = new javax.swing.JLabel();
-        jLabel356 = new javax.swing.JLabel();
-        jLabel357 = new javax.swing.JLabel();
         cmbSendimenEritrosit = new javax.swing.JComboBox<>();
+        jLabel349 = new javax.swing.JLabel();
         cmbLekosit = new javax.swing.JComboBox<>();
+        jLabel350 = new javax.swing.JLabel();
         neg_S = new javax.swing.JRadioButton();
         pos_S = new javax.swing.JRadioButton();
+        jLabel351 = new javax.swing.JLabel();
         cmbEpitel = new javax.swing.JComboBox<>();
+        jLabel352 = new javax.swing.JLabel();
         cmbKristal = new javax.swing.JComboBox<>();
         cmbKristal2 = new javax.swing.JComboBox<>();
+        jLabel353 = new javax.swing.JLabel();
         cmbBakteri = new javax.swing.JComboBox<>();
+        jLabel354 = new javax.swing.JLabel();
         cmbBilirubin = new javax.swing.JComboBox<>();
+        jLabel355 = new javax.swing.JLabel();
         cmbUrobilinogen = new javax.swing.JComboBox<>();
+        jLabel356 = new javax.swing.JLabel();
         cmbUrobilin = new javax.swing.JComboBox<>();
+        jLabel357 = new javax.swing.JLabel();
         cmbNitrit = new javax.swing.JComboBox<>();
         jLabel4 = new javax.swing.JLabel();
         sv_urine = new javax.swing.JButton();
         cn_urine = new javax.swing.JButton();
         HEMATOLOGI = new javax.swing.JPanel();
         jPanel7 = new javax.swing.JPanel();
-        jLabel181 = new javax.swing.JLabel();
+        h1_hematologi = new javax.swing.JLabel();
         jLabel182 = new javax.swing.JLabel();
+        jLabel197 = new javax.swing.JLabel();
+        jLabel198 = new javax.swing.JLabel();
+        jLabel213 = new javax.swing.JLabel();
+        jLabel215 = new javax.swing.JLabel();
+        jLabel216 = new javax.swing.JLabel();
         jLabel183 = new javax.swing.JLabel();
+        jLabel199 = new javax.swing.JLabel();
         jLabel184 = new javax.swing.JLabel();
         jLabel185 = new javax.swing.JLabel();
         jLabel186 = new javax.swing.JLabel();
@@ -298,10 +304,6 @@ private void loadLayanan() {
         jLabel194 = new javax.swing.JLabel();
         jLabel195 = new javax.swing.JLabel();
         jLabel196 = new javax.swing.JLabel();
-        jLabel197 = new javax.swing.JLabel();
-        txtHemoglobin = new javax.swing.JTextField();
-        jLabel198 = new javax.swing.JLabel();
-        jLabel199 = new javax.swing.JLabel();
         jLabel200 = new javax.swing.JLabel();
         jLabel201 = new javax.swing.JLabel();
         jLabel202 = new javax.swing.JLabel();
@@ -315,11 +317,7 @@ private void loadLayanan() {
         jLabel210 = new javax.swing.JLabel();
         jLabel211 = new javax.swing.JLabel();
         jLabel212 = new javax.swing.JLabel();
-        jLabel213 = new javax.swing.JLabel();
         jLabel214 = new javax.swing.JLabel();
-        jLabel215 = new javax.swing.JLabel();
-        txtLED = new javax.swing.JTextField();
-        jLabel216 = new javax.swing.JLabel();
         jLabel217 = new javax.swing.JLabel();
         jLabel218 = new javax.swing.JLabel();
         jLabel219 = new javax.swing.JLabel();
@@ -338,6 +336,8 @@ private void loadLayanan() {
         jLabel234 = new javax.swing.JLabel();
         jLabel236 = new javax.swing.JLabel();
         jLabel238 = new javax.swing.JLabel();
+        txtLED = new javax.swing.JTextField();
+        txtHemoglobin = new javax.swing.JTextField();
         txtHematokrit = new javax.swing.JTextField();
         txtEritrosit = new javax.swing.JTextField();
         txtVER_MCH = new javax.swing.JTextField();
@@ -764,20 +764,30 @@ private void loadLayanan() {
 
         jPanel10.setBackground(new java.awt.Color(255, 255, 255));
 
-        jLabel327.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel327.setFont(new java.awt.Font("Georgia", 1, 24)); // NOI18N
-        jLabel327.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel327.setText("PEMERIKSAAN URINE");
+        h1_urine.setBackground(new java.awt.Color(255, 255, 255));
+        h1_urine.setFont(new java.awt.Font("Georgia", 1, 24)); // NOI18N
+        h1_urine.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        h1_urine.setText("PEMERIKSAAN URINE");
 
-        jLabel328.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel328.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
-        jLabel328.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel328.setText("PEMERIKSAAN");
+        h2_pemeriksaan.setBackground(new java.awt.Color(255, 255, 255));
+        h2_pemeriksaan.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        h2_pemeriksaan.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        h2_pemeriksaan.setText("PEMERIKSAAN");
 
-        jLabel329.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel329.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
-        jLabel329.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel329.setText("HASIL");
+        h2_hasil.setBackground(new java.awt.Color(255, 255, 255));
+        h2_hasil.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        h2_hasil.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        h2_hasil.setText("HASIL");
+
+        h2_permeriksaan2.setBackground(new java.awt.Color(255, 255, 255));
+        h2_permeriksaan2.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        h2_permeriksaan2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        h2_permeriksaan2.setText("PEMERIKSAAN");
+
+        h2_hasil2.setBackground(new java.awt.Color(255, 255, 255));
+        h2_hasil2.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        h2_hasil2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        h2_hasil2.setText("HASIL");
 
         jLabel330.setBackground(new java.awt.Color(255, 255, 255));
         jLabel330.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
@@ -786,12 +796,18 @@ private void loadLayanan() {
         jLabel330.setFocusable(false);
         jLabel330.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
 
+        cmbWarna.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cmbWarna.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "Kuning Muda", "Kuning Tua" }));
+
         jLabel331.setBackground(new java.awt.Color(255, 255, 255));
         jLabel331.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         jLabel331.setText("Kerjernihan");
         jLabel331.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         jLabel331.setFocusable(false);
         jLabel331.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        cmbKejernihan.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cmbKejernihan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "Jernih", "Agak Keruh", "Keruh" }));
 
         jLabel332.setBackground(new java.awt.Color(255, 255, 255));
         jLabel332.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
@@ -800,12 +816,18 @@ private void loadLayanan() {
         jLabel332.setFocusable(false);
         jLabel332.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
 
+        cmbBeratJenis.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cmbBeratJenis.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "1.005", "1.010", "1.015", "1.020", "1.025", "1.030" }));
+
         jLabel333.setBackground(new java.awt.Color(255, 255, 255));
         jLabel333.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         jLabel333.setText("Reaksi");
         jLabel333.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         jLabel333.setFocusable(false);
         jLabel333.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        cmbReaksi.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cmbReaksi.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "5.0", "5.5", "6.0", "6.5", "7.0", "7.5", "8.0" }));
 
         jLabel334.setBackground(new java.awt.Color(255, 255, 255));
         jLabel334.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
@@ -814,12 +836,25 @@ private void loadLayanan() {
         jLabel334.setFocusable(false);
         jLabel334.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
 
+        cmbProtein.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cmbProtein.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]/Positif 1", "[++]/Positif 2", "[+++]/Positfi3", "[++++]/Positif 4" }));
+
         jLabel335.setBackground(new java.awt.Color(255, 255, 255));
         jLabel335.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         jLabel335.setText("Protein Esbach");
         jLabel335.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         jLabel335.setFocusable(false);
         jLabel335.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        pos_PE.setBackground(new java.awt.Color(255, 255, 255));
+        groupEsbach.add(pos_PE);
+        pos_PE.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        pos_PE.setText("Positive");
+
+        neg_PE.setBackground(new java.awt.Color(255, 255, 255));
+        groupEsbach.add(neg_PE);
+        neg_PE.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        neg_PE.setText("Negative");
 
         jLabel336.setBackground(new java.awt.Color(255, 255, 255));
         jLabel336.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
@@ -828,12 +863,25 @@ private void loadLayanan() {
         jLabel336.setFocusable(false);
         jLabel336.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
 
+        pos_PBJ.setBackground(new java.awt.Color(255, 255, 255));
+        groupBenceJones.add(pos_PBJ);
+        pos_PBJ.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        pos_PBJ.setText("Positive");
+
+        neg_PBJ.setBackground(new java.awt.Color(255, 255, 255));
+        groupBenceJones.add(neg_PBJ);
+        neg_PBJ.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        neg_PBJ.setText("Negative");
+
         jLabel337.setBackground(new java.awt.Color(255, 255, 255));
         jLabel337.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         jLabel337.setText("Reduksi");
         jLabel337.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         jLabel337.setFocusable(false);
         jLabel337.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        cmbReduksi.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cmbReduksi.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]/Positif 1", "[++]/Positif 2", "[+++]/Positfi3", "[++++]/Positif 4" }));
 
         jLabel338.setBackground(new java.awt.Color(255, 255, 255));
         jLabel338.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
@@ -849,58 +897,6 @@ private void loadLayanan() {
         jLabel339.setFocusable(false);
         jLabel339.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
 
-        jLabel340.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel340.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel340.setText("Darah Samar");
-        jLabel340.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        jLabel340.setFocusable(false);
-        jLabel340.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
-
-        jLabel341.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel341.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel341.setText("Tes Kehamilan");
-        jLabel341.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        jLabel341.setFocusable(false);
-        jLabel341.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
-
-        cmbWarna.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        cmbWarna.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "Kuning Muda", "Kuning Tua" }));
-
-        cmbKejernihan.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        cmbKejernihan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "Jernih", "Agak Keruh", "Keruh" }));
-
-        cmbBeratJenis.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        cmbBeratJenis.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "1.005", "1.010", "1.015", "1.020", "1.025", "1.030" }));
-
-        cmbReaksi.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        cmbReaksi.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "5.0", "5.5", "6.0", "6.5", "7.0", "7.5", "8.0" }));
-
-        cmbProtein.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        cmbProtein.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]/Positif 1", "[++]/Positif 2", "[+++]/Positfi3", "[++++]/Positif 4" }));
-
-        neg_PE.setBackground(new java.awt.Color(255, 255, 255));
-        groupEsbach.add(neg_PE);
-        neg_PE.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        neg_PE.setText("Negative");
-
-        pos_PE.setBackground(new java.awt.Color(255, 255, 255));
-        groupEsbach.add(pos_PE);
-        pos_PE.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        pos_PE.setText("Positive");
-
-        neg_PBJ.setBackground(new java.awt.Color(255, 255, 255));
-        groupBenceJones.add(neg_PBJ);
-        neg_PBJ.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        neg_PBJ.setText("Negative");
-
-        pos_PBJ.setBackground(new java.awt.Color(255, 255, 255));
-        groupBenceJones.add(pos_PBJ);
-        pos_PBJ.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        pos_PBJ.setText("Positive");
-
-        cmbReduksi.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        cmbReduksi.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]/Positif 1", "[++]/Positif 2", "[+++]/Positfi3", "[++++]/Positif 4" }));
-
         neg_BK.setBackground(new java.awt.Color(255, 255, 255));
         groupBendaKeton.add(neg_BK);
         neg_BK.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
@@ -911,6 +907,13 @@ private void loadLayanan() {
         pos_BK.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         pos_BK.setText("Positive");
 
+        jLabel340.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel340.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel340.setText("Darah Samar");
+        jLabel340.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel340.setFocusable(false);
+        jLabel340.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
         pos_DS.setBackground(new java.awt.Color(255, 255, 255));
         groupDarahSamar.add(pos_DS);
         pos_DS.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
@@ -920,6 +923,13 @@ private void loadLayanan() {
         groupDarahSamar.add(neg_DS);
         neg_DS.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         neg_DS.setText("Negative");
+
+        jLabel341.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel341.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel341.setText("Tes Kehamilan");
+        jLabel341.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel341.setFocusable(false);
+        jLabel341.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
 
         neg_TK.setBackground(new java.awt.Color(255, 255, 255));
         groupTesKehamilan.add(neg_TK);
@@ -947,22 +957,15 @@ private void loadLayanan() {
         jLabel345.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         jLabel345.setText("22.00");
 
-        jLabel346.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel346.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
-        jLabel346.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel346.setText("PEMERIKSAAN");
-
-        jLabel347.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel347.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
-        jLabel347.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel347.setText("HASIL");
-
         jLabel348.setBackground(new java.awt.Color(255, 255, 255));
         jLabel348.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         jLabel348.setText("Sendimen Eritrosit");
         jLabel348.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         jLabel348.setFocusable(false);
         jLabel348.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        cmbSendimenEritrosit.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cmbSendimenEritrosit.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "1-2", "2-3", "3-4", "4-5", "5-6", "6-7", "7-8", "8-9", "9-10", "Banyak - Penuh" }));
 
         jLabel349.setBackground(new java.awt.Color(255, 255, 255));
         jLabel349.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
@@ -971,67 +974,15 @@ private void loadLayanan() {
         jLabel349.setFocusable(false);
         jLabel349.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
 
+        cmbLekosit.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cmbLekosit.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "1-2", "2-3", "3-4", "4-5", "5-6", "6-7", "7-8", "8-9", "9-10", "Banyak - Penuh" }));
+
         jLabel350.setBackground(new java.awt.Color(255, 255, 255));
         jLabel350.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         jLabel350.setText("Silinder");
         jLabel350.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         jLabel350.setFocusable(false);
         jLabel350.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
-
-        jLabel351.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel351.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel351.setText("Epitel");
-        jLabel351.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        jLabel351.setFocusable(false);
-        jLabel351.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
-
-        jLabel352.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel352.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel352.setText("Kristal");
-        jLabel352.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        jLabel352.setFocusable(false);
-        jLabel352.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
-
-        jLabel353.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel353.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel353.setText("Bakteri");
-        jLabel353.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        jLabel353.setFocusable(false);
-        jLabel353.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
-
-        jLabel354.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel354.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel354.setText("Bilirubin");
-        jLabel354.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        jLabel354.setFocusable(false);
-        jLabel354.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
-
-        jLabel355.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel355.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel355.setText("Urobilinogen");
-        jLabel355.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        jLabel355.setFocusable(false);
-        jLabel355.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
-
-        jLabel356.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel356.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel356.setText("Urobilin");
-        jLabel356.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        jLabel356.setFocusable(false);
-        jLabel356.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
-
-        jLabel357.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel357.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel357.setText("Nitrit");
-        jLabel357.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        jLabel357.setFocusable(false);
-        jLabel357.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
-
-        cmbSendimenEritrosit.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        cmbSendimenEritrosit.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "1-2", "2-3", "3-4", "4-5", "5-6", "6-7", "7-8", "8-9", "9-10", "Banyak - Penuh" }));
-
-        cmbLekosit.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        cmbLekosit.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "1-2", "2-3", "3-4", "4-5", "5-6", "6-7", "7-8", "8-9", "9-10", "Banyak - Penuh" }));
 
         neg_S.setBackground(new java.awt.Color(255, 255, 255));
         groupSilinder.add(neg_S);
@@ -1043,8 +994,22 @@ private void loadLayanan() {
         pos_S.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         pos_S.setText("Positive");
 
+        jLabel351.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel351.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel351.setText("Epitel");
+        jLabel351.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel351.setFocusable(false);
+        jLabel351.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
         cmbEpitel.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         cmbEpitel.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]/Positif 1", "[++]/Positif 2", "[+++]/Positfi3", "[++++]/Positif 4" }));
+
+        jLabel352.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel352.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel352.setText("Kristal");
+        jLabel352.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel352.setFocusable(false);
+        jLabel352.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
 
         cmbKristal.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         cmbKristal.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "Urat Amorf", "Asam Urat", "Ca. Oxalat", "Tripel Postat" }));
@@ -1052,17 +1017,52 @@ private void loadLayanan() {
         cmbKristal2.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         cmbKristal2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]/Positif 1", "[++]/Positif 2", "[+++]/Positfi3", "[++++]/Positif 4" }));
 
+        jLabel353.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel353.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel353.setText("Bakteri");
+        jLabel353.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel353.setFocusable(false);
+        jLabel353.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
         cmbBakteri.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         cmbBakteri.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]/Positif 1", "[++]/Positif 2", "[+++]/Positfi3", "[++++]/Positif 4" }));
+
+        jLabel354.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel354.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel354.setText("Bilirubin");
+        jLabel354.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel354.setFocusable(false);
+        jLabel354.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
 
         cmbBilirubin.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         cmbBilirubin.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "", "[-]/Negative", "[+]/Positif 1", "[++]/Positif 2", "[+++]/Positfi3", "[++++]/Positif 4" }));
 
+        jLabel355.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel355.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel355.setText("Urobilinogen");
+        jLabel355.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel355.setFocusable(false);
+        jLabel355.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
         cmbUrobilinogen.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         cmbUrobilinogen.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "", "[-]/Negative", "[+]/Positif 1", "[++]/Positif 2", "[+++]/Positfi3", "[++++]/Positif 4" }));
 
+        jLabel356.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel356.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel356.setText("Urobilin");
+        jLabel356.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel356.setFocusable(false);
+        jLabel356.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
         cmbUrobilin.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         cmbUrobilin.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]/Positif 1", "[++]/Positif 2", "[+++]/Positfi3", "[++++]/Positif 4" }));
+
+        jLabel357.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel357.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel357.setText("Nitrit");
+        jLabel357.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel357.setFocusable(false);
+        jLabel357.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
 
         cmbNitrit.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         cmbNitrit.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]/Positif 1", "[++]/Positif 2", "[+++]/Positfi3", "[++++]/Positif 4" }));
@@ -1106,7 +1106,7 @@ private void loadLayanan() {
                             .addComponent(jLabel341, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel10Layout.createSequentialGroup()
                                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                    .addComponent(jLabel328, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(h2_pemeriksaan, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                     .addComponent(jLabel331, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                     .addComponent(jLabel332, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                     .addComponent(jLabel333, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -1119,7 +1119,7 @@ private void loadLayanan() {
                                     .addComponent(jLabel330, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGap(18, 18, 18)
                                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel329, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(h2_hasil, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addGroup(jPanel10Layout.createSequentialGroup()
                                         .addComponent(neg_PBJ)
                                         .addGap(18, 18, 18)
@@ -1156,7 +1156,7 @@ private void loadLayanan() {
                                         .addComponent(jLabel345)))))
                         .addGap(18, 18, Short.MAX_VALUE)
                         .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jLabel346, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(h2_permeriksaan2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(jLabel348, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(jLabel349, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(jLabel350, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -1169,7 +1169,7 @@ private void loadLayanan() {
                             .addComponent(jLabel357, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel347, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(h2_hasil2, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(cmbNitrit, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(cmbUrobilin, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(cmbUrobilinogen, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1192,23 +1192,23 @@ private void loadLayanan() {
                         .addGap(18, 18, 18)
                         .addComponent(cn_urine, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addComponent(jLabel327, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(h1_urine, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         jPanel10Layout.setVerticalGroup(
             jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel10Layout.createSequentialGroup()
                 .addGap(5, 5, 5)
-                .addComponent(jLabel327, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(h1_urine, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 4, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jLabel328, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jLabel329, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(h2_pemeriksaan, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(h2_hasil, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jLabel346, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jLabel347, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(h2_permeriksaan2, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(h2_hasil2, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -1313,21 +1313,51 @@ private void loadLayanan() {
         jPanel7.setBackground(java.awt.Color.white);
         jPanel7.setFont(new java.awt.Font("Times New Roman", 1, 24)); // NOI18N
 
-        jLabel181.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel181.setFont(new java.awt.Font("Georgia", 1, 18)); // NOI18N
-        jLabel181.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel181.setText("PEMERIKSAAN HEMATOLOGI");
-        jLabel181.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        h1_hematologi.setBackground(new java.awt.Color(255, 255, 255));
+        h1_hematologi.setFont(new java.awt.Font("Georgia", 1, 18)); // NOI18N
+        h1_hematologi.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        h1_hematologi.setText("PEMERIKSAAN HEMATOLOGI");
+        h1_hematologi.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
 
         jLabel182.setBackground(new java.awt.Color(255, 255, 255));
         jLabel182.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
         jLabel182.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel182.setText(" PEMERIKSAAN");
 
+        jLabel197.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel197.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel197.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel197.setText("HASIL");
+
+        jLabel198.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel198.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel198.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel198.setText(" NILAI NORMAL");
+
+        jLabel213.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel213.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel213.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel213.setText(" PEMERIKSAAN");
+
+        jLabel215.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel215.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel215.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel215.setText("HASIL");
+
+        jLabel216.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel216.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel216.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel216.setText(" NILAI NORMAL");
+
         jLabel183.setBackground(new java.awt.Color(255, 255, 255));
         jLabel183.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         jLabel183.setText("<html>&nbsp;&nbsp;Hemoglobin<br>&nbsp;&nbsp;(Foto Elektrik)</html>");
         jLabel183.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel199.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel199.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel199.setText("<html>13-16 (Laki)<br>12-14 (Perem) g/dl</html>");
+        jLabel199.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel184.setBackground(new java.awt.Color(255, 255, 255));
         jLabel184.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
@@ -1394,24 +1424,6 @@ private void loadLayanan() {
         jLabel196.setText("Monosit");
         jLabel196.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
-        jLabel197.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel197.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
-        jLabel197.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel197.setText("HASIL");
-
-        txtHemoglobin.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        txtHemoglobin.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
-        jLabel198.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel198.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
-        jLabel198.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel198.setText(" NILAI NORMAL");
-
-        jLabel199.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel199.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel199.setText("<html>13-16 (Laki)<br>12-14 (Perem) g/dl</html>");
-        jLabel199.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
         jLabel200.setBackground(new java.awt.Color(255, 255, 255));
         jLabel200.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         jLabel200.setText("<html>40-48 (Laki)<br>37-43 (Perem) Vol%</html>");
@@ -1477,28 +1489,10 @@ private void loadLayanan() {
         jLabel212.setText("  2 - 8");
         jLabel212.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
-        jLabel213.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel213.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
-        jLabel213.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel213.setText(" PEMERIKSAAN");
-
         jLabel214.setBackground(new java.awt.Color(255, 255, 255));
         jLabel214.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         jLabel214.setText("<html>Laju endap (LED)<br>Wintrobe</html>");
         jLabel214.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
-        jLabel215.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel215.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
-        jLabel215.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel215.setText("HASIL");
-
-        txtLED.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        txtLED.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
-        jLabel216.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel216.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
-        jLabel216.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel216.setText(" NILAI NORMAL");
 
         jLabel217.setBackground(new java.awt.Color(255, 255, 255));
         jLabel217.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
@@ -1589,6 +1583,12 @@ private void loadLayanan() {
         jLabel238.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         jLabel238.setText("Gol Darah");
         jLabel238.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtLED.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtLED.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtHemoglobin.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtHemoglobin.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         txtHematokrit.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         txtHematokrit.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
@@ -1806,13 +1806,13 @@ private void loadLayanan() {
                     .addComponent(jLabel221, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                     .addComponent(jLabel227))
                 .addContainerGap())
-            .addComponent(jLabel181, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(h1_hematologi, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         jPanel7Layout.setVerticalGroup(
             jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel7Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel181, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(h1_hematologi, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 4, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -5874,6 +5874,12 @@ try (PreparedStatement ps = kon.prepareStatement(sql)) {
     private javax.swing.ButtonGroup groupTrichiuris;
     private javax.swing.ButtonGroup groupVDRL;
     private javax.swing.ButtonGroup groupWR;
+    private javax.swing.JLabel h1_hematologi;
+    private javax.swing.JLabel h1_urine;
+    private javax.swing.JLabel h2_hasil;
+    private javax.swing.JLabel h2_hasil2;
+    private javax.swing.JLabel h2_pemeriksaan;
+    private javax.swing.JLabel h2_permeriksaan2;
     private javax.swing.JLabel hasil1;
     private javax.swing.JLabel hasil2;
     private javax.swing.JComboBox<String> id_daftar;
@@ -5887,7 +5893,6 @@ try (PreparedStatement ps = kon.prepareStatement(sql)) {
     private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
-    private javax.swing.JLabel jLabel181;
     private javax.swing.JLabel jLabel182;
     private javax.swing.JLabel jLabel183;
     private javax.swing.JLabel jLabel184;
@@ -5983,9 +5988,6 @@ try (PreparedStatement ps = kon.prepareStatement(sql)) {
     private javax.swing.JLabel jLabel317;
     private javax.swing.JLabel jLabel318;
     private javax.swing.JLabel jLabel32;
-    private javax.swing.JLabel jLabel327;
-    private javax.swing.JLabel jLabel328;
-    private javax.swing.JLabel jLabel329;
     private javax.swing.JLabel jLabel33;
     private javax.swing.JLabel jLabel330;
     private javax.swing.JLabel jLabel331;
@@ -6004,8 +6006,6 @@ try (PreparedStatement ps = kon.prepareStatement(sql)) {
     private javax.swing.JLabel jLabel343;
     private javax.swing.JLabel jLabel344;
     private javax.swing.JLabel jLabel345;
-    private javax.swing.JLabel jLabel346;
-    private javax.swing.JLabel jLabel347;
     private javax.swing.JLabel jLabel348;
     private javax.swing.JLabel jLabel349;
     private javax.swing.JLabel jLabel35;
