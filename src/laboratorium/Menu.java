@@ -46,15 +46,13 @@ public class Menu extends javax.swing.JFrame {
     Item_menu menuTransaksi;
     Item_menu menuReport;
 
-    public Menu(String level) {
-        
-        this.levelUser = level;
+    public Menu() {
+       
         
         initComponents();
         this.setExtendedState(JFrame.MAXIMIZED_BOTH);
         showDateTime();
         execute();
-        applyAccess();
         
         ImageIcon logo = new ImageIcon(getClass().getResource("/Img/logo_lab.png"));
         ImageIcon Nama_lab = new ImageIcon(getClass().getResource("/Img/logotulisan.png"));
@@ -233,12 +231,8 @@ public class Menu extends javax.swing.JFrame {
      * @param args the command line arguments
      */
 public static void main(String[] args) {
-    new Menu("petugas").setVisible(true);  
+    new Menu().setVisible(true);  
 }
-
-Menu() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
-    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel Logo;
     private javax.swing.JPanel jPanel1;
@@ -403,30 +397,30 @@ Menu() {
         }
     }
     
-    private void applyAccess() {
-        switch (levelUser.toLowerCase()) {
-
-            case "petugas":
-                // Full access – tidak disembunyikan
-                break;
-
-            case "pj":
-                menuTransaksi.setVisible(false);
-
-                break;
-
-            case "kepala":
-                menuMaster.setVisible(false);
-                menuTransaksi.setVisible(false);
-                break;
-
-            default:
-                // Jika level tidak dikenali → hanya Home + Logout
-                menuMaster.setVisible(false);
-                menuTransaksi.setVisible(false);
-                menuReport.setVisible(false);
-                break;
-        }
-    
-}
+//    private void applyAccess() {
+//        switch (levelUser.toLowerCase()) {
+//
+//            case "petugas":
+//                // Full access – tidak disembunyikan
+//                break;
+//
+//            case "pj":
+//                menuTransaksi.setVisible(false);
+//
+//                break;
+//
+//            case "kepala":
+//                menuMaster.setVisible(false);
+//                menuTransaksi.setVisible(false);
+//                break;
+//
+//            default:
+//                // Jika level tidak dikenali → hanya Home + Logout
+//                menuMaster.setVisible(false);
+//                menuTransaksi.setVisible(false);
+//                menuReport.setVisible(false);
+//                break;
+//        }
+//    
+//}
 }
