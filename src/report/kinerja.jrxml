@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="d268e812-edf4-4ca5-a30e-9755df8b1d40">
-	<property name="ireport.zoom" value="1.4641000000000044"/>
+	<property name="ireport.zoom" value="1.1000000000000132"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="0"/>
+	<property name="ireport.y" value="28"/>
 	<style name="table">
 		<box>
 			<pen lineWidth="1.0" lineColor="#000000"/>
@@ -23,7 +23,32 @@
 			<pen lineWidth="0.5" lineColor="#000000"/>
 		</box>
 	</style>
+	<style name="table 1">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 1_TH" mode="Opaque" backcolor="#FAEBD7">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 1_CH" mode="Opaque" backcolor="#FFE4BF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 1_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[new Boolean($V{REPORT_COUNT}.intValue()%2==0)]]></conditionExpression>
+			<style backcolor="#FFF8EF"/>
+		</conditionalStyle>
+	</style>
 	<subDataset name="Table Dataset 1" uuid="06f38821-c4ed-4d9b-a9f2-20f6ac98df8f"/>
+	<subDataset name="Table Dataset 2" uuid="3eaa90e5-1a78-4d18-ab84-da3d9162a350"/>
 	<parameter name="Dari" class="java.util.Date"/>
 	<parameter name="param_iddokter" class="java.lang.String"/>
 	<parameter name="logo" class="java.io.InputStream">
@@ -57,124 +82,160 @@ GROUP BY
 		<band splitType="Stretch"/>
 	</background>
 	<title>
-		<band height="269" splitType="Stretch">
-			<staticText>
-				<reportElement x="319" y="241" width="257" height="28" uuid="31e09cb5-c035-4f21-bb35-fa80c79cdc5c"/>
-				<textElement>
-					<font fontName="Times New Roman" size="14" isBold="true"/>
-				</textElement>
-				<text><![CDATA[LAPORAN KINERJA DOKTER]]></text>
-			</staticText>
-			<textField pattern="EEEEE dd MMMMM yyyy">
-				<reportElement x="0" y="241" width="100" height="20" uuid="5a5b6833-87a3-488a-ad75-682f305911f1"/>
-				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
-			</textField>
+		<band height="195" splitType="Stretch">
 			<image>
-				<reportElement x="38" y="28" width="47" height="41" uuid="77da1f8b-06d0-4792-b737-9611999e073b"/>
+				<reportElement x="26" y="2" width="48" height="46" uuid="28063129-095b-4c94-b874-16ab74063290"/>
 				<imageExpression><![CDATA[$P{logo}]]></imageExpression>
 			</image>
 			<staticText>
-				<reportElement x="27" y="133" width="495" height="27" forecolor="#000000" uuid="755a05ff-fca1-4fb2-a793-25d787714699"/>
+				<reportElement x="23" y="147" width="505" height="18" forecolor="#000000" uuid="788a26c5-eebb-4d25-8bbf-21b4235c74ce"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="13" pdfFontName="Times-Roman"/>
+					<font fontName="Times New Roman" size="13" isBold="false" pdfFontName="Times-Roman"/>
 				</textElement>
 				<text><![CDATA[e-mail:klinikcondetjaya@gmail.com]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="27" y="69" width="495" height="62" forecolor="#000000" uuid="10a29f11-337e-4a68-92e2-40cc9a29bdb5"/>
+				<reportElement x="23" y="47" width="505" height="46" forecolor="#000000" uuid="6d153647-8a4f-49c3-ae39-f0f67090a31e"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="13" pdfFontName="Times-Roman"/>
-				</textElement>
-				<text><![CDATA[Jl condet raya no 18 Rt/Rw 003/04, Batu Ampar, Kec. Kramat jati, Kota Jakarta Timur,]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="27" y="118" width="495" height="28" forecolor="#000000" uuid="b646ac72-4248-42ca-86e4-ecda3e02bd21"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="13" pdfFontName="Times-Roman"/>
-				</textElement>
-				<text><![CDATA[No. Telp: 021 8090712]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="27" y="83" width="495" height="62" forecolor="#000000" uuid="31cc0c15-910d-4d06-a597-df486b6fbc06"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="13" pdfFontName="Times-Roman"/>
-				</textElement>
-				<text><![CDATA[Daerah Khusus Ibukota Jakarta 13520]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="27" y="42" width="495" height="62" forecolor="#000000" uuid="50d5e30b-16a0-4b54-8427-2cd789f4e4d6"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="32" pdfFontName="Times-Roman"/>
+					<font fontName="Times New Roman" size="40" isBold="true" pdfFontName="Times-Roman"/>
 				</textElement>
 				<text><![CDATA[CONDET JAYA 24 JAM]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="27" y="16" width="495" height="51" forecolor="#000000" uuid="316069d9-515e-4a44-8876-6c53cadc7789"/>
+				<reportElement x="23" y="111" width="505" height="18" forecolor="#000000" uuid="ed554a86-244b-4e7b-b478-749cd94bbd06"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="36" pdfFontName="Times-Roman"/>
+					<font fontName="Times New Roman" size="13" isBold="false" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[Daerah Khusus Ibukota Jakarta 13520]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="74" y="2" width="434" height="46" forecolor="#000000" uuid="78f405f1-879c-41bb-8955-8bcffac80d3e"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="40" isBold="true" pdfFontName="Times-Roman"/>
 				</textElement>
 				<text><![CDATA[KLINIK PRATAMA]]></text>
 			</staticText>
+			<staticText>
+				<reportElement x="23" y="129" width="505" height="18" forecolor="#000000" uuid="33d6f373-9bb6-41df-a227-8751a42253aa"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="13" isBold="false" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[No. Telp: 021 8090712]]></text>
+			</staticText>
 			<line>
-				<reportElement x="27" y="161" width="495" height="1" uuid="c4a2b909-01e2-4bbe-9218-a716dfce2c4e"/>
+				<reportElement x="-48" y="167" width="895" height="1" uuid="fe403db5-8a41-4b18-b42c-8c124c353907"/>
 			</line>
+			<staticText>
+				<reportElement mode="Transparent" x="23" y="93" width="505" height="18" forecolor="#000000" uuid="eee28e43-8eed-4b82-95e6-08f81d3d8859"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="13" isBold="false" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[Jl condet raya no 18 Rt/Rw 003/04, Batu Ampar, Kec. Kramat jati, Kota Jakarta Timur,]]></text>
+			</staticText>
 		</band>
 	</title>
 	<pageHeader>
-		<band height="15" splitType="Stretch">
-			<line>
-				<reportElement x="-22" y="0" width="599" height="1" uuid="b0455bfc-6350-473b-8ca4-b862d2c3d51e"/>
-			</line>
+		<band height="27" splitType="Stretch">
+			<staticText>
+				<reportElement x="178" y="9" width="205" height="18" uuid="31e09cb5-c035-4f21-bb35-fa80c79cdc5c"/>
+				<textElement textAlignment="Center">
+					<font fontName="Times New Roman" size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[LAPORAN KINERJA DOKTER]]></text>
+			</staticText>
 		</band>
 	</pageHeader>
 	<columnHeader>
-		<band height="21" splitType="Stretch">
+		<band height="20" splitType="Stretch">
+			<line>
+				<reportElement x="0" y="1" width="555" height="1" uuid="b0455bfc-6350-473b-8ca4-b862d2c3d51e"/>
+			</line>
 			<staticText>
-				<reportElement x="0" y="1" width="120" height="20" uuid="c83df2ea-1739-4b7d-a745-efd4e1bbbf68"/>
+				<reportElement x="0" y="0" width="120" height="20" uuid="c83df2ea-1739-4b7d-a745-efd4e1bbbf68"/>
+				<textElement verticalAlignment="Middle"/>
 				<text><![CDATA[ID DOKTER]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="120" y="1" width="145" height="20" uuid="a36493c9-9e18-4ac9-92ab-6b720c83a505"/>
+				<reportElement x="120" y="0" width="145" height="20" uuid="a36493c9-9e18-4ac9-92ab-6b720c83a505"/>
+				<textElement verticalAlignment="Middle"/>
 				<text><![CDATA[NAMA DOKTER]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="265" y="0" width="135" height="20" uuid="795a97c1-8935-45a4-83e1-12318238413e"/>
+				<textElement verticalAlignment="Middle"/>
 				<text><![CDATA[JUMLAH PEMERIKSAAN]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="400" y="0" width="155" height="20" uuid="a0bbd274-f6f5-4194-8757-3e8fbf165614"/>
+				<textElement verticalAlignment="Middle"/>
 				<text><![CDATA[AKTIF MULAI]]></text>
 			</staticText>
-			<line>
-				<reportElement x="-23" y="19" width="599" height="1" uuid="e085716a-1829-499c-99ba-19cd6c7b3fe4"/>
-			</line>
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="23" splitType="Stretch">
+		<band height="20" splitType="Stretch">
 			<textField>
 				<reportElement x="120" y="0" width="145" height="20" uuid="7497de5a-c1cb-4005-b741-c77397c36ee2"/>
+				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{nama_dokter}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="0" y="0" width="120" height="20" uuid="7ed23817-ab0e-4bb7-a1a4-c3a263c87f2a"/>
+				<reportElement x="-1" y="0" width="120" height="20" uuid="7ed23817-ab0e-4bb7-a1a4-c3a263c87f2a"/>
+				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{id_dokter}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="265" y="0" width="135" height="20" uuid="be6964fb-6981-4e74-b414-02be0132bd0f"/>
+				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{jumlah_pemeriksaan}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="400" y="0" width="155" height="20" uuid="977d122b-0e37-49f0-9700-0e89ce810e09"/>
+				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{aktif_mulai}]]></textFieldExpression>
 			</textField>
+			<line>
+				<reportElement x="0" y="-1" width="555" height="1" uuid="f08ab75a-fc55-4701-bca3-65df21fe3c7b"/>
+			</line>
+			<line>
+				<reportElement x="-1" y="19" width="555" height="1" uuid="0030e94a-04e3-4e16-b375-efc1e9d8cbd1"/>
+			</line>
 		</band>
 	</detail>
 	<columnFooter>
-		<band height="45" splitType="Stretch"/>
+		<band height="30" splitType="Stretch"/>
 	</columnFooter>
 	<pageFooter>
-		<band height="54" splitType="Stretch"/>
+		<band height="119" splitType="Stretch">
+			<textField pattern="EEEEE dd MMMMM yyyy">
+				<reportElement x="410" y="4" width="142" height="20" uuid="7d5ea3a0-b438-4bdc-bcf5-f474192956b8"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="13"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.SimpleDateFormat("EEEEE dd MMMMM yyyy", new java.util.Locale("id", "ID")).format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="366" y="96" width="87" height="20" uuid="a5ff2fd3-37eb-46e3-8361-dbfc272316ac"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="13"/>
+				</textElement>
+				<text><![CDATA[Parlupi, A. Md.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="366" y="24" width="68" height="20" uuid="13ca2eea-d5b6-4601-91ee-6dddebec1715"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="13"/>
+				</textElement>
+				<text><![CDATA[Kepala Lab]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="366" y="4" width="44" height="20" uuid="06545e90-e92b-4999-94e2-51de09b08173"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="13"/>
+				</textElement>
+				<text><![CDATA[Jakarta,]]></text>
+			</staticText>
+		</band>
 	</pageFooter>
 	<summary>
 		<band height="42" splitType="Stretch"/>

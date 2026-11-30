@@ -86,12 +86,20 @@ public class form_pendaftaran extends javax.swing.JPanel {
     });
 
      //data pasien
-        cbPasien.addItemListener(new ItemListener() {
+    cbPasien.addItemListener(new ItemListener() {
         @Override
         public void itemStateChanged(ItemEvent e) {
             if (e.getStateChange() == ItemEvent.SELECTED) {
-                String selected  =  cbPasien.getSelectedItem().toString();
-                tampilkanDataPasien(selected);
+                String selected = cbPasien.getSelectedItem().toString();
+
+                if ("-- ID Baru --".equals(selected)) {
+                    // Logika jika Pasien Baru
+                    idBaruLogic();
+                } else {
+                    // Logika jika Pasien Lama (Lakukan Deteksi)
+                    cbPasien.setEditable(false);
+                    tampilkanDataPasien(selected);
+                }
             }
         }
     });
@@ -100,16 +108,7 @@ public class form_pendaftaran extends javax.swing.JPanel {
         DefaultTableModel model = new DefaultTableModel(new Object[]{"Layanan", "Harga"}, 0);
         table_layanan.setModel(model);
         
-        bt_layanan.addActionListener(new ActionListener() {
-    @Override
-    public void actionPerformed(ActionEvent e) {
-        String namaLayanan = Layanan.getSelectedItem().toString();
-        int harga = ambilHargaLayanan(namaLayanan); // method ambil harga dari DB atau daftar
-
-        DefaultTableModel model = (DefaultTableModel) table_layanan.getModel();
-        model.addRow(new Object[]{namaLayanan, harga});
-    }
-});
+        
         
         
     }
@@ -283,7 +282,7 @@ public class form_pendaftaran extends javax.swing.JPanel {
         jScrollPane1 = new javax.swing.JScrollPane();
         table_layanan = new javax.swing.JTable();
         SimpanDaftar = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        btn_batal = new javax.swing.JButton();
         Layanan = new javax.swing.JComboBox<>();
         jLabel7 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
@@ -427,14 +426,14 @@ public class form_pendaftaran extends javax.swing.JPanel {
             }
         });
 
-        jButton3.setBackground(new java.awt.Color(255, 255, 0));
-        jButton3.setFont(new java.awt.Font("Georgia", 0, 18)); // NOI18N
-        jButton3.setText("Batal");
-        jButton3.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        jButton3.setBorderPainted(false);
-        jButton3.addActionListener(new java.awt.event.ActionListener() {
+        btn_batal.setBackground(new java.awt.Color(255, 255, 0));
+        btn_batal.setFont(new java.awt.Font("Georgia", 0, 18)); // NOI18N
+        btn_batal.setText("Batal");
+        btn_batal.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        btn_batal.setBorderPainted(false);
+        btn_batal.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton3ActionPerformed(evt);
+                btn_batalActionPerformed(evt);
             }
         });
 
@@ -628,7 +627,7 @@ public class form_pendaftaran extends javax.swing.JPanel {
                 .addContainerGap()
                 .addComponent(SimpanDaftar, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(170, 170, 170)
-                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btn_batal, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         form_pendaftaranLayout.setVerticalGroup(
@@ -699,7 +698,7 @@ public class form_pendaftaran extends javax.swing.JPanel {
                         .addGap(55, 55, 55)
                         .addGroup(form_pendaftaranLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(SimpanDaftar, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(btn_batal, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(94, 94, 94)
                         .addComponent(jLabel6))
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -719,9 +718,10 @@ public class form_pendaftaran extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_LayananActionPerformed
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+    private void btn_batalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_batalActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton3ActionPerformed
+        resetdaftar();
+    }//GEN-LAST:event_btn_batalActionPerformed
 
     private void SimpanDaftarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SimpanDaftarActionPerformed
         // TODO add your handling code here:
@@ -805,7 +805,7 @@ public class form_pendaftaran extends javax.swing.JPanel {
     kon.commit(); // SELESAIKAN TRANSAKSI
     
 
-    JOptionPane.showMessageDialog(this, "Data berhasil disimpan!");
+    //JOptionPane.showMessageDialog(this, "Data berhasil disimpan!");
     try {
 //        File file = new File("src/laporan/nota_pendaftaran.jasper"); // path ke file .jasper
         Map<String, Object> param = new HashMap<>();
@@ -829,6 +829,31 @@ public class form_pendaftaran extends javax.swing.JPanel {
 
     private void bt_layananActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bt_layananActionPerformed
         // TODO add your handling code here:
+        // 1. Ambil data dari JComboBox Layanan
+        String namaLayanan = Layanan.getSelectedItem().toString();
+
+        // Validasi agar tidak menambah pilihan default/kosong
+        if (namaLayanan.equals("Pilih Layanan") || namaLayanan.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Silahkan pilih layanan terlebih dahulu!");
+            return;
+        }
+
+        // 2. Ambil harga menggunakan method yang sudah Anda buat
+        int harga = ambilHargaLayanan(namaLayanan); 
+
+        // 3. Masukkan ke Tabel Preview
+        DefaultTableModel model = (DefaultTableModel) table_layanan.getModel();
+
+        // Cek apakah layanan sudah ada di tabel (mencegah duplikat)
+        for (int i = 0; i < model.getRowCount(); i++) {
+            if (model.getValueAt(i, 0).equals(namaLayanan)) {
+                JOptionPane.showMessageDialog(this, "Layanan ini sudah ditambahkan!");
+                return;
+            }
+        }
+
+        // Tambahkan baris baru [Nama Layanan, Harga]
+        model.addRow(new Object[]{namaLayanan, harga});
     }//GEN-LAST:event_bt_layananActionPerformed
 
     private void bt_layananMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_bt_layananMouseClicked
@@ -855,11 +880,11 @@ public class form_pendaftaran extends javax.swing.JPanel {
     private javax.swing.JButton SimpanDaftar;
     private com.toedter.calendar.JDateChooser TanggalLahir;
     private javax.swing.JButton bt_layanan;
+    private javax.swing.JButton btn_batal;
     private javax.swing.JComboBox<String> cbPasien;
     private javax.swing.JComboBox<String> cbjk;
     private javax.swing.JPanel form_pendaftaran;
     private javax.swing.JFormattedTextField idPendaftaran;
-    private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -898,48 +923,69 @@ public class form_pendaftaran extends javax.swing.JPanel {
     private javax.swing.JTextField txttelp;
     // End of variables declaration//GEN-END:variables
 
-    private void tampilkanDataPasien(String idPasien) { 
-        if (idPasien == null || idPasien.trim().toLowerCase().equals("-- id baru --")) {
-        return;
-    }
-    try {
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-        Connection kon = koneksi.koneksiDb();
-        String sql = "SELECT * FROM pasien WHERE No_rm = ?";
-        PreparedStatement ps = kon.prepareStatement(sql);
-        ps.setString(1, idPasien);
-        ResultSet rs = ps.executeQuery();
+    private void idBaruLogic() {
+        try {
+            Connection kon = koneksi.koneksiDb();
+            Statement st = kon.createStatement();
+            ResultSet rs = st.executeQuery("SELECT MAX(No_rm) AS max_id FROM pasien");
 
-        if (rs.next()) {
-            txtNama.setText(rs.getString("Nama"));
-            txtAlamat.setText(rs.getString("Alamat"));
-            cbjk.setSelectedItem(rs.getString("jk"));
-            txtTB.setText(rs.getString("Tinggi"));
-            txtBB.setText(rs.getString("Berat"));
-
-            String tglStr = rs.getString("tgl_lahir");
-            if (tglStr != null && !tglStr.isEmpty()) {
-                try {
-                    Date tglLahir = sdf.parse(tglStr); // ubah dari String ke Date
-                    TanggalLahir.setDate(tglLahir);   // set ke JDateChooser
-                } catch (ParseException ex) {
-                    ex.printStackTrace();
-                    JOptionPane.showMessageDialog(null, "Format tanggal lahir tidak valid!");
-                }
+            int nextId = 1;
+            if (rs.next()) {
+                nextId = rs.getInt("max_id") + 1;
             }
 
-            txttelp.setText(rs.getString("no_telp"));
-        } else {
-            JOptionPane.showMessageDialog(this, "Data pasien tidak ditemukan.");
+            // Reset semua field agar kosong untuk input baru
+            txtNama.setText("");
+            txtAlamat.setText("");
+            cbjk.setSelectedIndex(0);
+            txtTB.setText("");
+            txtBB.setText("");
+            TanggalLahir.setDate(null);
+            txttelp.setText("");
+
+            // Aktifkan mode edit untuk menampilkan ID baru
+            cbPasien.setEditable(true);
+            cbPasien.setSelectedItem(String.valueOf(nextId));
+            txtNama.requestFocus(); // Langsung fokus ke Nama
+
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }
+    }
+    
+        private void tampilkanDataPasien(String idPasien) { 
+        // Jika string kosong atau ID Baru, jangan jalankan query
+        if (idPasien == null || idPasien.isEmpty() || idPasien.equals("-- ID Baru --")) {
+            return;
         }
 
-        rs.close();
-        ps.close();
-        kon.close();
-    } catch (Exception ex) {
-        JOptionPane.showMessageDialog(this, "Gagal mengambil data pasien: " + ex.getMessage());
+        try {
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+            Connection kon = koneksi.koneksiDb();
+            String sql = "SELECT * FROM pasien WHERE No_rm = ?";
+            PreparedStatement ps = kon.prepareStatement(sql);
+            ps.setString(1, idPasien);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                txtNama.setText(rs.getString("Nama"));
+                txtAlamat.setText(rs.getString("Alamat"));
+                cbjk.setSelectedItem(rs.getString("jk"));
+                txtTB.setText(rs.getString("Tinggi"));
+                txtBB.setText(rs.getString("Berat"));
+
+                String tglStr = rs.getString("tgl_lahir");
+                if (tglStr != null && !tglStr.isEmpty()) {
+                    TanggalLahir.setDate(sdf.parse(tglStr));
+                }
+                txttelp.setText(rs.getString("no_telp"));
+            }
+            rs.close();
+            ps.close();
+        } catch (Exception ex) {
+            // Abaikan error jika data memang belum ada (saat mengetik ID baru)
+        }
     }
-}
     
     private int ambilHargaLayanan(String namaLayanan) {
     int harga = 0;
@@ -964,21 +1010,33 @@ public class form_pendaftaran extends javax.swing.JPanel {
 }
     
     private void resetdaftar() {
-    cbPasien.setSelectedIndex(0); // pilih kembali ke "-- ID Baru --" jika ada
+    // 1. Reset Komponen Pasien
+    cbPasien.setSelectedIndex(0); 
     txtNama.setText("");
     txtAlamat.setText("");
-    cbjk.setSelectedIndex(0); // asumsi index 0 = default kosong atau "L"
+    cbjk.setSelectedIndex(0); 
     txtTB.setText("");
     txtBB.setText("");
     TanggalLahir.setDate(null);
     txttelp.setText("");
 
-    Dokter.setSelectedIndex(0); // reset dokter ke default
-    lblTanggal.setText(new SimpleDateFormat("yyyy-MM-dd").format(new Date())); // reset tanggal ke hari ini
+    // 2. Reset Komponen Pendaftaran
+    Dokter.setSelectedIndex(0); 
+    Layanan.setSelectedIndex(0);
+    
+    // Mengatur ulang label tanggal ke hari ini
+    SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+    lblTanggal.setText(sdf.format(new Date()));
 
-    // Hapus semua baris di tabel layanan
+    // 3. Menghapus semua baris di tabel layanan preview
     DefaultTableModel model = (DefaultTableModel) table_layanan.getModel();
     model.setRowCount(0);
+    
+    // 4. PENTING: Generate ulang ID Pendaftaran agar sinkron dengan database terbaru
+    generateIdPendaftaran();
+    
+    // 5. Kembalikan fokus ke combobox pasien
+    cbPasien.requestFocus();
 }
     
 }
