@@ -1626,7 +1626,7 @@
                                       <Component id="jLabel5" alignment="0" max="32767" attributes="0"/>
                                       <Component id="h1_hematologi" alignment="1" max="32767" attributes="0"/>
                                       <Group type="102" attributes="0">
-                                          <EmptySpace pref="67" max="32767" attributes="0"/>
+                                          <EmptySpace pref="66" max="32767" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
                                               <Group type="102" attributes="0">
                                                   <Component id="sv_hematologi" min="-2" pref="97" max="-2" attributes="0"/>
@@ -1636,78 +1636,63 @@
                                               </Group>
                                               <Group type="102" attributes="0">
                                                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                                      <Component id="jLabel188" alignment="0" pref="130" max="32767" attributes="0"/>
-                                                      <Component id="jLabel189" alignment="0" pref="130" max="32767" attributes="0"/>
-                                                      <Component id="jLabel190" alignment="0" pref="130" max="32767" attributes="0"/>
-                                                      <Component id="jLabel191" alignment="0" pref="130" max="32767" attributes="0"/>
-                                                      <Component id="jLabel192" alignment="0" pref="130" max="32767" attributes="0"/>
-                                                      <Component id="jLabel193" alignment="0" pref="130" max="32767" attributes="0"/>
-                                                      <Component id="jLabel194" alignment="0" pref="130" max="32767" attributes="0"/>
-                                                      <Component id="jLabel195" alignment="0" pref="130" max="32767" attributes="0"/>
-                                                      <Component id="jLabel196" alignment="0" pref="130" max="32767" attributes="0"/>
-                                                      <Component id="jLabel183" alignment="0" pref="130" max="32767" attributes="0"/>
-                                                      <Component id="jLabel184" alignment="0" pref="130" max="32767" attributes="0"/>
-                                                      <Component id="jLabel185" alignment="0" pref="130" max="32767" attributes="0"/>
-                                                      <Component id="jLabel186" alignment="0" pref="130" max="32767" attributes="0"/>
-                                                      <Component id="jLabel187" alignment="0" pref="130" max="32767" attributes="0"/>
+                                                      <Component id="jLabel188" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                                      <Component id="jLabel189" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                                      <Component id="jLabel190" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                                      <Component id="jLabel191" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                                      <Component id="jLabel192" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                                      <Component id="jLabel193" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                                      <Component id="jLabel194" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                                      <Component id="jLabel195" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                                      <Component id="jLabel196" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                                      <Component id="jLabel183" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                                      <Component id="jLabel184" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                                      <Component id="jLabel185" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                                      <Component id="jLabel186" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                                      <Component id="jLabel187" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
                                                       <Component id="h2_pemer_hem" alignment="0" max="32767" attributes="0"/>
                                                   </Group>
+                                                  <EmptySpace max="-2" attributes="0"/>
                                                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                                      <Group type="102" alignment="0" attributes="0">
-                                                          <EmptySpace max="-2" attributes="0"/>
-                                                          <Component id="txtHemoglobin" min="-2" pref="130" max="-2" attributes="0"/>
+                                                      <Component id="txtHemoglobin" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                                      <Component id="txtHER_MCH" min="-2" pref="130" max="-2" attributes="0"/>
+                                                      <Component id="txtVER_MCH" min="-2" pref="130" max="-2" attributes="0"/>
+                                                      <Component id="txtKHER_MCHC" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                                      <Component id="txtRetikulosit" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                                      <Component id="txtLeukosit" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                                      <Component id="txtBasofil" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                                      <Group type="103" alignment="0" groupAlignment="0" attributes="0">
+                                                          <Component id="txtEosinofil" alignment="1" min="-2" pref="130" max="-2" attributes="0"/>
+                                                          <Component id="txtBatang" alignment="1" min="-2" pref="130" max="-2" attributes="0"/>
+                                                          <Component id="txtSegmen" alignment="1" min="-2" pref="130" max="-2" attributes="0"/>
+                                                          <Component id="txtLimfosit" alignment="1" min="-2" pref="130" max="-2" attributes="0"/>
+                                                          <Component id="txtMonosit" alignment="1" min="-2" pref="130" max="-2" attributes="0"/>
                                                       </Group>
-                                                      <Group type="102" alignment="0" attributes="0">
-                                                          <EmptySpace min="-2" pref="4" max="-2" attributes="0"/>
-                                                          <Group type="103" groupAlignment="0" attributes="0">
-                                                              <Component id="txtEritrosit" min="-2" pref="130" max="-2" attributes="0"/>
-                                                              <Component id="txtHematokrit" min="-2" pref="130" max="-2" attributes="0"/>
-                                                          </Group>
-                                                      </Group>
-                                                      <Group type="102" alignment="0" attributes="0">
-                                                          <EmptySpace max="-2" attributes="0"/>
-                                                          <Group type="103" groupAlignment="0" attributes="0">
-                                                              <Component id="txtHER_MCH" min="-2" pref="130" max="-2" attributes="0"/>
-                                                              <Component id="txtVER_MCH" min="-2" pref="130" max="-2" attributes="0"/>
-                                                              <Component id="txtKHER_MCHC" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-                                                              <Component id="txtRetikulosit" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-                                                              <Component id="txtLeukosit" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-                                                              <Component id="txtBasofil" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-                                                              <Group type="103" alignment="0" groupAlignment="0" attributes="0">
-                                                                  <Component id="txtEosinofil" alignment="1" min="-2" pref="130" max="-2" attributes="0"/>
-                                                                  <Component id="txtBatang" alignment="1" min="-2" pref="130" max="-2" attributes="0"/>
-                                                                  <Component id="txtSegmen" alignment="1" min="-2" pref="130" max="-2" attributes="0"/>
-                                                                  <Component id="txtLimfosit" alignment="1" min="-2" pref="130" max="-2" attributes="0"/>
-                                                                  <Component id="txtMonosit" alignment="1" min="-2" pref="130" max="-2" attributes="0"/>
-                                                              </Group>
-                                                          </Group>
-                                                      </Group>
-                                                      <Group type="102" attributes="0">
-                                                          <EmptySpace max="-2" attributes="0"/>
-                                                          <Component id="h2_hasil_hem" max="32767" attributes="0"/>
-                                                      </Group>
+                                                      <Component id="txtEritrosit" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                                      <Component id="txtHematokrit" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                                      <Component id="h2_hasil_hem" max="32767" attributes="0"/>
                                                   </Group>
                                                   <EmptySpace max="-2" attributes="0"/>
                                                   <Group type="103" groupAlignment="0" attributes="0">
                                                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                                          <Component id="jLabel209" alignment="1" pref="130" max="32767" attributes="0"/>
-                                                          <Component id="jLabel208" alignment="1" pref="130" max="32767" attributes="0"/>
-                                                          <Component id="jLabel207" alignment="1" pref="130" max="32767" attributes="0"/>
-                                                          <Component id="jLabel206" alignment="1" pref="130" max="32767" attributes="0"/>
-                                                          <Component id="jLabel199" alignment="1" pref="130" max="32767" attributes="0"/>
-                                                          <Component id="jLabel200" alignment="1" pref="130" max="32767" attributes="0"/>
-                                                          <Component id="jLabel201" alignment="1" pref="130" max="32767" attributes="0"/>
-                                                          <Component id="jLabel210" alignment="1" pref="130" max="32767" attributes="0"/>
-                                                          <Component id="jLabel212" alignment="1" pref="130" max="32767" attributes="0"/>
-                                                          <Component id="jLabel211" alignment="1" pref="130" max="32767" attributes="0"/>
+                                                          <Component id="jLabel209" alignment="1" max="32767" attributes="0"/>
+                                                          <Component id="jLabel208" alignment="1" max="32767" attributes="0"/>
+                                                          <Component id="jLabel207" alignment="1" max="32767" attributes="0"/>
+                                                          <Component id="jLabel206" alignment="1" max="32767" attributes="0"/>
+                                                          <Component id="jLabel199" alignment="1" min="-2" pref="130" max="-2" attributes="0"/>
+                                                          <Component id="jLabel201" alignment="1" max="32767" attributes="0"/>
+                                                          <Component id="jLabel210" alignment="1" max="32767" attributes="0"/>
+                                                          <Component id="jLabel212" alignment="1" max="32767" attributes="0"/>
+                                                          <Component id="jLabel211" alignment="1" max="32767" attributes="0"/>
                                                           <Component id="h2_nilai_hem" alignment="1" max="32767" attributes="0"/>
                                                       </Group>
                                                       <Component id="jLabel204" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
                                                       <Component id="jLabel203" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
                                                       <Component id="jLabel202" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
                                                       <Component id="jLabel205" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                                      <Component id="jLabel200" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
                                                   </Group>
-                                                  <EmptySpace pref="36" max="32767" attributes="0"/>
+                                                  <EmptySpace pref="35" max="32767" attributes="0"/>
                                                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                                       <Component id="jLabel230" alignment="0" pref="130" max="32767" attributes="0"/>
                                                       <Component id="jLabel214" alignment="0" pref="130" max="32767" attributes="0"/>
