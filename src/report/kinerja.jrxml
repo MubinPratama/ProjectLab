@@ -109,7 +109,7 @@ GROUP BY
 				<text><![CDATA[CONDET JAYA 24 JAM]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="27" y="16" width="495" height="51" forecolor="#000000" uuid="316069d9-515e-4a44-8876-6c53cadc7789"/>
+				<reportElement x="85" y="-9" width="495" height="51" forecolor="#000000" uuid="316069d9-515e-4a44-8876-6c53cadc7789"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="36" pdfFontName="Times-Roman"/>
 				</textElement>
