@@ -1,0 +1,6726 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package form;
+
+import config.koneksi;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import javax.swing.JOptionPane;
+import javax.swing.Timer;
+import java.util.HashSet;
+import java.util.Map;
+import javax.swing.JTabbedPane;
+import javax.swing.table.DefaultTableModel;
+
+/**
+ *
+ * @author user
+ */
+public class form_hasil extends javax.swing.JPanel {
+
+    /**
+     * Creates new form form_hasil
+     */
+    public form_hasil() {
+        initComponents();
+        loadIdPendaftaran();
+        loadLayanan();
+        
+                    
+    id_daftar.addActionListener(new ActionListener() {
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        resetTabHasil();
+        tampilkanTabSesuaiLayanan();
+        }
+    });  
+    
+    id_daftar.addActionListener(new ActionListener() {
+        @Override
+    public void actionPerformed(ActionEvent e) {
+        ambiliddaftar();
+    }
+});
+    
+    String[] kolom = {"Pemeriksaan", "Hasil Pemeriksaan", "Layanan"};
+    DefaultTableModel model = new DefaultTableModel(null, kolom);
+    tb_rincian.setModel(model);
+    }
+    private void ambiliddaftar() {
+        try {
+                Connection kon = koneksi.koneksiDb();
+                String idDaftarDipilih = id_daftar.getSelectedItem().toString();
+
+                String sql = "SELECT p.nama AS nama_pasien, d.nama AS nama_dokter " +
+                             "FROM pendaftaran pd " +
+                             "JOIN pasien p ON pd.No_rm = p.No_rm " +
+                             "JOIN dokter d ON pd.id_Dokter = d.id_Dokter " +
+                             "WHERE pd.id_pendaftaran = ?";
+
+                PreparedStatement pst = kon.prepareStatement(sql);
+                pst.setString(1, idDaftarDipilih);
+                ResultSet rs = pst.executeQuery();
+
+                if (rs.next()) {
+                    nm_pasien.setText(rs.getString("nama_pasien"));
+                    nm_dokter.setText(rs.getString("nama_dokter"));
+                }
+
+            } catch (SQLException e) {
+                JOptionPane.showMessageDialog(null, "Gagal mengambil data: " + e.getMessage());
+            }
+    }
+    
+    public void loadIdPendaftaran() {
+    try {
+        Connection kon = koneksi.koneksiDb();
+        String sql = "SELECT id_pendaftaran FROM pendaftaran WHERE status_hasil ='Belum'";
+        PreparedStatement pst = kon.prepareStatement(sql);
+        ResultSet rs = pst.executeQuery();
+
+        id_daftar.removeAllItems(); // kosongkan dulu isinya
+        while (rs.next()) {
+            id_daftar.addItem(rs.getString("id_pendaftaran"));
+        }
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(null, "Gagal load ID Pendaftaran: " + e.getMessage());
+    }
+}
+    
+HashMap<String, String> mapLayanan = new HashMap<>();
+HashMap<String, Integer> mapHarga = new HashMap<>();
+
+private void loadLayanan() {
+    try {
+        Connection kon = koneksi.koneksiDb();
+        Statement st = kon.createStatement();
+        ResultSet rs = st.executeQuery("SELECT id_layanan, nama_layanan, harga FROM layanan");
+
+        Layanan.removeAllItems();
+        mapLayanan.clear();
+        mapHarga.clear();
+
+        while (rs.next()) {
+            String id = rs.getString("id_layanan");
+            String nama = rs.getString("nama_layanan");
+            int harga = rs.getInt("harga");
+
+            // isi combo
+            Layanan.addItem(nama);
+
+            // isi hashmap
+            mapLayanan.put(nama, id);
+            mapHarga.put(nama, harga);
+        }
+
+    } catch (Exception e) {
+        e.printStackTrace();
+        JOptionPane.showMessageDialog(null, "Gagal load layanan: " + e.getMessage());
+    }
+}
+
+    private void tampilkanTabSesuaiLayanan() {
+    try {
+        // Ambil ID Pendaftaran dari combobox
+        String idPendaftaran = id_daftar.getSelectedItem().toString();
+         Connection kon = koneksi.koneksiDb();
+         
+        // Query ambil jenis layanan
+        String sql = "SELECT l.nama_layanan FROM pendaftaran_detail pd JOIN layanan l ON pd.id_layanan = l.id_layanan WHERE pd.id_pendaftaran = ?";
+        PreparedStatement pst = kon.prepareStatement(sql);
+        pst.setString(1, idPendaftaran);
+        ResultSet rs = pst.executeQuery();
+
+        // Simpan jenis layanan
+        HashSet<String> jenisLayanan = new HashSet<>();
+        while (rs.next()) {
+            jenisLayanan.add(rs.getString("nama_layanan").toLowerCase());
+        }
+
+        // Tampilkan tab sesuai jenis layanan
+        for (int i = TabHasil.getTabCount() - 1; i >= 0; i--) {
+            String title = TabHasil.getTitleAt(i).toLowerCase();
+            if (!jenisLayanan.contains(title)) {
+                TabHasil.removeTabAt(i);
+            }
+        }
+
+    } catch (Exception ex) {
+        ex.printStackTrace();
+        JOptionPane.showMessageDialog(null, "Gagal mengambil layanan: " + ex.getMessage());
+    }
+}
+    private void resetTabHasil() {
+    TabHasil.removeAll();
+    TabHasil.addTab("URINE", URINE);
+    TabHasil.addTab("HEMATOLOGI", HEMATOLOGI);
+    TabHasil.addTab("SEROLOGI", SEROLOGI);
+    TabHasil.addTab("KIMIA 1", KIMIA1);
+    TabHasil.addTab("KIMIA 2", KIMIA2);
+    TabHasil.addTab("TINJA", TINJA);
+}
+    
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        groupLemak = new javax.swing.ButtonGroup();
+        groupEsbach = new javax.swing.ButtonGroup();
+        groupBenceJones = new javax.swing.ButtonGroup();
+        groupBendaKeton = new javax.swing.ButtonGroup();
+        groupDarahSamar = new javax.swing.ButtonGroup();
+        groupTesKehamilan = new javax.swing.ButtonGroup();
+        groupSilinder = new javax.swing.ButtonGroup();
+        groupLendir = new javax.swing.ButtonGroup();
+        groupDarah = new javax.swing.ButtonGroup();
+        groupNanah = new javax.swing.ButtonGroup();
+        groupTPHA = new javax.swing.ButtonGroup();
+        groupVDRL = new javax.swing.ButtonGroup();
+        groupWR = new javax.swing.ButtonGroup();
+        groupHBsAg = new javax.swing.ButtonGroup();
+        groupCRP = new javax.swing.ButtonGroup();
+        groupRAF = new javax.swing.ButtonGroup();
+        groupEcoli = new javax.swing.ButtonGroup();
+        groupEhistolytica = new javax.swing.ButtonGroup();
+        groupTelor = new javax.swing.ButtonGroup();
+        groupAnky = new javax.swing.ButtonGroup();
+        groupTrichiuris = new javax.swing.ButtonGroup();
+        groupLain = new javax.swing.ButtonGroup();
+        groupAmylum = new javax.swing.ButtonGroup();
+        groupSerat = new javax.swing.ButtonGroup();
+        groupSeratotot = new javax.swing.ButtonGroup();
+        groupDasar = new javax.swing.ButtonGroup();
+        main_panel = new javax.swing.JPanel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        jPanel1 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        TabHasil = new javax.swing.JTabbedPane();
+        URINE = new javax.swing.JPanel();
+        jPanel10 = new javax.swing.JPanel();
+        jLabel327 = new javax.swing.JLabel();
+        jLabel328 = new javax.swing.JLabel();
+        jLabel329 = new javax.swing.JLabel();
+        jLabel330 = new javax.swing.JLabel();
+        jLabel331 = new javax.swing.JLabel();
+        jLabel332 = new javax.swing.JLabel();
+        jLabel333 = new javax.swing.JLabel();
+        jLabel334 = new javax.swing.JLabel();
+        jLabel335 = new javax.swing.JLabel();
+        jLabel336 = new javax.swing.JLabel();
+        jLabel337 = new javax.swing.JLabel();
+        jLabel338 = new javax.swing.JLabel();
+        jLabel339 = new javax.swing.JLabel();
+        jLabel340 = new javax.swing.JLabel();
+        jLabel341 = new javax.swing.JLabel();
+        cmbWarna = new javax.swing.JComboBox<>();
+        cmbKejernihan = new javax.swing.JComboBox<>();
+        cmbBeratJenis = new javax.swing.JComboBox<>();
+        cmbReaksi = new javax.swing.JComboBox<>();
+        cmbProtein = new javax.swing.JComboBox<>();
+        neg_PE = new javax.swing.JRadioButton();
+        pos_PE = new javax.swing.JRadioButton();
+        neg_PBJ = new javax.swing.JRadioButton();
+        pos_PBJ = new javax.swing.JRadioButton();
+        cmbReduksi = new javax.swing.JComboBox<>();
+        neg_BK = new javax.swing.JRadioButton();
+        pos_BK = new javax.swing.JRadioButton();
+        pos_DS = new javax.swing.JRadioButton();
+        neg_DS = new javax.swing.JRadioButton();
+        neg_TK = new javax.swing.JRadioButton();
+        pos_TK = new javax.swing.JRadioButton();
+        jLabel342 = new javax.swing.JLabel();
+        jLabel343 = new javax.swing.JLabel();
+        jLabel344 = new javax.swing.JLabel();
+        jLabel345 = new javax.swing.JLabel();
+        jLabel346 = new javax.swing.JLabel();
+        jLabel347 = new javax.swing.JLabel();
+        jLabel348 = new javax.swing.JLabel();
+        jLabel349 = new javax.swing.JLabel();
+        jLabel350 = new javax.swing.JLabel();
+        jLabel351 = new javax.swing.JLabel();
+        jLabel352 = new javax.swing.JLabel();
+        jLabel353 = new javax.swing.JLabel();
+        jLabel354 = new javax.swing.JLabel();
+        jLabel355 = new javax.swing.JLabel();
+        jLabel356 = new javax.swing.JLabel();
+        jLabel357 = new javax.swing.JLabel();
+        cmbSendimenEritrosit = new javax.swing.JComboBox<>();
+        cmbLekosit = new javax.swing.JComboBox<>();
+        neg_S = new javax.swing.JRadioButton();
+        pos_S = new javax.swing.JRadioButton();
+        cmbEpitel = new javax.swing.JComboBox<>();
+        cmbKristal = new javax.swing.JComboBox<>();
+        cmbKristal2 = new javax.swing.JComboBox<>();
+        cmbBakteri = new javax.swing.JComboBox<>();
+        cmbBilirubin = new javax.swing.JComboBox<>();
+        cmbUrobilinogen = new javax.swing.JComboBox<>();
+        cmbUrobilin = new javax.swing.JComboBox<>();
+        cmbNitrit = new javax.swing.JComboBox<>();
+        jLabel4 = new javax.swing.JLabel();
+        sv_urine = new javax.swing.JButton();
+        cn_urine = new javax.swing.JButton();
+        HEMATOLOGI = new javax.swing.JPanel();
+        jPanel7 = new javax.swing.JPanel();
+        jLabel181 = new javax.swing.JLabel();
+        jLabel182 = new javax.swing.JLabel();
+        jLabel183 = new javax.swing.JLabel();
+        jLabel184 = new javax.swing.JLabel();
+        jLabel185 = new javax.swing.JLabel();
+        jLabel186 = new javax.swing.JLabel();
+        jLabel187 = new javax.swing.JLabel();
+        jLabel188 = new javax.swing.JLabel();
+        jLabel189 = new javax.swing.JLabel();
+        jLabel190 = new javax.swing.JLabel();
+        jLabel191 = new javax.swing.JLabel();
+        jLabel192 = new javax.swing.JLabel();
+        jLabel193 = new javax.swing.JLabel();
+        jLabel194 = new javax.swing.JLabel();
+        jLabel195 = new javax.swing.JLabel();
+        jLabel196 = new javax.swing.JLabel();
+        jLabel197 = new javax.swing.JLabel();
+        txtHemoglobin = new javax.swing.JTextField();
+        jLabel198 = new javax.swing.JLabel();
+        jLabel199 = new javax.swing.JLabel();
+        jLabel200 = new javax.swing.JLabel();
+        jLabel201 = new javax.swing.JLabel();
+        jLabel202 = new javax.swing.JLabel();
+        jLabel203 = new javax.swing.JLabel();
+        jLabel204 = new javax.swing.JLabel();
+        jLabel205 = new javax.swing.JLabel();
+        jLabel206 = new javax.swing.JLabel();
+        jLabel207 = new javax.swing.JLabel();
+        jLabel208 = new javax.swing.JLabel();
+        jLabel209 = new javax.swing.JLabel();
+        jLabel210 = new javax.swing.JLabel();
+        jLabel211 = new javax.swing.JLabel();
+        jLabel212 = new javax.swing.JLabel();
+        jLabel213 = new javax.swing.JLabel();
+        jLabel214 = new javax.swing.JLabel();
+        jLabel215 = new javax.swing.JLabel();
+        txtLED = new javax.swing.JTextField();
+        jLabel216 = new javax.swing.JLabel();
+        jLabel217 = new javax.swing.JLabel();
+        jLabel218 = new javax.swing.JLabel();
+        jLabel219 = new javax.swing.JLabel();
+        jLabel220 = new javax.swing.JLabel();
+        jLabel221 = new javax.swing.JLabel();
+        jLabel222 = new javax.swing.JLabel();
+        jLabel223 = new javax.swing.JLabel();
+        jLabel224 = new javax.swing.JLabel();
+        jLabel225 = new javax.swing.JLabel();
+        jLabel226 = new javax.swing.JLabel();
+        jLabel227 = new javax.swing.JLabel();
+        jLabel228 = new javax.swing.JLabel();
+        jLabel229 = new javax.swing.JLabel();
+        jLabel230 = new javax.swing.JLabel();
+        jLabel232 = new javax.swing.JLabel();
+        jLabel234 = new javax.swing.JLabel();
+        jLabel236 = new javax.swing.JLabel();
+        jLabel238 = new javax.swing.JLabel();
+        txtHematokrit = new javax.swing.JTextField();
+        txtEritrosit = new javax.swing.JTextField();
+        txtVER_MCH = new javax.swing.JTextField();
+        txtHER_MCH = new javax.swing.JTextField();
+        txtKHER_MCHC = new javax.swing.JTextField();
+        txtRetikulosit = new javax.swing.JTextField();
+        txtLeukosit = new javax.swing.JTextField();
+        txtBasofil = new javax.swing.JTextField();
+        txtEosinofil = new javax.swing.JTextField();
+        txtBatang = new javax.swing.JTextField();
+        txtSegmen = new javax.swing.JTextField();
+        txtLimfosit = new javax.swing.JTextField();
+        txtMonosit = new javax.swing.JTextField();
+        txtWestergren = new javax.swing.JTextField();
+        txtTrombosit = new javax.swing.JTextField();
+        txtMasaPendarahan = new javax.swing.JTextField();
+        txtMasaPembekuan = new javax.swing.JTextField();
+        txtPembendungan = new javax.swing.JTextField();
+        txtRetraksi = new javax.swing.JTextField();
+        txtResistensiOsmotik = new javax.swing.JTextField();
+        txtSelLE = new javax.swing.JTextField();
+        txtReaksiLE = new javax.swing.JTextField();
+        txtMalaria = new javax.swing.JTextField();
+        txtGolDarah = new javax.swing.JTextField();
+        jLabel5 = new javax.swing.JLabel();
+        sv_hematologi = new javax.swing.JButton();
+        cn_hematologi = new javax.swing.JButton();
+        SEROLOGI = new javax.swing.JPanel();
+        jPanel9 = new javax.swing.JPanel();
+        judul = new javax.swing.JLabel();
+        pemeriksaan1 = new javax.swing.JLabel();
+        tpha = new javax.swing.JLabel();
+        vdrl = new javax.swing.JLabel();
+        wr = new javax.swing.JLabel();
+        HBsAg = new javax.swing.JLabel();
+        antihbs = new javax.swing.JLabel();
+        HbeAg = new javax.swing.JLabel();
+        antiHBe = new javax.swing.JLabel();
+        antiHBc = new javax.swing.JLabel();
+        antiHA = new javax.swing.JLabel();
+        AFP = new javax.swing.JLabel();
+        EA = new javax.swing.JLabel();
+        IgG = new javax.swing.JLabel();
+        IgA = new javax.swing.JLabel();
+        IgM = new javax.swing.JLabel();
+        IgE = new javax.swing.JLabel();
+        hasil1 = new javax.swing.JLabel();
+        rbtnTPHANeg = new javax.swing.JRadioButton();
+        rbtnTPHAPos = new javax.swing.JRadioButton();
+        rbtnVDRLNeg = new javax.swing.JRadioButton();
+        rbtnVDRLPos = new javax.swing.JRadioButton();
+        rbtnWRNeg = new javax.swing.JRadioButton();
+        rbtnWRPos = new javax.swing.JRadioButton();
+        rbtnHBsAgNeg = new javax.swing.JRadioButton();
+        rbtnHBsAgPos = new javax.swing.JRadioButton();
+        cmbAntiHBs = new javax.swing.JComboBox<>();
+        cmbHbeAg = new javax.swing.JComboBox<>();
+        cmbAntiHBe = new javax.swing.JComboBox<>();
+        cmbAntiHBc = new javax.swing.JComboBox<>();
+        cmbAntiHA = new javax.swing.JComboBox<>();
+        txtAFP = new javax.swing.JTextField();
+        txtEA = new javax.swing.JTextField();
+        txtIgG = new javax.swing.JTextField();
+        txtIgA = new javax.swing.JTextField();
+        txtIgM = new javax.swing.JTextField();
+        txtIgE = new javax.swing.JTextField();
+        ngAFP = new javax.swing.JLabel();
+        ugEA = new javax.swing.JLabel();
+        mgIgG = new javax.swing.JLabel();
+        mgIgA = new javax.swing.JLabel();
+        mgIgM = new javax.swing.JLabel();
+        mgIgE = new javax.swing.JLabel();
+        pemeriksaan2 = new javax.swing.JLabel();
+        typhusH = new javax.swing.JLabel();
+        paraAH = new javax.swing.JLabel();
+        paraBH = new javax.swing.JLabel();
+        paraCH = new javax.swing.JLabel();
+        typhusO = new javax.swing.JLabel();
+        paraAO = new javax.swing.JLabel();
+        paraBO = new javax.swing.JLabel();
+        paraCO = new javax.swing.JLabel();
+        asto = new javax.swing.JLabel();
+        raf = new javax.swing.JLabel();
+        crp = new javax.swing.JLabel();
+        t4 = new javax.swing.JLabel();
+        t3uptake = new javax.swing.JLabel();
+        t3 = new javax.swing.JLabel();
+        tsh = new javax.swing.JLabel();
+        ft1 = new javax.swing.JLabel();
+        cmbTyphusH = new javax.swing.JComboBox<>();
+        cmbParatyphusAH = new javax.swing.JComboBox<>();
+        cmbParatyphusBH = new javax.swing.JComboBox<>();
+        cmbParatyphusCH = new javax.swing.JComboBox<>();
+        cmbTyphusO = new javax.swing.JComboBox<>();
+        cmbParatyphusAO = new javax.swing.JComboBox<>();
+        cmbParatyphusBO = new javax.swing.JComboBox<>();
+        cmbParatyphusCO = new javax.swing.JComboBox<>();
+        txtASTO = new javax.swing.JTextField();
+        jLabelASTO = new javax.swing.JLabel();
+        rbtnCRPPos = new javax.swing.JRadioButton();
+        rbtnCRPNeg = new javax.swing.JRadioButton();
+        rbtnRAfNeg = new javax.swing.JRadioButton();
+        rbtnRAfPos = new javax.swing.JRadioButton();
+        txtT4 = new javax.swing.JTextField();
+        txtT3Uptake = new javax.swing.JTextField();
+        txtFTI = new javax.swing.JTextField();
+        txtT3 = new javax.swing.JTextField();
+        txtTSH = new javax.swing.JTextField();
+        jLabelt4 = new javax.swing.JLabel();
+        jLabelT3up = new javax.swing.JLabel();
+        jLabelFT = new javax.swing.JLabel();
+        jLabelT3 = new javax.swing.JLabel();
+        jLabelTSH = new javax.swing.JLabel();
+        hasil2 = new javax.swing.JLabel();
+        judul1 = new javax.swing.JLabel();
+        sv_serologi = new javax.swing.JButton();
+        cn_serologi = new javax.swing.JButton();
+        KIMIA1 = new javax.swing.JPanel();
+        jPanel2 = new javax.swing.JPanel();
+        jLabel6 = new javax.swing.JLabel();
+        jLabel59 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        jLabel22 = new javax.swing.JLabel();
+        jLabel23 = new javax.swing.JLabel();
+        jLabel39 = new javax.swing.JLabel();
+        jLabel42 = new javax.swing.JLabel();
+        jLabel43 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
+        jLabel10 = new javax.swing.JLabel();
+        jLabel11 = new javax.swing.JLabel();
+        jLabel12 = new javax.swing.JLabel();
+        jLabel13 = new javax.swing.JLabel();
+        jLabel14 = new javax.swing.JLabel();
+        jLabel15 = new javax.swing.JLabel();
+        jLabel16 = new javax.swing.JLabel();
+        jLabel17 = new javax.swing.JLabel();
+        jLabel18 = new javax.swing.JLabel();
+        jLabel19 = new javax.swing.JLabel();
+        jLabel20 = new javax.swing.JLabel();
+        jLabel21 = new javax.swing.JLabel();
+        jLabel24 = new javax.swing.JLabel();
+        jLabel25 = new javax.swing.JLabel();
+        jLabel26 = new javax.swing.JLabel();
+        jLabel27 = new javax.swing.JLabel();
+        jLabel28 = new javax.swing.JLabel();
+        jLabel29 = new javax.swing.JLabel();
+        jLabel30 = new javax.swing.JLabel();
+        jLabel31 = new javax.swing.JLabel();
+        jLabel32 = new javax.swing.JLabel();
+        jLabel33 = new javax.swing.JLabel();
+        jLabel34 = new javax.swing.JLabel();
+        jLabel35 = new javax.swing.JLabel();
+        jLabel36 = new javax.swing.JLabel();
+        jLabel37 = new javax.swing.JLabel();
+        jLabel38 = new javax.swing.JLabel();
+        jLabel40 = new javax.swing.JLabel();
+        jLabel41 = new javax.swing.JLabel();
+        jLabel48 = new javax.swing.JLabel();
+        jLabel53 = new javax.swing.JLabel();
+        jLabel54 = new javax.swing.JLabel();
+        jLabel55 = new javax.swing.JLabel();
+        jLabel56 = new javax.swing.JLabel();
+        jLabel57 = new javax.swing.JLabel();
+        jLabel58 = new javax.swing.JLabel();
+        txtBilirubinTotal = new javax.swing.JTextField();
+        txtBilirubinIndirek = new javax.swing.JTextField();
+        txtBilirubinDirek = new javax.swing.JTextField();
+        txtFosfataseAlkali = new javax.swing.JTextField();
+        txtIndeksIkterus = new javax.swing.JTextField();
+        txtFosfatAsamTotal = new javax.swing.JTextField();
+        txtProteinTotal = new javax.swing.JTextField();
+        txtAlbumin = new javax.swing.JTextField();
+        txtGlobulin = new javax.swing.JTextField();
+        txtAlfa1Globulin = new javax.swing.JTextField();
+        txtAlfa2Globulin = new javax.swing.JTextField();
+        txtGamaGlobulin = new javax.swing.JTextField();
+        txtElektroAlbumin = new javax.swing.JTextField();
+        txtBetaGlobulin = new javax.swing.JTextField();
+        jLabel60 = new javax.swing.JLabel();
+        jLabel61 = new javax.swing.JLabel();
+        txtRetensiBSP = new javax.swing.JTextField();
+        jLabel62 = new javax.swing.JLabel();
+        jLabel63 = new javax.swing.JLabel();
+        jLabel64 = new javax.swing.JLabel();
+        txtTTT = new javax.swing.JTextField();
+        jLabel44 = new javax.swing.JLabel();
+        jLabel45 = new javax.swing.JLabel();
+        txtKunkel = new javax.swing.JTextField();
+        txtLipidaTotal = new javax.swing.JTextField();
+        txtKolesterolTotal = new javax.swing.JTextField();
+        txtBetaLipoprotein = new javax.swing.JTextField();
+        txtUreum = new javax.swing.JTextField();
+        txtKreatinin = new javax.swing.JTextField();
+        txtAsamUrat = new javax.swing.JTextField();
+        txtCa = new javax.swing.JTextField();
+        txtP = new javax.swing.JTextField();
+        txtNa = new javax.swing.JTextField();
+        txtK = new javax.swing.JTextField();
+        txtCl = new javax.swing.JTextField();
+        jLabel65 = new javax.swing.JLabel();
+        jLabel66 = new javax.swing.JLabel();
+        txtHdl = new javax.swing.JTextField();
+        txtLdl = new javax.swing.JTextField();
+        jLabel67 = new javax.swing.JLabel();
+        txtTrigliserida = new javax.swing.JTextField();
+        jLabel46 = new javax.swing.JLabel();
+        jLabel47 = new javax.swing.JLabel();
+        jLabel49 = new javax.swing.JLabel();
+        jLabel50 = new javax.swing.JLabel();
+        jLabel51 = new javax.swing.JLabel();
+        jLabel52 = new javax.swing.JLabel();
+        jLabel68 = new javax.swing.JLabel();
+        jLabel69 = new javax.swing.JLabel();
+        jLabel70 = new javax.swing.JLabel();
+        jLabel71 = new javax.swing.JLabel();
+        jLabel72 = new javax.swing.JLabel();
+        jLabel73 = new javax.swing.JLabel();
+        jLabel74 = new javax.swing.JLabel();
+        jLabel75 = new javax.swing.JLabel();
+        sv_kimia1 = new javax.swing.JButton();
+        cn_kimia2 = new javax.swing.JButton();
+        KIMIA2 = new javax.swing.JPanel();
+        jPanel11 = new javax.swing.JPanel();
+        jLabel358 = new javax.swing.JLabel();
+        jLabel359 = new javax.swing.JLabel();
+        jLabel360 = new javax.swing.JLabel();
+        jSeparator1 = new javax.swing.JSeparator();
+        jLabel361 = new javax.swing.JLabel();
+        jLabel362 = new javax.swing.JLabel();
+        jLabel363 = new javax.swing.JLabel();
+        jLabel364 = new javax.swing.JLabel();
+        jLabel365 = new javax.swing.JLabel();
+        jLabel366 = new javax.swing.JLabel();
+        jLabel367 = new javax.swing.JLabel();
+        jLabel368 = new javax.swing.JLabel();
+        jLabel369 = new javax.swing.JLabel();
+        jLabel370 = new javax.swing.JLabel();
+        jLabel371 = new javax.swing.JLabel();
+        jLabel372 = new javax.swing.JLabel();
+        jLabel373 = new javax.swing.JLabel();
+        jLabel374 = new javax.swing.JLabel();
+        jLabel375 = new javax.swing.JLabel();
+        jLabel376 = new javax.swing.JLabel();
+        jLabel377 = new javax.swing.JLabel();
+        txtPuasa = new javax.swing.JTextField();
+        txtPostprandial = new javax.swing.JTextField();
+        txtKurvaPuasa = new javax.swing.JTextField();
+        txtPk11 = new javax.swing.JTextField();
+        txtPk16 = new javax.swing.JTextField();
+        txtToleransi = new javax.swing.JTextField();
+        txt1Jam = new javax.swing.JTextField();
+        txt2Jam = new javax.swing.JTextField();
+        txt3Jam = new javax.swing.JTextField();
+        txt2Jam1_5 = new javax.swing.JTextField();
+        cbReduksi = new javax.swing.JComboBox<>();
+        cbBdKeton = new javax.swing.JComboBox<>();
+        jLabel378 = new javax.swing.JLabel();
+        jLabel379 = new javax.swing.JLabel();
+        txtAST = new javax.swing.JTextField();
+        jLabel380 = new javax.swing.JLabel();
+        jLabel381 = new javax.swing.JLabel();
+        txtALT = new javax.swing.JTextField();
+        jLabel382 = new javax.swing.JLabel();
+        jLabel383 = new javax.swing.JLabel();
+        txtLDH = new javax.swing.JTextField();
+        jLabel384 = new javax.swing.JLabel();
+        jLabel385 = new javax.swing.JLabel();
+        jLabel386 = new javax.swing.JLabel();
+        txtAlfaHBDH = new javax.swing.JTextField();
+        jLabel387 = new javax.swing.JLabel();
+        txtHbA1c = new javax.swing.JTextField();
+        jLabel388 = new javax.swing.JLabel();
+        jLabel389 = new javax.swing.JLabel();
+        txtCCT = new javax.swing.JTextField();
+        jLabel390 = new javax.swing.JLabel();
+        jLabel391 = new javax.swing.JLabel();
+        txtKreatininDarah = new javax.swing.JTextField();
+        jLabel392 = new javax.swing.JLabel();
+        jLabel393 = new javax.swing.JLabel();
+        jLabel394 = new javax.swing.JLabel();
+        txtKreatininUrin = new javax.swing.JTextField();
+        jLabel395 = new javax.swing.JLabel();
+        txtVolumUrin = new javax.swing.JTextField();
+        jLabel396 = new javax.swing.JLabel();
+        jLabel397 = new javax.swing.JLabel();
+        txtTinggiBadan = new javax.swing.JTextField();
+        jLabel398 = new javax.swing.JLabel();
+        txtUreaClearance = new javax.swing.JTextField();
+        jLabel399 = new javax.swing.JLabel();
+        jLabel400 = new javax.swing.JLabel();
+        jLabel401 = new javax.swing.JLabel();
+        txtUreumDarah = new javax.swing.JTextField();
+        txtWaktuUrin = new javax.swing.JTextField();
+        jLabel402 = new javax.swing.JLabel();
+        jLabel403 = new javax.swing.JLabel();
+        txtBeratBadan = new javax.swing.JTextField();
+        jLabel404 = new javax.swing.JLabel();
+        jLabel405 = new javax.swing.JLabel();
+        jLabel406 = new javax.swing.JLabel();
+        txtUreumUrin = new javax.swing.JTextField();
+        jLabel409 = new javax.swing.JLabel();
+        txtVolumUrin2 = new javax.swing.JTextField();
+        jLabel410 = new javax.swing.JLabel();
+        jLabel411 = new javax.swing.JLabel();
+        txtTinggiBadan2 = new javax.swing.JTextField();
+        txtWaktuUrin2 = new javax.swing.JTextField();
+        jLabel412 = new javax.swing.JLabel();
+        jLabel413 = new javax.swing.JLabel();
+        txtBeratBadan2 = new javax.swing.JTextField();
+        jLabel414 = new javax.swing.JLabel();
+        jLabel415 = new javax.swing.JLabel();
+        jLabel416 = new javax.swing.JLabel();
+        jLabel417 = new javax.swing.JLabel();
+        txtCK = new javax.swing.JTextField();
+        jLabel418 = new javax.swing.JLabel();
+        jLabel419 = new javax.swing.JLabel();
+        txtGamaGT = new javax.swing.JTextField();
+        jLabel420 = new javax.swing.JLabel();
+        txtCHE = new javax.swing.JTextField();
+        jLabel421 = new javax.swing.JLabel();
+        jLabel422 = new javax.swing.JLabel();
+        sv_kimia2 = new javax.swing.JButton();
+        cn_kimia3 = new javax.swing.JButton();
+        TINJA = new javax.swing.JPanel();
+        jPanel8 = new javax.swing.JPanel();
+        jLabel293 = new javax.swing.JLabel();
+        jLabel294 = new javax.swing.JLabel();
+        jLabel295 = new javax.swing.JLabel();
+        jLabel296 = new javax.swing.JLabel();
+        jLabel297 = new javax.swing.JLabel();
+        jLabel298 = new javax.swing.JLabel();
+        jLabel299 = new javax.swing.JLabel();
+        jLabel300 = new javax.swing.JLabel();
+        TWarna = new javax.swing.JTextField();
+        TKonsistensi = new javax.swing.JComboBox<>();
+        TLendirN = new javax.swing.JRadioButton();
+        TDarahN = new javax.swing.JRadioButton();
+        TNanahN = new javax.swing.JRadioButton();
+        TLendirP = new javax.swing.JRadioButton();
+        TDarahP = new javax.swing.JRadioButton();
+        TNanahP = new javax.swing.JRadioButton();
+        jLabel301 = new javax.swing.JLabel();
+        jLabel302 = new javax.swing.JLabel();
+        jLabel303 = new javax.swing.JLabel();
+        jLabel304 = new javax.swing.JLabel();
+        jLabel305 = new javax.swing.JLabel();
+        jLabel306 = new javax.swing.JLabel();
+        jLabel307 = new javax.swing.JLabel();
+        jLabel308 = new javax.swing.JLabel();
+        jLabel309 = new javax.swing.JLabel();
+        TLekosit = new javax.swing.JTextField();
+        TEritrosit = new javax.swing.JTextField();
+        TEcoliN = new javax.swing.JRadioButton();
+        TEhistolyticaN = new javax.swing.JRadioButton();
+        TTelurcacingN = new javax.swing.JRadioButton();
+        TAnkylotomaN = new javax.swing.JRadioButton();
+        TTrichiurisN = new javax.swing.JRadioButton();
+        TLLN = new javax.swing.JRadioButton();
+        TEcoliP = new javax.swing.JRadioButton();
+        TEhistolyticaP = new javax.swing.JRadioButton();
+        TTelurcacingP = new javax.swing.JRadioButton();
+        TAnkylotomaP = new javax.swing.JRadioButton();
+        TTrichiurisP = new javax.swing.JRadioButton();
+        TLLP = new javax.swing.JRadioButton();
+        jLabel310 = new javax.swing.JLabel();
+        jLabel311 = new javax.swing.JLabel();
+        jLabel312 = new javax.swing.JLabel();
+        jLabel313 = new javax.swing.JLabel();
+        jLabel314 = new javax.swing.JLabel();
+        jLabel315 = new javax.swing.JLabel();
+        jLabel316 = new javax.swing.JLabel();
+        jLabel317 = new javax.swing.JLabel();
+        TAmylumN = new javax.swing.JRadioButton();
+        TLemakN = new javax.swing.JRadioButton();
+        TSeratN = new javax.swing.JRadioButton();
+        TSeratototN = new javax.swing.JRadioButton();
+        TDarahsamarN = new javax.swing.JRadioButton();
+        TAmylumP = new javax.swing.JRadioButton();
+        TLemakP = new javax.swing.JRadioButton();
+        TSeratP = new javax.swing.JRadioButton();
+        TSeratototP = new javax.swing.JRadioButton();
+        TDarahsamarP = new javax.swing.JRadioButton();
+        jLabel318 = new javax.swing.JLabel();
+        sv_tinja = new javax.swing.JButton();
+        cn_tinja = new javax.swing.JButton();
+        id_daftar = new javax.swing.JComboBox<>();
+        jLabel76 = new javax.swing.JLabel();
+        nm_pasien = new javax.swing.JLabel();
+        nm_dokter = new javax.swing.JLabel();
+        jLabel81 = new javax.swing.JLabel();
+        jLabel82 = new javax.swing.JLabel();
+        jLabel83 = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        tb_rincian = new javax.swing.JTable();
+        sv_hasil = new javax.swing.JButton();
+        cancel = new javax.swing.JButton();
+        Layanan = new javax.swing.JComboBox<>();
+        bt_tambahLayanan = new javax.swing.JButton();
+        jLabel77 = new javax.swing.JLabel();
+
+        setLayout(new java.awt.CardLayout());
+
+        main_panel.setLayout(new java.awt.CardLayout());
+
+        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+
+        jLabel1.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel1.setFont(new java.awt.Font("Georgia", 1, 24)); // NOI18N
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setText("INPUT HASIL PEMERIKSAAN");
+        jLabel1.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(0, 0, 0)));
+
+        jLabel2.setFont(new java.awt.Font("Georgia", 0, 18)); // NOI18N
+        jLabel2.setText("Pendaftaran");
+
+        jLabel3.setFont(new java.awt.Font("Georgia", 0, 18)); // NOI18N
+        jLabel3.setText("Tambah Layanan");
+
+        TabHasil.setBackground(new java.awt.Color(255, 255, 255));
+        TabHasil.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        URINE.setBackground(new java.awt.Color(255, 255, 255));
+
+        jPanel10.setBackground(new java.awt.Color(255, 255, 255));
+
+        jLabel327.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel327.setFont(new java.awt.Font("Georgia", 1, 24)); // NOI18N
+        jLabel327.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel327.setText("PEMERIKSAAN URINE");
+
+        jLabel328.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel328.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel328.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel328.setText("PEMERIKSAAN");
+
+        jLabel329.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel329.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel329.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel329.setText("HASIL");
+
+        jLabel330.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel330.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel330.setText("Warna");
+        jLabel330.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel330.setFocusable(false);
+        jLabel330.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        jLabel331.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel331.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel331.setText("Kerjernihan");
+        jLabel331.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel331.setFocusable(false);
+        jLabel331.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        jLabel332.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel332.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel332.setText("Berat Jenis");
+        jLabel332.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel332.setFocusable(false);
+        jLabel332.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        jLabel333.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel333.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel333.setText("Reaksi");
+        jLabel333.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel333.setFocusable(false);
+        jLabel333.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        jLabel334.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel334.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel334.setText("Protein");
+        jLabel334.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel334.setFocusable(false);
+        jLabel334.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        jLabel335.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel335.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel335.setText("Protein Esbach");
+        jLabel335.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel335.setFocusable(false);
+        jLabel335.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        jLabel336.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel336.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel336.setText("Protein Bence Jones");
+        jLabel336.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel336.setFocusable(false);
+        jLabel336.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        jLabel337.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel337.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel337.setText("Reduksi");
+        jLabel337.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel337.setFocusable(false);
+        jLabel337.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        jLabel338.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel338.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel338.setText("Reduksi Urin 4 Porsi");
+        jLabel338.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel338.setFocusable(false);
+        jLabel338.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        jLabel339.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel339.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel339.setText("Benda Keton");
+        jLabel339.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel339.setFocusable(false);
+        jLabel339.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        jLabel340.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel340.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel340.setText("Darah Samar");
+        jLabel340.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel340.setFocusable(false);
+        jLabel340.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        jLabel341.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel341.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel341.setText("Tes Kehamilan");
+        jLabel341.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel341.setFocusable(false);
+        jLabel341.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        cmbWarna.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cmbWarna.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "Kuning Muda", "Kuning Tua" }));
+
+        cmbKejernihan.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cmbKejernihan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "Jernih", "Agak Keruh", "Keruh" }));
+
+        cmbBeratJenis.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cmbBeratJenis.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "1.005", "1.010", "1.015", "1.020", "1.025", "1.030" }));
+
+        cmbReaksi.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cmbReaksi.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "5.0", "5.5", "6.0", "6.5", "7.0", "7.5", "8.0" }));
+
+        cmbProtein.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cmbProtein.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]/Positif 1", "[++]/Positif 2", "[+++]/Positfi3", "[++++]/Positif 4" }));
+
+        neg_PE.setBackground(new java.awt.Color(255, 255, 255));
+        groupEsbach.add(neg_PE);
+        neg_PE.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        neg_PE.setText("Negative");
+
+        pos_PE.setBackground(new java.awt.Color(255, 255, 255));
+        groupEsbach.add(pos_PE);
+        pos_PE.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        pos_PE.setText("Positive");
+
+        neg_PBJ.setBackground(new java.awt.Color(255, 255, 255));
+        groupBenceJones.add(neg_PBJ);
+        neg_PBJ.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        neg_PBJ.setText("Negative");
+
+        pos_PBJ.setBackground(new java.awt.Color(255, 255, 255));
+        groupBenceJones.add(pos_PBJ);
+        pos_PBJ.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        pos_PBJ.setText("Positive");
+
+        cmbReduksi.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cmbReduksi.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]/Positif 1", "[++]/Positif 2", "[+++]/Positfi3", "[++++]/Positif 4" }));
+
+        neg_BK.setBackground(new java.awt.Color(255, 255, 255));
+        groupBendaKeton.add(neg_BK);
+        neg_BK.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        neg_BK.setText("Negative");
+
+        pos_BK.setBackground(new java.awt.Color(255, 255, 255));
+        groupBendaKeton.add(pos_BK);
+        pos_BK.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        pos_BK.setText("Positive");
+
+        pos_DS.setBackground(new java.awt.Color(255, 255, 255));
+        groupDarahSamar.add(pos_DS);
+        pos_DS.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        pos_DS.setText("Positive");
+
+        neg_DS.setBackground(new java.awt.Color(255, 255, 255));
+        groupDarahSamar.add(neg_DS);
+        neg_DS.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        neg_DS.setText("Negative");
+
+        neg_TK.setBackground(new java.awt.Color(255, 255, 255));
+        groupTesKehamilan.add(neg_TK);
+        neg_TK.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        neg_TK.setText("Negative");
+
+        pos_TK.setBackground(new java.awt.Color(255, 255, 255));
+        groupTesKehamilan.add(pos_TK);
+        pos_TK.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        pos_TK.setText("Positive");
+
+        jLabel342.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel342.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        jLabel342.setText("pk 6.00");
+
+        jLabel343.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel343.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        jLabel343.setText("12.00");
+
+        jLabel344.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel344.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        jLabel344.setText("18.00");
+
+        jLabel345.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel345.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        jLabel345.setText("22.00");
+
+        jLabel346.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel346.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel346.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel346.setText("PEMERIKSAAN");
+
+        jLabel347.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel347.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel347.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel347.setText("HASIL");
+
+        jLabel348.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel348.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel348.setText("Sendimen Eritrosit");
+        jLabel348.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel348.setFocusable(false);
+        jLabel348.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        jLabel349.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel349.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel349.setText("Lekosi");
+        jLabel349.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel349.setFocusable(false);
+        jLabel349.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        jLabel350.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel350.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel350.setText("Silinder");
+        jLabel350.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel350.setFocusable(false);
+        jLabel350.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        jLabel351.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel351.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel351.setText("Epitel");
+        jLabel351.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel351.setFocusable(false);
+        jLabel351.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        jLabel352.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel352.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel352.setText("Kristal");
+        jLabel352.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel352.setFocusable(false);
+        jLabel352.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        jLabel353.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel353.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel353.setText("Bakteri");
+        jLabel353.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel353.setFocusable(false);
+        jLabel353.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        jLabel354.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel354.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel354.setText("Bilirubin");
+        jLabel354.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel354.setFocusable(false);
+        jLabel354.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        jLabel355.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel355.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel355.setText("Urobilinogen");
+        jLabel355.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel355.setFocusable(false);
+        jLabel355.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        jLabel356.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel356.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel356.setText("Urobilin");
+        jLabel356.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel356.setFocusable(false);
+        jLabel356.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        jLabel357.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel357.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel357.setText("Nitrit");
+        jLabel357.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel357.setFocusable(false);
+        jLabel357.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
+        cmbSendimenEritrosit.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cmbSendimenEritrosit.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "1-2", "2-3", "3-4", "4-5", "5-6", "6-7", "7-8", "8-9", "9-10", "Banyak - Penuh" }));
+
+        cmbLekosit.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cmbLekosit.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "1-2", "2-3", "3-4", "4-5", "5-6", "6-7", "7-8", "8-9", "9-10", "Banyak - Penuh" }));
+
+        neg_S.setBackground(new java.awt.Color(255, 255, 255));
+        groupSilinder.add(neg_S);
+        neg_S.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        neg_S.setText("Negative");
+
+        pos_S.setBackground(new java.awt.Color(255, 255, 255));
+        groupSilinder.add(pos_S);
+        pos_S.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        pos_S.setText("Positive");
+
+        cmbEpitel.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cmbEpitel.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]/Positif 1", "[++]/Positif 2", "[+++]/Positfi3", "[++++]/Positif 4" }));
+
+        cmbKristal.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cmbKristal.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "Urat Amorf", "Asam Urat", "Ca. Oxalat", "Tripel Postat" }));
+
+        cmbKristal2.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cmbKristal2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]/Positif 1", "[++]/Positif 2", "[+++]/Positfi3", "[++++]/Positif 4" }));
+
+        cmbBakteri.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cmbBakteri.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]/Positif 1", "[++]/Positif 2", "[+++]/Positfi3", "[++++]/Positif 4" }));
+
+        cmbBilirubin.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cmbBilirubin.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "", "[-]/Negative", "[+]/Positif 1", "[++]/Positif 2", "[+++]/Positfi3", "[++++]/Positif 4" }));
+
+        cmbUrobilinogen.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cmbUrobilinogen.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "", "[-]/Negative", "[+]/Positif 1", "[++]/Positif 2", "[+++]/Positfi3", "[++++]/Positif 4" }));
+
+        cmbUrobilin.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cmbUrobilin.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]/Positif 1", "[++]/Positif 2", "[+++]/Positfi3", "[++++]/Positif 4" }));
+
+        cmbNitrit.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cmbNitrit.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]/Positif 1", "[++]/Positif 2", "[+++]/Positfi3", "[++++]/Positif 4" }));
+
+        jLabel4.setText("jLabel4");
+        jLabel4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        sv_urine.setBackground(new java.awt.Color(0, 255, 0));
+        sv_urine.setFont(new java.awt.Font("Georgia", 1, 12)); // NOI18N
+        sv_urine.setText("SAVE");
+        sv_urine.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        sv_urine.setBorderPainted(false);
+        sv_urine.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                sv_urineActionPerformed(evt);
+            }
+        });
+
+        cn_urine.setBackground(new java.awt.Color(255, 102, 102));
+        cn_urine.setFont(new java.awt.Font("Georgia", 1, 12)); // NOI18N
+        cn_urine.setText("CANCEL");
+        cn_urine.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        cn_urine.setBorderPainted(false);
+
+        javax.swing.GroupLayout jPanel10Layout = new javax.swing.GroupLayout(jPanel10);
+        jPanel10.setLayout(jPanel10Layout);
+        jPanel10Layout.setHorizontalGroup(
+            jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(jPanel10Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel327, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(jPanel10Layout.createSequentialGroup()
+                        .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel10Layout.createSequentialGroup()
+                                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel340, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel341, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(jPanel10Layout.createSequentialGroup()
+                                        .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                            .addComponent(jLabel328, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(jLabel331, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(jLabel332, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(jLabel333, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(jLabel335, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(jLabel334, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(jLabel336, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(jLabel337, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(jLabel339, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(jLabel338, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(jLabel330, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addGap(18, 18, 18)
+                                        .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(jLabel329, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addGroup(jPanel10Layout.createSequentialGroup()
+                                                .addComponent(neg_PBJ)
+                                                .addGap(18, 18, 18)
+                                                .addComponent(pos_PBJ))
+                                            .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                                .addComponent(cmbKejernihan, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                                .addComponent(cmbBeratJenis, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                                .addComponent(cmbProtein, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                                .addComponent(cmbWarna, 0, 215, Short.MAX_VALUE)
+                                                .addComponent(cmbReaksi, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                            .addGroup(jPanel10Layout.createSequentialGroup()
+                                                .addComponent(neg_PE)
+                                                .addGap(18, 18, 18)
+                                                .addComponent(pos_PE))
+                                            .addComponent(cmbReduksi, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addGroup(jPanel10Layout.createSequentialGroup()
+                                                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                                    .addComponent(neg_TK)
+                                                    .addComponent(neg_BK, javax.swing.GroupLayout.Alignment.LEADING)
+                                                    .addComponent(neg_DS, javax.swing.GroupLayout.Alignment.LEADING))
+                                                .addGap(18, 18, 18)
+                                                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                    .addComponent(pos_DS)
+                                                    .addComponent(pos_BK)
+                                                    .addComponent(pos_TK)))
+                                            .addGroup(jPanel10Layout.createSequentialGroup()
+                                                .addGap(3, 3, 3)
+                                                .addComponent(jLabel342)
+                                                .addGap(18, 18, 18)
+                                                .addComponent(jLabel343)
+                                                .addGap(18, 18, 18)
+                                                .addComponent(jLabel344)
+                                                .addGap(18, 18, 18)
+                                                .addComponent(jLabel345)))))
+                                .addGap(18, 18, 18)
+                                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(jLabel346, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jLabel348, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jLabel349, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jLabel350, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jLabel351, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jLabel352, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jLabel353, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jLabel354, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jLabel355, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jLabel356, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jLabel357, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(18, 18, 18)
+                                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel347, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(cmbNitrit, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(cmbUrobilin, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(cmbUrobilinogen, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(cmbBilirubin, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(cmbBakteri, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(cmbLekosit, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(cmbSendimenEritrosit, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(jPanel10Layout.createSequentialGroup()
+                                        .addComponent(neg_S)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(pos_S))
+                                    .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                        .addGroup(jPanel10Layout.createSequentialGroup()
+                                            .addComponent(cmbKristal, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(cmbKristal2, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addComponent(cmbEpitel, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addGroup(jPanel10Layout.createSequentialGroup()
+                                .addComponent(sv_urine, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(cn_urine, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
+        );
+        jPanel10Layout.setVerticalGroup(
+            jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel10Layout.createSequentialGroup()
+                .addComponent(jLabel327, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 4, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabel328, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel329, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabel346, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel347, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(cmbWarna, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel348, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(cmbSendimenEritrosit, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jLabel330, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel331, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbKejernihan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel349, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbLekosit, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel332, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbBeratJenis, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel350, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(neg_S)
+                    .addComponent(pos_S))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel333, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbReaksi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel334, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbProtein, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel351, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbEpitel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel335, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(neg_PE)
+                    .addComponent(pos_PE)
+                    .addComponent(jLabel352, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbKristal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbKristal2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel336, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(neg_PBJ)
+                    .addComponent(pos_PBJ)
+                    .addComponent(jLabel353, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbBakteri, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel337, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbReduksi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel338, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel342)
+                    .addComponent(jLabel343)
+                    .addComponent(jLabel344)
+                    .addComponent(jLabel345)
+                    .addComponent(jLabel354, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbBilirubin, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel339, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(neg_BK)
+                    .addComponent(pos_BK)
+                    .addComponent(jLabel355, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbUrobilinogen, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel340, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(pos_DS)
+                    .addComponent(neg_DS)
+                    .addComponent(jLabel356, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbUrobilin, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel341, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(neg_TK)
+                    .addComponent(pos_TK)
+                    .addComponent(jLabel357, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbNitrit, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(cn_urine, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(sv_urine, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
+        );
+
+        javax.swing.GroupLayout URINELayout = new javax.swing.GroupLayout(URINE);
+        URINE.setLayout(URINELayout);
+        URINELayout.setHorizontalGroup(
+            URINELayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+        );
+        URINELayout.setVerticalGroup(
+            URINELayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(URINELayout.createSequentialGroup()
+                .addComponent(jPanel10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+
+        TabHasil.addTab("URINE", URINE);
+
+        HEMATOLOGI.setBackground(new java.awt.Color(255, 255, 255));
+
+        jPanel7.setBackground(java.awt.Color.white);
+        jPanel7.setFont(new java.awt.Font("Times New Roman", 1, 24)); // NOI18N
+
+        jLabel181.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel181.setFont(new java.awt.Font("Georgia", 1, 18)); // NOI18N
+        jLabel181.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel181.setText("PEMERIKSAAN HEMATOLOGI");
+        jLabel181.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+
+        jLabel182.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel182.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel182.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel182.setText(" PEMERIKSAAN");
+
+        jLabel183.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel183.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel183.setText("<html>&nbsp;&nbsp;Hemoglobin<br>&nbsp;&nbsp;(Foto Elektrik)</html>");
+        jLabel183.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel184.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel184.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel184.setText("  Hematokrit (PVC)");
+        jLabel184.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel185.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel185.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel185.setText("  Eritrosit");
+        jLabel185.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel186.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel186.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel186.setText("  VER (MCH)");
+        jLabel186.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel187.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel187.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel187.setText("  HER (MCH)");
+        jLabel187.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel188.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel188.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel188.setText("  KHER (MCHC)");
+        jLabel188.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel189.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel189.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel189.setText("  Retikulosit");
+        jLabel189.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel190.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel190.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel190.setText("  Lekosit");
+        jLabel190.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel191.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel191.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel191.setText("<html>Hitung Jenis : <br>basofil</html>");
+        jLabel191.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel192.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel192.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel192.setText("Eosinofil");
+        jLabel192.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel193.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel193.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel193.setText("Batang");
+        jLabel193.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel194.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel194.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel194.setText("Segmen");
+        jLabel194.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel195.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel195.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel195.setText("Limfosit");
+        jLabel195.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel196.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel196.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel196.setText("Monosit");
+        jLabel196.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel197.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel197.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel197.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel197.setText("HASIL");
+
+        txtHemoglobin.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtHemoglobin.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel198.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel198.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel198.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel198.setText(" NILAI NORMAL");
+
+        jLabel199.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel199.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel199.setText("<html>13-16 (Laki)<br>12-14 (Perem) g/dl</html>");
+        jLabel199.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel200.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel200.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel200.setText("<html>40-48 (Laki)<br>37-43 (Perem) Vol%</html>");
+        jLabel200.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel201.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel201.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel201.setText("<html>4.5-5.5 (Laki)<br>4-5 (Perem) Juta/ul</html>");
+        jLabel201.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel202.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel202.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel202.setText("82 - 92 u3");
+        jLabel202.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel203.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel203.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel203.setText("27 - 31 pg");
+        jLabel203.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel204.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel204.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel204.setText("32 - 36 %");
+        jLabel204.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel205.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel205.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel205.setText("<html>5-15/1000 eritrosit<br>25000-75000</html>");
+        jLabel205.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel206.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel206.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel206.setText("  ul50000-10000/ul");
+        jLabel206.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel207.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel207.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel207.setText("  0 - 1 %");
+        jLabel207.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel208.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel208.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel208.setText("  1 - 3 ");
+        jLabel208.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel209.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel209.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel209.setText("  2 - 6 ");
+        jLabel209.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel210.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel210.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel210.setText("  50 - 70 ");
+        jLabel210.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel211.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel211.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel211.setText("  20 - 40 ");
+        jLabel211.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel212.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel212.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel212.setText("  2 - 8");
+        jLabel212.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel213.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel213.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel213.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel213.setText(" PEMERIKSAAN");
+
+        jLabel214.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel214.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel214.setText("<html>Laju endap (LED)<br>Wintrobe</html>");
+        jLabel214.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel215.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel215.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel215.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel215.setText("HASIL");
+
+        txtLED.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtLED.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel216.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel216.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel216.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel216.setText(" NILAI NORMAL");
+
+        jLabel217.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel217.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel217.setText("<html>&lt;<10 mm/setelah (Laki)<br>&lt;<20 1 jam (Per)</html>");
+        jLabel217.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel218.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel218.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel218.setText("  Westergren");
+        jLabel218.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel219.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel219.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel219.setText("<html>&lt;<10 mm/setelah (Laki)<br>&lt;<15 1jam (Per)");
+        jLabel219.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel220.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel220.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel220.setText("  Trombosit");
+        jLabel220.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel221.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel221.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel221.setText("<html>300-800/100 lapangan<br>150000-350000/ul</html>");
+        jLabel221.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel222.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel222.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel222.setText("  Masa Pendarahan");
+        jLabel222.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel223.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel223.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel223.setText("  lvy 1-6 menit");
+        jLabel223.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel224.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel224.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel224.setText("  Masa Pembekuan");
+        jLabel224.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel225.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel225.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel225.setText("<html>Ice-While<br>&nbsp;10-15 menit</html>");
+        jLabel225.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel226.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel226.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel226.setText("<html> Percobaan<br>Pembendungan</html>");
+        jLabel226.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel227.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel227.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel227.setText("<html>Quick<br>&nbsp;11-14 detik</html>");
+        jLabel227.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel228.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel228.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel228.setText(" Retraksi bekuan");
+        jLabel228.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel229.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel229.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel229.setText("<html>Rumpel<br>&nbsp;<10 Poteciae</html>");
+        jLabel229.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel230.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel230.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel230.setText(" Resistensi osmotik");
+        jLabel230.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel232.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel232.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel232.setText(" Sel LE");
+        jLabel232.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel234.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel234.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel234.setText(" Reaksi LE");
+        jLabel234.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel236.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel236.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel236.setText(" Malaria");
+        jLabel236.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel238.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel238.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel238.setText("Gol Darah");
+        jLabel238.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtHematokrit.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtHematokrit.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtEritrosit.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtEritrosit.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtVER_MCH.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtVER_MCH.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtHER_MCH.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtHER_MCH.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtKHER_MCHC.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtKHER_MCHC.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtRetikulosit.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtRetikulosit.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtLeukosit.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtLeukosit.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtBasofil.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtBasofil.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtEosinofil.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtEosinofil.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtBatang.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtBatang.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtSegmen.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtSegmen.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtLimfosit.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtLimfosit.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtMonosit.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtMonosit.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtWestergren.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtWestergren.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtTrombosit.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtTrombosit.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtMasaPendarahan.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtMasaPendarahan.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtMasaPembekuan.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtMasaPembekuan.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtPembendungan.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtPembendungan.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtRetraksi.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtRetraksi.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtResistensiOsmotik.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtResistensiOsmotik.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtSelLE.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtSelLE.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtReaksiLE.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtReaksiLE.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtMalaria.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtMalaria.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtGolDarah.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtGolDarah.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        sv_hematologi.setBackground(new java.awt.Color(0, 255, 0));
+        sv_hematologi.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        sv_hematologi.setText("SAVE");
+        sv_hematologi.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        sv_hematologi.setBorderPainted(false);
+        sv_hematologi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                sv_hematologiActionPerformed(evt);
+            }
+        });
+
+        cn_hematologi.setBackground(new java.awt.Color(255, 102, 102));
+        cn_hematologi.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        cn_hematologi.setText("CANCEL");
+        cn_hematologi.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        cn_hematologi.setBorderPainted(false);
+
+        javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
+        jPanel7.setLayout(jPanel7Layout);
+        jPanel7Layout.setHorizontalGroup(
+            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(jPanel7Layout.createSequentialGroup()
+                .addGap(10, 10, 10)
+                .addComponent(sv_hematologi, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(cn_hematologi, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(jPanel7Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel183, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel184, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel185, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel186, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel187, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel188, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel189, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel190, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel191, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel192, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel193, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel194, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel195, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel196, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel182))
+                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel7Layout.createSequentialGroup()
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(txtVER_MCH))
+                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel7Layout.createSequentialGroup()
+                            .addGap(4, 4, 4)
+                            .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(txtHemoglobin)
+                                .addComponent(txtHematokrit)))
+                        .addGroup(jPanel7Layout.createSequentialGroup()
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addComponent(jLabel197, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtEritrosit, javax.swing.GroupLayout.DEFAULT_SIZE, 110, Short.MAX_VALUE))))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel7Layout.createSequentialGroup()
+                        .addGap(4, 4, 4)
+                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtHER_MCH, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtKHER_MCHC, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtRetikulosit, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtLeukosit, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtBasofil, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtEosinofil, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtBatang, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtSegmen, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtLimfosit, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtMonosit, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGap(6, 6, Short.MAX_VALUE)
+                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel209, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel208, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel207, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel206, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel199, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jLabel198, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 138, Short.MAX_VALUE)
+                    .addComponent(jLabel200, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jLabel201, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jLabel202, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel203, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel204, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel205, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jLabel210, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel211, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel212, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(28, 28, 28)
+                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jLabel230, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel214)
+                    .addComponent(jLabel218, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel222, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel224, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel226)
+                    .addComponent(jLabel228, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel220, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel213, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel232, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel234, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel236, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel238, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel7Layout.createSequentialGroup()
+                        .addGap(30, 30, 30)
+                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(txtMalaria, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtReaksiLE, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtSelLE, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtResistensiOsmotik, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtPembendungan)
+                            .addComponent(txtMasaPembekuan, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtTrombosit, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtWestergren, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtLED, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel215, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 110, Short.MAX_VALUE)
+                            .addComponent(txtRetraksi)
+                            .addComponent(txtGolDarah))
+                        .addGap(7, 7, 7))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel7Layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtMasaPendarahan, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
+                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jLabel229)
+                    .addComponent(jLabel225)
+                    .addComponent(jLabel223, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel219, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                    .addComponent(jLabel217, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                    .addComponent(jLabel216, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel221, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                    .addComponent(jLabel227))
+                .addContainerGap())
+            .addComponent(jLabel181, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        jPanel7Layout.setVerticalGroup(
+            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel7Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel181, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 4, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel7Layout.createSequentialGroup()
+                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel197, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(jLabel182)
+                                .addComponent(jLabel213)
+                                .addComponent(jLabel215)
+                                .addComponent(jLabel216)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel7Layout.createSequentialGroup()
+                                .addComponent(jLabel217, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel219, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel221, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(jLabel223, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtMasaPendarahan, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(jPanel7Layout.createSequentialGroup()
+                                .addComponent(jLabel183, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(jLabel184, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtHematokrit, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(jLabel185, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtEritrosit, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(jLabel186, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtVER_MCH, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(jPanel7Layout.createSequentialGroup()
+                                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addGroup(jPanel7Layout.createSequentialGroup()
+                                        .addComponent(jLabel214, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                            .addComponent(jLabel218, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(txtWestergren, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addGap(44, 44, 44))
+                                    .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                        .addComponent(jLabel220, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(txtTrombosit, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jLabel222, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(txtLED, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(6, 6, 6)
+                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel7Layout.createSequentialGroup()
+                                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(jPanel7Layout.createSequentialGroup()
+                                        .addComponent(jLabel187, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(jLabel188, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(jPanel7Layout.createSequentialGroup()
+                                        .addComponent(txtHER_MCH, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(txtKHER_MCHC, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(jPanel7Layout.createSequentialGroup()
+                                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                            .addComponent(jLabel224, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(txtMasaPembekuan, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(jLabel226, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addGroup(jPanel7Layout.createSequentialGroup()
+                                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                                .addComponent(jLabel189, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addComponent(txtRetikulosit, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                            .addComponent(jLabel228, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED))
+                                    .addGroup(jPanel7Layout.createSequentialGroup()
+                                        .addComponent(txtRetraksi)
+                                        .addGap(6, 6, 6)))
+                                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                        .addComponent(jLabel190, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(txtLeukosit, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(jLabel206, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                        .addComponent(jLabel230, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(txtResistensiOsmotik, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(jPanel7Layout.createSequentialGroup()
+                                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                            .addComponent(jLabel232, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(txtSelLE, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                            .addComponent(jLabel234, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(txtReaksiLE, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                            .addComponent(jLabel236, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(txtMalaria, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addGroup(jPanel7Layout.createSequentialGroup()
+                                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(jLabel191, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                                .addComponent(txtBasofil, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addComponent(jLabel207, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(jLabel192, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                                .addComponent(txtEosinofil, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addComponent(jLabel208, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                            .addComponent(jLabel193, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(txtBatang, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(jLabel209, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                            .addGroup(jPanel7Layout.createSequentialGroup()
+                                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(txtPembendungan, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(jPanel7Layout.createSequentialGroup()
+                                        .addComponent(jLabel225, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(jLabel227, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel229, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(jLabel194, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtSegmen, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel210, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabel238, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtGolDarah, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel195, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtLimfosit, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel211, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel196, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(txtMonosit, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel212, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addGroup(jPanel7Layout.createSequentialGroup()
+                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(txtHemoglobin, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel7Layout.createSequentialGroup()
+                                .addComponent(jLabel198)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel199, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel200, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel201, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel202, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(6, 6, 6)
+                        .addComponent(jLabel203, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel204, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jLabel205, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(17, 17, 17)
+                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(cn_hematologi, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(sv_hematologi, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap())
+        );
+
+        javax.swing.GroupLayout HEMATOLOGILayout = new javax.swing.GroupLayout(HEMATOLOGI);
+        HEMATOLOGI.setLayout(HEMATOLOGILayout);
+        HEMATOLOGILayout.setHorizontalGroup(
+            HEMATOLOGILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, HEMATOLOGILayout.createSequentialGroup()
+                .addGap(0, 0, 0)
+                .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0))
+        );
+        HEMATOLOGILayout.setVerticalGroup(
+            HEMATOLOGILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(HEMATOLOGILayout.createSequentialGroup()
+                .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, 755, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 187, Short.MAX_VALUE))
+        );
+
+        TabHasil.addTab("HEMATOLOGI", HEMATOLOGI);
+
+        SEROLOGI.setBackground(new java.awt.Color(255, 255, 255));
+
+        jPanel9.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel9.setForeground(new java.awt.Color(204, 204, 255));
+        jPanel9.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+
+        judul.setBackground(new java.awt.Color(255, 255, 255));
+        judul.setFont(new java.awt.Font("Georgia", 1, 24)); // NOI18N
+        judul.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        judul.setText("PEMERIKSAAN SEROLOGI/IMUNOLOGI");
+
+        pemeriksaan1.setBackground(new java.awt.Color(255, 255, 255));
+        pemeriksaan1.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        pemeriksaan1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        pemeriksaan1.setText("PEMERIKSAAN");
+        pemeriksaan1.setAutoscrolls(true);
+
+        tpha.setBackground(new java.awt.Color(255, 255, 255));
+        tpha.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        tpha.setText("  TPHA");
+        tpha.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        vdrl.setBackground(new java.awt.Color(255, 255, 255));
+        vdrl.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        vdrl.setText("  VDRL");
+        vdrl.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        wr.setBackground(new java.awt.Color(255, 255, 255));
+        wr.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        wr.setText("  WR");
+        wr.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        HBsAg.setBackground(new java.awt.Color(255, 255, 255));
+        HBsAg.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        HBsAg.setText("  HBsAg");
+        HBsAg.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        antihbs.setBackground(new java.awt.Color(255, 255, 255));
+        antihbs.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        antihbs.setText("  Anti - HBs");
+        antihbs.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        HbeAg.setBackground(new java.awt.Color(255, 255, 255));
+        HbeAg.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        HbeAg.setText("  Hbe Ag");
+        HbeAg.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        antiHBe.setBackground(new java.awt.Color(255, 255, 255));
+        antiHBe.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        antiHBe.setText("  Anti - HBe");
+        antiHBe.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        antiHBc.setBackground(new java.awt.Color(255, 255, 255));
+        antiHBc.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        antiHBc.setText("  Anti - HBc");
+        antiHBc.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        antiHA.setBackground(new java.awt.Color(255, 255, 255));
+        antiHA.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        antiHA.setText("  Anti - HA");
+        antiHA.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        AFP.setBackground(new java.awt.Color(255, 255, 255));
+        AFP.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        AFP.setText("  AFP (alfa-fetoprotein)");
+        AFP.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        EA.setBackground(new java.awt.Color(255, 255, 255));
+        EA.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        EA.setText("  EA (carcing-embryonic Ag)");
+        EA.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        IgG.setBackground(new java.awt.Color(255, 255, 255));
+        IgG.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        IgG.setText("  Imunoglobulin : IgG");
+        IgG.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        IgA.setBackground(new java.awt.Color(255, 255, 255));
+        IgA.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        IgA.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        IgA.setText(" IgA");
+        IgA.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        IgM.setBackground(new java.awt.Color(255, 255, 255));
+        IgM.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        IgM.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        IgM.setText(" IgM");
+        IgM.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        IgE.setBackground(new java.awt.Color(255, 255, 255));
+        IgE.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        IgE.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        IgE.setText(" IgE");
+        IgE.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        hasil1.setBackground(new java.awt.Color(255, 255, 255));
+        hasil1.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        hasil1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        hasil1.setText("HASIL");
+
+        rbtnTPHANeg.setBackground(new java.awt.Color(255, 255, 255));
+        groupTPHA.add(rbtnTPHANeg);
+        rbtnTPHANeg.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        rbtnTPHANeg.setText("Negative");
+
+        rbtnTPHAPos.setBackground(new java.awt.Color(255, 255, 255));
+        groupTPHA.add(rbtnTPHAPos);
+        rbtnTPHAPos.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        rbtnTPHAPos.setText("Positive");
+
+        rbtnVDRLNeg.setBackground(new java.awt.Color(255, 255, 255));
+        groupVDRL.add(rbtnVDRLNeg);
+        rbtnVDRLNeg.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        rbtnVDRLNeg.setText("Negative");
+
+        rbtnVDRLPos.setBackground(new java.awt.Color(255, 255, 255));
+        groupVDRL.add(rbtnVDRLPos);
+        rbtnVDRLPos.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        rbtnVDRLPos.setText("Positive");
+
+        rbtnWRNeg.setBackground(new java.awt.Color(255, 255, 255));
+        groupWR.add(rbtnWRNeg);
+        rbtnWRNeg.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        rbtnWRNeg.setText("Negative");
+
+        rbtnWRPos.setBackground(new java.awt.Color(255, 255, 255));
+        groupWR.add(rbtnWRPos);
+        rbtnWRPos.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        rbtnWRPos.setText("Positive");
+
+        rbtnHBsAgNeg.setBackground(new java.awt.Color(255, 255, 255));
+        groupHBsAg.add(rbtnHBsAgNeg);
+        rbtnHBsAgNeg.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        rbtnHBsAgNeg.setText("Negative");
+
+        rbtnHBsAgPos.setBackground(new java.awt.Color(255, 255, 255));
+        groupHBsAg.add(rbtnHBsAgPos);
+        rbtnHBsAgPos.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        rbtnHBsAgPos.setText("Positive");
+
+        cmbAntiHBs.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cmbAntiHBs.setMaximumRowCount(40);
+        cmbAntiHBs.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]1/1", "[+]1/2", "[+]1/3", "[+]1/4", "[+]1/5", "[+]1/6", "[+]1/7", "[+]1/8", "[+]1/9", "[+]1/10", "[+]1/11", "[+]1/12", "[+]1/13", "[+]1/14", "[+]1/15", "[+]1/16", "[+]1/100", "[+]1/200", "[+]1/300", "[+]1/400", "[+]1/500", "[+]1/600", "[+]1/700", "[+]1/800", "[+]1/1900", "[+]1/1000", "[+]1/1100", "[+]1/1200", "[+]1/1300", "[+]1/1400", "[+]1/1500", "[+]1/1600", "[+]1/1700", "[+]1/1800", "[+]1/1900", "[+]1/2000" }));
+        cmbAntiHBs.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
+
+        cmbHbeAg.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cmbHbeAg.setMaximumRowCount(40);
+        cmbHbeAg.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]1/1", "[+]1/2", "[+]1/3", "[+]1/4", "[+]1/5", "[+]1/6", "[+]1/7", "[+]1/8", "[+]1/9", "[+]1/10", "[+]1/11", "[+]1/12", "[+]1/13", "[+]1/14", "[+]1/15", "[+]1/16", "[+]1/100", "[+]1/200", "[+]1/300", "[+]1/400", "[+]1/500", "[+]1/600", "[+]1/700", "[+]1/800", "[+]1/1900", "[+]1/1000", "[+]1/1100", "[+]1/1200", "[+]1/1300", "[+]1/1400", "[+]1/1500", "[+]1/1600", "[+]1/1700", "[+]1/1800", "[+]1/1900", "[+]1/2000" }));
+        cmbHbeAg.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
+
+        cmbAntiHBe.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cmbAntiHBe.setMaximumRowCount(40);
+        cmbAntiHBe.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]1/1", "[+]1/2", "[+]1/3", "[+]1/4", "[+]1/5", "[+]1/6", "[+]1/7", "[+]1/8", "[+]1/9", "[+]1/10", "[+]1/11", "[+]1/12", "[+]1/13", "[+]1/14", "[+]1/15", "[+]1/16", "[+]1/100", "[+]1/200", "[+]1/300", "[+]1/400", "[+]1/500", "[+]1/600", "[+]1/700", "[+]1/800", "[+]1/1900", "[+]1/1000", "[+]1/1100", "[+]1/1200", "[+]1/1300", "[+]1/1400", "[+]1/1500", "[+]1/1600", "[+]1/1700", "[+]1/1800", "[+]1/1900", "[+]1/2000" }));
+        cmbAntiHBe.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
+
+        cmbAntiHBc.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cmbAntiHBc.setMaximumRowCount(40);
+        cmbAntiHBc.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]1/1", "[+]1/2", "[+]1/3", "[+]1/4", "[+]1/5", "[+]1/6", "[+]1/7", "[+]1/8", "[+]1/9", "[+]1/10", "[+]1/11", "[+]1/12", "[+]1/13", "[+]1/14", "[+]1/15", "[+]1/16", "[+]1/100", "[+]1/200", "[+]1/300", "[+]1/400", "[+]1/500", "[+]1/600", "[+]1/700", "[+]1/800", "[+]1/1900", "[+]1/1000", "[+]1/1100", "[+]1/1200", "[+]1/1300", "[+]1/1400", "[+]1/1500", "[+]1/1600", "[+]1/1700", "[+]1/1800", "[+]1/1900", "[+]1/2000" }));
+        cmbAntiHBc.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
+
+        cmbAntiHA.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cmbAntiHA.setMaximumRowCount(40);
+        cmbAntiHA.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]1/1", "[+]1/2", "[+]1/3", "[+]1/4", "[+]1/5", "[+]1/6", "[+]1/7", "[+]1/8", "[+]1/9", "[+]1/10", "[+]1/11", "[+]1/12", "[+]1/13", "[+]1/14", "[+]1/15", "[+]1/16", "[+]1/100", "[+]1/200", "[+]1/300", "[+]1/400", "[+]1/500", "[+]1/600", "[+]1/700", "[+]1/800", "[+]1/1900", "[+]1/1000", "[+]1/1100", "[+]1/1200", "[+]1/1300", "[+]1/1400", "[+]1/1500", "[+]1/1600", "[+]1/1700", "[+]1/1800", "[+]1/1900", "[+]1/2000" }));
+        cmbAntiHA.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
+
+        txtAFP.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        txtAFP.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtEA.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        txtEA.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtIgG.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        txtIgG.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtIgA.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        txtIgA.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtIgM.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        txtIgM.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtIgE.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        txtIgE.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        ngAFP.setBackground(new java.awt.Color(255, 255, 255));
+        ngAFP.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        ngAFP.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        ngAFP.setText("N : < 15 ng/ml");
+        ngAFP.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        ugEA.setBackground(new java.awt.Color(255, 255, 255));
+        ugEA.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        ugEA.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        ugEA.setText("< 7.5 ug/l");
+        ugEA.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        mgIgG.setBackground(new java.awt.Color(255, 255, 255));
+        mgIgG.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        mgIgG.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        mgIgG.setText("N:800-1800 mg/dl");
+        mgIgG.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        mgIgA.setBackground(new java.awt.Color(255, 255, 255));
+        mgIgA.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        mgIgA.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        mgIgA.setText("90-450 mg/dl ");
+        mgIgA.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        mgIgM.setBackground(new java.awt.Color(255, 255, 255));
+        mgIgM.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        mgIgM.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        mgIgM.setText("80-280 md/dl ");
+        mgIgM.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        mgIgE.setBackground(new java.awt.Color(255, 255, 255));
+        mgIgE.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        mgIgE.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        mgIgE.setText("<700     IU/ml ");
+        mgIgE.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        pemeriksaan2.setBackground(new java.awt.Color(255, 255, 255));
+        pemeriksaan2.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        pemeriksaan2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        pemeriksaan2.setText("PEMERIKSAAN");
+
+        typhusH.setBackground(new java.awt.Color(255, 255, 255));
+        typhusH.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        typhusH.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        typhusH.setText("  Widel : Typhus              H  ");
+        typhusH.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        paraAH.setBackground(new java.awt.Color(255, 255, 255));
+        paraAH.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        paraAH.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        paraAH.setText("Paratyphus A H  ");
+        paraAH.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        paraBH.setBackground(new java.awt.Color(255, 255, 255));
+        paraBH.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        paraBH.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        paraBH.setText("Paratyphus B H  ");
+        paraBH.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        paraCH.setBackground(new java.awt.Color(255, 255, 255));
+        paraCH.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        paraCH.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        paraCH.setText("Paratyphus C H  ");
+        paraCH.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        typhusO.setBackground(new java.awt.Color(255, 255, 255));
+        typhusO.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        typhusO.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        typhusO.setText("Typhus        O  ");
+        typhusO.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        paraAO.setBackground(new java.awt.Color(255, 255, 255));
+        paraAO.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        paraAO.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        paraAO.setText("Paratyphus A O  ");
+        paraAO.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        paraBO.setBackground(new java.awt.Color(255, 255, 255));
+        paraBO.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        paraBO.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        paraBO.setText("Paratyphus B O  ");
+        paraBO.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        paraCO.setBackground(new java.awt.Color(255, 255, 255));
+        paraCO.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        paraCO.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        paraCO.setText("Paratyphus C O  ");
+        paraCO.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        paraCO.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        asto.setBackground(new java.awt.Color(255, 255, 255));
+        asto.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        asto.setText("  ASTO");
+        asto.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        asto.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        raf.setBackground(new java.awt.Color(255, 255, 255));
+        raf.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        raf.setText("  RAF (factor-rheumatoid)");
+        raf.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        crp.setBackground(new java.awt.Color(255, 255, 255));
+        crp.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        crp.setText("  CRP (C-reactive protein)");
+        crp.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        t4.setBackground(new java.awt.Color(255, 255, 255));
+        t4.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        t4.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        t4.setText("  T4");
+        t4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        t3uptake.setBackground(new java.awt.Color(255, 255, 255));
+        t3uptake.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        t3uptake.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        t3uptake.setText("  T3 up-take");
+        t3uptake.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        t3.setBackground(new java.awt.Color(255, 255, 255));
+        t3.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        t3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        t3.setText("  T3");
+        t3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        tsh.setBackground(new java.awt.Color(255, 255, 255));
+        tsh.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        tsh.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        tsh.setText("  TSH");
+        tsh.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        ft1.setBackground(new java.awt.Color(255, 255, 255));
+        ft1.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        ft1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        ft1.setText("  FT I (free thyroxine index)");
+        ft1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        cmbTyphusH.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cmbTyphusH.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]Negatif", "[+]1/80", "[+]1/160", "[+]1/240", "[+]1/320" }));
+        cmbTyphusH.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
+
+        cmbParatyphusAH.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cmbParatyphusAH.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]Negatif", "[+]1/80", "[+]1/160", "[+]1/240", "[+]1/320" }));
+        cmbParatyphusAH.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
+
+        cmbParatyphusBH.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cmbParatyphusBH.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]Negatif", "[+]1/80", "[+]1/160", "[+]1/240", "[+]1/320" }));
+        cmbParatyphusBH.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
+
+        cmbParatyphusCH.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cmbParatyphusCH.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]Negatif", "[+]1/80", "[+]1/160", "[+]1/240", "[+]1/320" }));
+        cmbParatyphusCH.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
+
+        cmbTyphusO.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cmbTyphusO.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]Negatif", "[+]1/80", "[+]1/160", "[+]1/240", "[+]1/320" }));
+        cmbTyphusO.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
+
+        cmbParatyphusAO.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cmbParatyphusAO.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]Negatif", "[+]1/80", "[+]1/160", "[+]1/240", "[+]1/320" }));
+        cmbParatyphusAO.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
+
+        cmbParatyphusBO.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cmbParatyphusBO.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]Negatif", "[+]1/80", "[+]1/160", "[+]1/240", "[+]1/320" }));
+        cmbParatyphusBO.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
+
+        cmbParatyphusCO.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cmbParatyphusCO.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]Negatif", "[+]1/80", "[+]1/160", "[+]1/240", "[+]1/320" }));
+        cmbParatyphusCO.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
+
+        txtASTO.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        txtASTO.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabelASTO.setBackground(new java.awt.Color(255, 255, 255));
+        jLabelASTO.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabelASTO.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        jLabelASTO.setText("N : <2000 S Todd  ");
+        jLabelASTO.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        rbtnCRPPos.setBackground(new java.awt.Color(255, 255, 255));
+        groupCRP.add(rbtnCRPPos);
+        rbtnCRPPos.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        rbtnCRPPos.setText("Positive");
+
+        rbtnCRPNeg.setBackground(new java.awt.Color(255, 255, 255));
+        groupCRP.add(rbtnCRPNeg);
+        rbtnCRPNeg.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        rbtnCRPNeg.setText("Negative");
+
+        rbtnRAfNeg.setBackground(new java.awt.Color(255, 255, 255));
+        groupRAF.add(rbtnRAfNeg);
+        rbtnRAfNeg.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        rbtnRAfNeg.setText("Negative");
+
+        rbtnRAfPos.setBackground(new java.awt.Color(255, 255, 255));
+        groupRAF.add(rbtnRAfPos);
+        rbtnRAfPos.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        rbtnRAfPos.setText("Positive");
+
+        txtT4.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        txtT4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtT3Uptake.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        txtT3Uptake.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtFTI.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        txtFTI.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtT3.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        txtT3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtTSH.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        txtTSH.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabelt4.setBackground(new java.awt.Color(255, 255, 255));
+        jLabelt4.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabelt4.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabelt4.setText("  N : 5 - 13 ug/dl");
+        jLabelt4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        jLabelT3up.setBackground(new java.awt.Color(255, 255, 255));
+        jLabelT3up.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabelT3up.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabelT3up.setText("  23 - 32 %");
+        jLabelT3up.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        jLabelFT.setBackground(new java.awt.Color(255, 255, 255));
+        jLabelFT.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabelFT.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabelFT.setText("  1.2 - 4.2");
+        jLabelFT.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        jLabelT3.setBackground(new java.awt.Color(255, 255, 255));
+        jLabelT3.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabelT3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabelT3.setText("  0.6 - 2.4 ng/ml");
+        jLabelT3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        jLabelTSH.setBackground(new java.awt.Color(255, 255, 255));
+        jLabelTSH.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabelTSH.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabelTSH.setText("  <7 ulu/ml");
+        jLabelTSH.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        hasil2.setBackground(new java.awt.Color(255, 255, 255));
+        hasil2.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        hasil2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        hasil2.setText("HASIL");
+
+        judul1.setBackground(new java.awt.Color(255, 255, 255));
+        judul1.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        judul1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        judul1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        sv_serologi.setBackground(new java.awt.Color(0, 255, 0));
+        sv_serologi.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        sv_serologi.setText("SAVE");
+        sv_serologi.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        sv_serologi.setBorderPainted(false);
+        sv_serologi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                sv_serologiActionPerformed(evt);
+            }
+        });
+
+        cn_serologi.setBackground(new java.awt.Color(255, 102, 102));
+        cn_serologi.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cn_serologi.setText("CANCEL");
+        cn_serologi.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        cn_serologi.setBorderPainted(false);
+
+        javax.swing.GroupLayout jPanel9Layout = new javax.swing.GroupLayout(jPanel9);
+        jPanel9.setLayout(jPanel9Layout);
+        jPanel9Layout.setHorizontalGroup(
+            jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel9Layout.createSequentialGroup()
+                .addGap(0, 0, 0)
+                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(judul1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(jPanel9Layout.createSequentialGroup()
+                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel9Layout.createSequentialGroup()
+                                .addComponent(antiHBe, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(cmbAntiHBe, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel9Layout.createSequentialGroup()
+                                .addComponent(antiHBc, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(cmbAntiHBc, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel9Layout.createSequentialGroup()
+                                .addComponent(antiHA, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(cmbAntiHA, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addGroup(jPanel9Layout.createSequentialGroup()
+                                    .addComponent(HBsAg, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                    .addComponent(rbtnHBsAgNeg))
+                                .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel9Layout.createSequentialGroup()
+                                    .addComponent(tpha, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                    .addComponent(rbtnTPHANeg)))
+                            .addGroup(jPanel9Layout.createSequentialGroup()
+                                .addComponent(vdrl, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(rbtnVDRLNeg))
+                            .addGroup(jPanel9Layout.createSequentialGroup()
+                                .addComponent(antihbs, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(cmbAntiHBs, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel9Layout.createSequentialGroup()
+                                .addComponent(HbeAg, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(cmbHbeAg, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel9Layout.createSequentialGroup()
+                                    .addComponent(EA, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                    .addComponent(txtEA, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(ugEA, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel9Layout.createSequentialGroup()
+                                    .addComponent(AFP, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                    .addComponent(txtAFP, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGap(19, 19, 19)
+                                    .addComponent(ngAFP, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(mgIgA, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGroup(jPanel9Layout.createSequentialGroup()
+                                    .addComponent(txtIgM, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGap(18, 18, 18)
+                                    .addComponent(mgIgM, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(jPanel9Layout.createSequentialGroup()
+                                    .addComponent(txtIgE, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGap(18, 18, 18)
+                                    .addComponent(mgIgE, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(jPanel9Layout.createSequentialGroup()
+                                    .addComponent(IgG, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                    .addComponent(txtIgG, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(mgIgG, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addGroup(jPanel9Layout.createSequentialGroup()
+                                    .addComponent(pemeriksaan1, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                    .addComponent(hasil1, javax.swing.GroupLayout.PREFERRED_SIZE, 183, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(jPanel9Layout.createSequentialGroup()
+                                    .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                        .addComponent(rbtnVDRLPos)
+                                        .addComponent(rbtnTPHAPos)
+                                        .addComponent(rbtnWRPos)
+                                        .addComponent(rbtnHBsAgPos))
+                                    .addGap(1, 1, 1)))
+                            .addGroup(jPanel9Layout.createSequentialGroup()
+                                .addComponent(wr, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(rbtnWRNeg))
+                            .addGroup(jPanel9Layout.createSequentialGroup()
+                                .addGap(23, 23, 23)
+                                .addComponent(sv_serologi, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(cn_serologi, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(pemeriksaan2, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addComponent(paraAH, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(paraBH, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(paraCH, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(typhusO, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(paraAO, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(paraBO, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(paraCO, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(typhusH, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(tsh, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(asto, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(crp, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(raf, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(t4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(t3uptake, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(ft1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(t3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(cmbTyphusH, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(cmbParatyphusAH, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(cmbParatyphusBH, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(cmbParatyphusCH, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(cmbTyphusO, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(cmbParatyphusAO, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(cmbParatyphusBO, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addGroup(jPanel9Layout.createSequentialGroup()
+                                .addComponent(txtASTO, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabelASTO, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel9Layout.createSequentialGroup()
+                                .addComponent(rbtnRAfNeg)
+                                .addGap(35, 35, 35)
+                                .addComponent(rbtnRAfPos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addGroup(jPanel9Layout.createSequentialGroup()
+                                .addComponent(rbtnCRPNeg)
+                                .addGap(35, 35, 35)
+                                .addComponent(rbtnCRPPos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addGroup(jPanel9Layout.createSequentialGroup()
+                                .addComponent(txtFTI, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabelFT, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addGroup(jPanel9Layout.createSequentialGroup()
+                                .addComponent(txtT3, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabelT3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addGroup(jPanel9Layout.createSequentialGroup()
+                                .addComponent(txtT4, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabelt4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addGroup(jPanel9Layout.createSequentialGroup()
+                                .addComponent(txtT3Uptake, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabelT3up, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(hasil2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addGroup(jPanel9Layout.createSequentialGroup()
+                                .addComponent(txtTSH, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabelTSH, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(cmbParatyphusCO, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addComponent(IgM, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel9Layout.createSequentialGroup()
+                        .addComponent(IgA, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(txtIgA, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(IgE, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(judul, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(21, Short.MAX_VALUE))
+        );
+        jPanel9Layout.setVerticalGroup(
+            jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel9Layout.createSequentialGroup()
+                .addGap(0, 0, 0)
+                .addComponent(judul, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(judul1, javax.swing.GroupLayout.PREFERRED_SIZE, 4, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel9Layout.createSequentialGroup()
+                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(pemeriksaan1, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(hasil1, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel9Layout.createSequentialGroup()
+                                .addGap(7, 7, 7)
+                                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(rbtnTPHANeg, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(rbtnTPHAPos, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(vdrl, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(rbtnVDRLNeg, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(rbtnVDRLPos, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(jPanel9Layout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(tpha, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(wr, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(rbtnWRNeg, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(rbtnWRPos, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(HBsAg, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(rbtnHBsAgNeg, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(rbtnHBsAgPos, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(antihbs, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(cmbAntiHBs, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(HbeAg, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(cmbHbeAg, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(antiHBe, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(cmbAntiHBe, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(antiHBc, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(cmbAntiHBc, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(antiHA, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(cmbAntiHA, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(AFP, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtAFP, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(ngAFP, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(EA, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtEA, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(ugEA, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(IgG, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtIgG, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(mgIgG, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(IgA, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtIgA, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(mgIgA, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(8, 8, 8)
+                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(IgM, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtIgM, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(mgIgM, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(8, 8, 8)
+                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(IgE, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtIgE, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(mgIgE, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(cn_serologi, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(sv_serologi, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel9Layout.createSequentialGroup()
+                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel9Layout.createSequentialGroup()
+                                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(pemeriksaan2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(hasil2, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addGroup(jPanel9Layout.createSequentialGroup()
+                                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addGroup(jPanel9Layout.createSequentialGroup()
+                                                .addComponent(typhusH, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                                    .addComponent(paraAH, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                    .addComponent(cmbParatyphusAH, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                                    .addComponent(paraBH, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                    .addComponent(cmbParatyphusBH, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                                    .addComponent(paraCH, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                    .addComponent(cmbParatyphusCH, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                                    .addComponent(typhusO, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                    .addComponent(cmbTyphusO, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                                    .addComponent(paraAO, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                    .addComponent(cmbParatyphusAO, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                                    .addComponent(paraBO, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                    .addComponent(cmbParatyphusBO, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                            .addComponent(cmbTyphusH, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(paraCO, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(cmbParatyphusCO, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(18, 18, 18)
+                                .addComponent(asto, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(4, 4, 4)
+                                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addGroup(jPanel9Layout.createSequentialGroup()
+                                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                            .addComponent(crp, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(rbtnCRPNeg, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                            .addComponent(raf, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(rbtnRAfNeg, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addGroup(jPanel9Layout.createSequentialGroup()
+                                        .addComponent(rbtnCRPPos, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(rbtnRAfPos, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGap(18, 18, 18)
+                                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(t4, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtT4, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabelt4, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(t3uptake, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtT3Uptake, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabelT3up, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(ft1, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtFTI, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabelFT, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(t3, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtT3, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabelT3, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(tsh, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtTSH, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabelTSH, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(jPanel9Layout.createSequentialGroup()
+                                .addGap(410, 410, 410)
+                                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(txtASTO, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabelASTO, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addGap(0, 47, Short.MAX_VALUE)))
+                .addContainerGap())
+        );
+
+        javax.swing.GroupLayout SEROLOGILayout = new javax.swing.GroupLayout(SEROLOGI);
+        SEROLOGI.setLayout(SEROLOGILayout);
+        SEROLOGILayout.setHorizontalGroup(
+            SEROLOGILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(SEROLOGILayout.createSequentialGroup()
+                .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 164, Short.MAX_VALUE))
+        );
+        SEROLOGILayout.setVerticalGroup(
+            SEROLOGILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(SEROLOGILayout.createSequentialGroup()
+                .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 56, Short.MAX_VALUE))
+        );
+
+        TabHasil.addTab("SEROLOGI", SEROLOGI);
+
+        KIMIA1.setBackground(new java.awt.Color(255, 255, 255));
+
+        jPanel2.setBackground(java.awt.Color.white);
+
+        jLabel6.setBackground(java.awt.Color.white);
+        jLabel6.setFont(new java.awt.Font("Georgia", 1, 24)); // NOI18N
+        jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel6.setText("HASIL PEMERIKSAAN KIMIA I");
+
+        jLabel59.setBackground(java.awt.Color.white);
+        jLabel59.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabel59.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel59.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        jLabel7.setBackground(java.awt.Color.white);
+        jLabel7.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel7.setText("PEMERIKSAAN");
+        jLabel7.setVerifyInputWhenFocusTarget(false);
+
+        jLabel22.setBackground(java.awt.Color.white);
+        jLabel22.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel22.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel22.setText("HASIL");
+        jLabel22.setVerifyInputWhenFocusTarget(false);
+
+        jLabel23.setBackground(java.awt.Color.white);
+        jLabel23.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel23.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel23.setText("NILAI NORMAL");
+        jLabel23.setVerifyInputWhenFocusTarget(false);
+
+        jLabel39.setBackground(java.awt.Color.white);
+        jLabel39.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel39.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel39.setText("PEMERIKSAAN");
+        jLabel39.setVerifyInputWhenFocusTarget(false);
+
+        jLabel42.setBackground(java.awt.Color.white);
+        jLabel42.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel42.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel42.setText("HASIL");
+        jLabel42.setVerifyInputWhenFocusTarget(false);
+
+        jLabel43.setBackground(java.awt.Color.white);
+        jLabel43.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel43.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel43.setText("NILAI NORMAL");
+        jLabel43.setVerifyInputWhenFocusTarget(false);
+
+        jLabel8.setBackground(java.awt.Color.white);
+        jLabel8.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel8.setText("Bilirubin :       Total");
+        jLabel8.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel9.setBackground(java.awt.Color.white);
+        jLabel9.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        jLabel9.setText("  Direk    ");
+        jLabel9.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel10.setBackground(java.awt.Color.white);
+        jLabel10.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        jLabel10.setText("Inderek ");
+        jLabel10.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel11.setBackground(java.awt.Color.white);
+        jLabel11.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel11.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        jLabel11.setText("Indeks Ikterus ");
+        jLabel11.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel12.setBackground(java.awt.Color.white);
+        jLabel12.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel12.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel12.setText("Fosfatase Alkali");
+        jLabel12.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel13.setBackground(java.awt.Color.white);
+        jLabel13.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel13.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel13.setText("<html> <table> <tr> <td> Fosfat Asam :  </td> <td> - Total<br> - Prostat </td> </tr> </table> </html>");
+        jLabel13.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel14.setBackground(java.awt.Color.white);
+        jLabel14.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel14.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel14.setText("Protein : Total");
+        jLabel14.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel15.setBackground(java.awt.Color.white);
+        jLabel15.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel15.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        jLabel15.setText("Globulin");
+        jLabel15.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel16.setBackground(java.awt.Color.white);
+        jLabel16.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel16.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        jLabel16.setText("Albumin");
+        jLabel16.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel17.setBackground(java.awt.Color.white);
+        jLabel17.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel17.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel17.setText("Elektroforesa Albumin");
+        jLabel17.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel18.setBackground(java.awt.Color.white);
+        jLabel18.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel18.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        jLabel18.setText("Alfa-1 Globulin");
+        jLabel18.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel19.setBackground(java.awt.Color.white);
+        jLabel19.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel19.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        jLabel19.setText("Beta Globulin");
+        jLabel19.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel20.setBackground(java.awt.Color.white);
+        jLabel20.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel20.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        jLabel20.setText("Alfa -2 Globulin");
+        jLabel20.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel21.setBackground(java.awt.Color.white);
+        jLabel21.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel21.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        jLabel21.setText("Gama Globulin");
+        jLabel21.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel24.setBackground(java.awt.Color.white);
+        jLabel24.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel24.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel24.setText("0.5-1.5 mg/dl");
+        jLabel24.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel24.setVerifyInputWhenFocusTarget(false);
+
+        jLabel25.setBackground(java.awt.Color.white);
+        jLabel25.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel25.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel25.setText("< 0.5 mg/dl");
+        jLabel25.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel25.setVerifyInputWhenFocusTarget(false);
+
+        jLabel26.setBackground(java.awt.Color.white);
+        jLabel26.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel26.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel26.setText("< 1.0 mg/dl");
+        jLabel26.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel26.setVerifyInputWhenFocusTarget(false);
+
+        jLabel27.setBackground(java.awt.Color.white);
+        jLabel27.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel27.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel27.setText("<html>Dewasa 60-170 U/l<br>Anak 150-470 U/l</html> ");
+        jLabel27.setToolTipText("");
+        jLabel27.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel27.setName(""); // NOI18N
+        jLabel27.setVerifyInputWhenFocusTarget(false);
+
+        jLabel28.setBackground(java.awt.Color.white);
+        jLabel28.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel28.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel28.setText("4 - 7 S");
+        jLabel28.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel28.setVerifyInputWhenFocusTarget(false);
+
+        jLabel29.setBackground(java.awt.Color.white);
+        jLabel29.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel29.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel29.setText("<html> < 11 U/I <br> < 4 U/I</html> ");
+        jLabel29.setToolTipText("");
+        jLabel29.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel29.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        jLabel29.setVerifyInputWhenFocusTarget(false);
+
+        jLabel30.setBackground(java.awt.Color.white);
+        jLabel30.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel30.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel30.setText("6.0 - 7.8 g/dl");
+        jLabel30.setToolTipText("");
+        jLabel30.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel30.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        jLabel30.setVerifyInputWhenFocusTarget(false);
+
+        jLabel31.setBackground(java.awt.Color.white);
+        jLabel31.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel31.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel31.setText("4.0 - 5.2 g/dl");
+        jLabel31.setToolTipText("");
+        jLabel31.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel31.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        jLabel31.setVerifyInputWhenFocusTarget(false);
+
+        jLabel32.setBackground(java.awt.Color.white);
+        jLabel32.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel32.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel32.setText("4.0 - 5.2 g/dl");
+        jLabel32.setToolTipText("");
+        jLabel32.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel32.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        jLabel32.setVerifyInputWhenFocusTarget(false);
+
+        jLabel33.setBackground(java.awt.Color.white);
+        jLabel33.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel33.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel33.setText("4.0 - 5.2 g/dl");
+        jLabel33.setToolTipText("");
+        jLabel33.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel33.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        jLabel33.setVerifyInputWhenFocusTarget(false);
+
+        jLabel34.setBackground(java.awt.Color.white);
+        jLabel34.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel34.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel34.setText("4.0 - 5.2 g/dl");
+        jLabel34.setToolTipText("");
+        jLabel34.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel34.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        jLabel34.setVerifyInputWhenFocusTarget(false);
+
+        jLabel35.setBackground(java.awt.Color.white);
+        jLabel35.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel35.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel35.setText("4.0 - 5.2 g/dl");
+        jLabel35.setToolTipText("");
+        jLabel35.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel35.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        jLabel35.setVerifyInputWhenFocusTarget(false);
+
+        jLabel36.setBackground(java.awt.Color.white);
+        jLabel36.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel36.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel36.setText("4.0 - 5.2 g/dl");
+        jLabel36.setToolTipText("");
+        jLabel36.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel36.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        jLabel36.setVerifyInputWhenFocusTarget(false);
+
+        jLabel37.setBackground(java.awt.Color.white);
+        jLabel37.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel37.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel37.setText("4.0 - 5.2 g/dl");
+        jLabel37.setToolTipText("");
+        jLabel37.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel37.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        jLabel37.setVerifyInputWhenFocusTarget(false);
+
+        jLabel38.setBackground(java.awt.Color.white);
+        jLabel38.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel38.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel38.setText("TTT");
+        jLabel38.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel38.setVerifyInputWhenFocusTarget(false);
+
+        jLabel40.setBackground(java.awt.Color.white);
+        jLabel40.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel40.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel40.setText("Kunkel");
+        jLabel40.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel40.setVerifyInputWhenFocusTarget(false);
+
+        jLabel41.setBackground(java.awt.Color.white);
+        jLabel41.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel41.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel41.setText("Lipida Total");
+        jLabel41.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel41.setVerifyInputWhenFocusTarget(false);
+
+        jLabel48.setBackground(java.awt.Color.white);
+        jLabel48.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel48.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel48.setText("Kolesterol : Total");
+        jLabel48.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel48.setVerifyInputWhenFocusTarget(false);
+
+        jLabel53.setBackground(java.awt.Color.white);
+        jLabel53.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel53.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel53.setText("Ureum");
+        jLabel53.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel53.setVerifyInputWhenFocusTarget(false);
+
+        jLabel54.setBackground(java.awt.Color.white);
+        jLabel54.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel54.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel54.setText("Beta - Lipoprotein");
+        jLabel54.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel54.setVerifyInputWhenFocusTarget(false);
+
+        jLabel55.setBackground(java.awt.Color.white);
+        jLabel55.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel55.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel55.setText("Ca");
+        jLabel55.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel55.setVerifyInputWhenFocusTarget(false);
+
+        jLabel56.setBackground(java.awt.Color.white);
+        jLabel56.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel56.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel56.setText("Asam Urat");
+        jLabel56.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel56.setVerifyInputWhenFocusTarget(false);
+
+        jLabel57.setBackground(java.awt.Color.white);
+        jLabel57.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel57.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel57.setText("Kreatinin");
+        jLabel57.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel57.setVerifyInputWhenFocusTarget(false);
+
+        jLabel58.setBackground(java.awt.Color.white);
+        jLabel58.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel58.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel58.setText("P");
+        jLabel58.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel58.setVerifyInputWhenFocusTarget(false);
+
+        txtBilirubinTotal.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtBilirubinIndirek.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtBilirubinDirek.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtFosfataseAlkali.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtIndeksIkterus.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtFosfatAsamTotal.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtProteinTotal.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtAlbumin.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtGlobulin.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtAlfa1Globulin.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtAlfa2Globulin.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtGamaGlobulin.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtElektroAlbumin.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtBetaGlobulin.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        txtBetaGlobulin.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtBetaGlobulinActionPerformed(evt);
+            }
+        });
+
+        jLabel60.setBackground(java.awt.Color.white);
+        jLabel60.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel60.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel60.setText("Na");
+        jLabel60.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel60.setVerifyInputWhenFocusTarget(false);
+
+        jLabel61.setBackground(java.awt.Color.white);
+        jLabel61.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel61.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        jLabel61.setText("Retensi BSP");
+        jLabel61.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtRetensiBSP.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        jLabel62.setBackground(java.awt.Color.white);
+        jLabel62.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel62.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel62.setText("4.0 - 5.2 g/dl");
+        jLabel62.setToolTipText("");
+        jLabel62.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel62.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        jLabel62.setVerifyInputWhenFocusTarget(false);
+
+        jLabel63.setBackground(java.awt.Color.white);
+        jLabel63.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel63.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel63.setText("K");
+        jLabel63.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel63.setVerifyInputWhenFocusTarget(false);
+
+        jLabel64.setBackground(java.awt.Color.white);
+        jLabel64.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel64.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel64.setText("Na");
+        jLabel64.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel64.setVerifyInputWhenFocusTarget(false);
+
+        txtTTT.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        jLabel44.setBackground(java.awt.Color.white);
+        jLabel44.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel44.setText("<7 S Mc Lagen");
+        jLabel44.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel44.setVerifyInputWhenFocusTarget(false);
+
+        jLabel45.setBackground(java.awt.Color.white);
+        jLabel45.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel45.setText("< 12 S");
+        jLabel45.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel45.setVerifyInputWhenFocusTarget(false);
+
+        txtKunkel.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtLipidaTotal.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtKolesterolTotal.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtBetaLipoprotein.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtUreum.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtKreatinin.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtAsamUrat.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtCa.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtP.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtNa.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtK.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtCl.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        jLabel65.setBackground(java.awt.Color.white);
+        jLabel65.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel65.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel65.setText("HDL");
+        jLabel65.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel65.setVerifyInputWhenFocusTarget(false);
+
+        jLabel66.setBackground(java.awt.Color.white);
+        jLabel66.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel66.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel66.setText("LDL");
+        jLabel66.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel66.setVerifyInputWhenFocusTarget(false);
+
+        txtHdl.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtLdl.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        jLabel67.setBackground(java.awt.Color.white);
+        jLabel67.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel67.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel67.setText("Trigliserida");
+        jLabel67.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel67.setVerifyInputWhenFocusTarget(false);
+
+        txtTrigliserida.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        jLabel46.setBackground(java.awt.Color.white);
+        jLabel46.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel46.setText("600 - 1000     mg/dl");
+        jLabel46.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel46.setVerifyInputWhenFocusTarget(false);
+
+        jLabel47.setBackground(java.awt.Color.white);
+        jLabel47.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel47.setText("< 220            mg/dl");
+        jLabel47.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel47.setVerifyInputWhenFocusTarget(false);
+
+        jLabel49.setBackground(java.awt.Color.white);
+        jLabel49.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel49.setText("36-55 45-65");
+        jLabel49.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel49.setVerifyInputWhenFocusTarget(false);
+
+        jLabel50.setBackground(java.awt.Color.white);
+        jLabel50.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel50.setText("120 - 190       mg/dl");
+        jLabel50.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel50.setVerifyInputWhenFocusTarget(false);
+
+        jLabel51.setBackground(java.awt.Color.white);
+        jLabel51.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel51.setText("< 200            mg/dl");
+        jLabel51.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel51.setVerifyInputWhenFocusTarget(false);
+
+        jLabel52.setBackground(java.awt.Color.white);
+        jLabel52.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel52.setText("360 - 640       mg/dl");
+        jLabel52.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel52.setVerifyInputWhenFocusTarget(false);
+
+        jLabel68.setBackground(java.awt.Color.white);
+        jLabel68.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel68.setText("20 - 40           mg/dl");
+        jLabel68.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel68.setVerifyInputWhenFocusTarget(false);
+
+        jLabel69.setBackground(java.awt.Color.white);
+        jLabel69.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel69.setText("0.5 - 1.5         mg/dl");
+        jLabel69.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel69.setVerifyInputWhenFocusTarget(false);
+
+        jLabel70.setBackground(java.awt.Color.white);
+        jLabel70.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel70.setText("3.0 - 6.0         mg/dl");
+        jLabel70.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel70.setVerifyInputWhenFocusTarget(false);
+
+        jLabel71.setBackground(java.awt.Color.white);
+        jLabel71.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel71.setText("9.0 - 11.0       mg/dl");
+        jLabel71.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel71.setVerifyInputWhenFocusTarget(false);
+
+        jLabel72.setBackground(java.awt.Color.white);
+        jLabel72.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel72.setText("3.0 - 11.0       mg/dl");
+        jLabel72.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel72.setVerifyInputWhenFocusTarget(false);
+
+        jLabel73.setBackground(java.awt.Color.white);
+        jLabel73.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel73.setText("135 - 147       mg/dl");
+        jLabel73.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel73.setVerifyInputWhenFocusTarget(false);
+
+        jLabel74.setBackground(java.awt.Color.white);
+        jLabel74.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel74.setText("3.5 - 5.5        mg/dl");
+        jLabel74.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel74.setVerifyInputWhenFocusTarget(false);
+
+        jLabel75.setBackground(java.awt.Color.white);
+        jLabel75.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel75.setText("100 - 106       mg/dl");
+        jLabel75.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jLabel75.setVerifyInputWhenFocusTarget(false);
+
+        sv_kimia1.setBackground(new java.awt.Color(0, 255, 0));
+        sv_kimia1.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        sv_kimia1.setText("SAVE");
+        sv_kimia1.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        sv_kimia1.setBorderPainted(false);
+        sv_kimia1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                sv_kimia1ActionPerformed(evt);
+            }
+        });
+
+        cn_kimia2.setBackground(new java.awt.Color(255, 102, 102));
+        cn_kimia2.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cn_kimia2.setText("CANCEL");
+        cn_kimia2.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        cn_kimia2.setBorderPainted(false);
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jLabel59, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap(57, Short.MAX_VALUE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(jLabel61, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel15, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel16, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel17, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel18, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel19, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel20, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel21, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(txtBilirubinIndirek, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtBilirubinDirek, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtIndeksIkterus, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtFosfataseAlkali, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtFosfatAsamTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtProteinTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtAlbumin, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtGlobulin, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtAlfa1Globulin, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtAlfa2Globulin, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtGamaGlobulin, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtElektroAlbumin, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtBetaGlobulin, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel22, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtBilirubinTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtRetensiBSP, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(jLabel23, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel24, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel25, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel26, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel28, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel27, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel29, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel30, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel31, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel33, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel32, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel34, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel35, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel36, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel37, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel62, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 70, Short.MAX_VALUE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(jLabel48, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel41, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel40, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel38, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel39, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(jLabel42, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel43, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(txtTTT, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel44, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(txtKunkel, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel45, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(txtLipidaTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel46, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(txtKolesterolTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel47, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel66, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel65, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(txtHdl, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel49, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(txtLdl, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel50, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(jLabel58, javax.swing.GroupLayout.Alignment.CENTER, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel55, javax.swing.GroupLayout.Alignment.CENTER, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel56, javax.swing.GroupLayout.Alignment.CENTER, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel57, javax.swing.GroupLayout.Alignment.CENTER, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel54, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel53, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel60, javax.swing.GroupLayout.Alignment.CENTER, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel63, javax.swing.GroupLayout.Alignment.CENTER, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel64, javax.swing.GroupLayout.Alignment.CENTER, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(txtBetaLipoprotein, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel52, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(txtUreum, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel68, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(txtKreatinin, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel69, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(txtAsamUrat, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel70, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(txtCa, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel71, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(txtP, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel72, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(txtNa, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel73, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(txtK, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel74, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(txtCl, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel75, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(jLabel67, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtTrigliserida, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel51, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(57, Short.MAX_VALUE))
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(48, 48, 48)
+                .addComponent(sv_kimia1, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(cn_kimia2, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(6, 6, 6)
+                .addComponent(jLabel6)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel59, javax.swing.GroupLayout.PREFERRED_SIZE, 4, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel22, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel23, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel39, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel42, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel43, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(jLabel24, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtBilirubinTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel38, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtTTT, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel44, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtBilirubinDirek, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel25, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel40, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel45, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtKunkel, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtBilirubinIndirek, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel26, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel41, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtLipidaTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel46, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(jLabel28, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtIndeksIkterus, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel48, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtKolesterolTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel47, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                            .addComponent(jLabel27, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtFosfataseAlkali, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                            .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtFosfatAsamTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel29, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                            .addComponent(jLabel30, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtProteinTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel16, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtAlbumin, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel31, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(txtGlobulin, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel33, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel15, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel17, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtElektroAlbumin, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel32, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGap(4, 4, 4)
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(jLabel18, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtAlfa1Globulin, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel34, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel20, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtAlfa2Globulin, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel35, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel19, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtBetaGlobulin, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel36, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel21, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtGamaGlobulin, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel37, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel61, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtRetensiBSP, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel62, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jLabel65, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtHdl, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabel49, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel66, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtLdl, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel50, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel67, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtTrigliserida, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel51, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel54, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtBetaLipoprotein, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel52, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel53, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtUreum, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel68, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel57, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtKreatinin, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel69, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel56, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtAsamUrat, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel70, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel55, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtCa, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel71, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel58, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtP, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel72, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel60, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtNa, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel73, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel63, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtK, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel74, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel64, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtCl, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel75, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGap(33, 33, 33)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(cn_kimia2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(sv_kimia1, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(38, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout KIMIA1Layout = new javax.swing.GroupLayout(KIMIA1);
+        KIMIA1.setLayout(KIMIA1Layout);
+        KIMIA1Layout.setHorizontalGroup(
+            KIMIA1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(KIMIA1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(136, Short.MAX_VALUE))
+        );
+        KIMIA1Layout.setVerticalGroup(
+            KIMIA1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(KIMIA1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(201, Short.MAX_VALUE))
+        );
+
+        TabHasil.addTab("KIMIA 1", KIMIA1);
+
+        KIMIA2.setBackground(new java.awt.Color(255, 255, 255));
+
+        jPanel11.setBackground(new java.awt.Color(255, 255, 255));
+
+        jLabel358.setBackground(new java.awt.Color(153, 0, 255));
+        jLabel358.setFont(new java.awt.Font("Georgia", 1, 18)); // NOI18N
+        jLabel358.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel358.setText("HASIL PEMERIKSAAN II");
+
+        jLabel359.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel359.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel359.setText("Gula Darah");
+        jLabel359.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel360.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel360.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel360.setText("<html>\nDarah<br>[mg/dl]\n</html>");
+        jLabel360.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel361.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel361.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel361.setText("<html> Puasa [N 80-110 mg/dl] </html>");
+        jLabel361.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel362.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel362.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel362.setText("<html> Urine </html>");
+        jLabel362.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel363.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel363.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel363.setText(" Reduksi");
+        jLabel363.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel364.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel364.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel364.setText("bd keton");
+        jLabel364.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel365.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel365.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel365.setText("<html> Postprandial [N : 140] </html>");
+        jLabel365.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel366.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel366.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel366.setText("<html> Kurva harian : Puasa </html>");
+        jLabel366.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel367.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel367.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
+        jLabel367.setText("<html>pk. 11.00</html>");
+        jLabel367.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel368.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel368.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
+        jLabel368.setText("<html> pk. 16.00 </html>");
+        jLabel368.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel369.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel369.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel369.setText("<html> Kurva toleransi puasa </html>");
+        jLabel369.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel370.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel370.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel370.setText("<html> Setelah 1 jam </html>");
+        jLabel370.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel371.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel371.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel371.setText("<html> 1/2 jam </html>");
+        jLabel371.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel372.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel372.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
+        jLabel372.setText("2 jam");
+        jLabel372.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel373.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel373.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel373.setText("<html> 1 jam </html>");
+        jLabel373.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel374.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel374.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
+        jLabel374.setText("3 jam");
+        jLabel374.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel375.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel375.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel375.setText("<html> 1.5 jam </html>");
+        jLabel375.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel376.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel376.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel376.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel377.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel377.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel377.setText("<html> 2 jam </html>");
+        jLabel377.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtPuasa.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtPostprandial.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtKurvaPuasa.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtPk11.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtPk16.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtToleransi.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txt1Jam.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txt2Jam.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txt3Jam.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txt2Jam1_5.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        cbReduksi.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cbReduksi.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Neg", "[+]/Pos", "[++]/Pos", "[+++]/Pos", " " }));
+
+        cbBdKeton.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        cbBdKeton.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Neg", "[+]/Pos", "[++]/Pos", "[+++]/Pos", " " }));
+
+        jLabel378.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel378.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel378.setText("<html> ENZIM Cara Kinetik [optimised UV] 37 Cel </html>");
+        jLabel378.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel379.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel379.setText("<html> AST [SGOT] </html>");
+        jLabel379.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtAST.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        jLabel380.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel380.setText("<37 u/l [Laki] <31 [Per] ");
+        jLabel380.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel381.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel381.setText("<html> ALT [SGPT] </html>");
+        jLabel381.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtALT.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        jLabel382.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel382.setText("<42 u/l [Laki] <32 [Per] ");
+        jLabel382.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel383.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel383.setText("LDH");
+        jLabel383.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtLDH.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        jLabel384.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel384.setText("120 - 240 u/l");
+        jLabel384.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel385.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel385.setText("55 - 140 u/l");
+        jLabel385.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel386.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel386.setText("Alfa HBDH");
+        jLabel386.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtAlfaHBDH.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        jLabel387.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel387.setText("<html> Glycosylated Hemaglobin [HbA1] : </html>");
+        jLabel387.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtHbA1c.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        jLabel388.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel388.setText("%[N : 5-9]");
+        jLabel388.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel389.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel389.setText("<html> Creatinine Clearance [CCT] </html>");
+        jLabel389.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtCCT.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        jLabel390.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel390.setText("ml/menit [N:97-137] ");
+        jLabel390.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel391.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel391.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel391.setText("Kreatinin darah");
+        jLabel391.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtKreatininDarah.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        jLabel392.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel392.setText("mg/dl [N:0.5-1.5]");
+        jLabel392.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel393.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel393.setText("mg/dl");
+        jLabel393.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel394.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel394.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel394.setText("Kreatine urine");
+        jLabel394.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtKreatininUrin.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        jLabel395.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel395.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel395.setText("<html> volum urin </html>");
+        jLabel395.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtVolumUrin.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        jLabel396.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel396.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel396.setText("ml/");
+        jLabel396.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel397.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel397.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel397.setText("<html> tinggi badan </html>");
+        jLabel397.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtTinggiBadan.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        jLabel398.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel398.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel398.setText("Urea Clearance [Cs/Cm]");
+        jLabel398.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtUreaClearance.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        jLabel399.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel399.setText("%[N : 70-110]");
+        jLabel399.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel400.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel400.setText("mg/dl [N : 20-40]");
+        jLabel400.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel401.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel401.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel401.setText("Ureum darah");
+        jLabel401.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtUreumDarah.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtWaktuUrin.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        jLabel402.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel402.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel402.setText("jam");
+        jLabel402.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel403.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel403.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel403.setText("cm, brt");
+        jLabel403.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtBeratBadan.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        jLabel404.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel404.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel404.setText("kg");
+        jLabel404.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel405.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel405.setText("mg/dl");
+        jLabel405.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel406.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel406.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel406.setText("Ureum Urine");
+        jLabel406.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtUreumUrin.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        jLabel409.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel409.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel409.setText("<html> volum urin </html>");
+        jLabel409.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtVolumUrin2.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        jLabel410.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel410.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel410.setText("ml/");
+        jLabel410.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel411.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel411.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel411.setText("<html> tinggi badan </html>");
+        jLabel411.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtTinggiBadan2.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        txtWaktuUrin2.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        jLabel412.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel412.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel412.setText("jam");
+        jLabel412.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel413.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel413.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel413.setText("cm, brt");
+        jLabel413.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtBeratBadan2.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        jLabel414.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel414.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel414.setText("kg");
+        jLabel414.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel415.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        jLabel415.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel415.setText("<html> ENZIM Cara Kinetik [optimised UV] 25 Cel </html>");
+        jLabel415.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel416.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel416.setText("<html>80 u/l [Laki] <br> 70 u/l [Per] </html>");
+        jLabel416.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel417.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel417.setText("CK [CPK]");
+        jLabel417.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtCK.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        jLabel418.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel418.setText("<html>28 u/l [Laki] <br> 18 u/l [Per] </html>");
+        jLabel418.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel419.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel419.setText("Gama GT ");
+        jLabel419.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtGamaGT.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        jLabel420.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel420.setText("CHE [cholin estetara]");
+        jLabel420.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        txtCHE.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+
+        jLabel421.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel421.setText("3-9 k -u/l");
+        jLabel421.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel422.setBackground(new java.awt.Color(153, 0, 255));
+        jLabel422.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        jLabel422.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel422.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        sv_kimia2.setBackground(new java.awt.Color(0, 255, 0));
+        sv_kimia2.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        sv_kimia2.setText("SAVE");
+        sv_kimia2.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        sv_kimia2.setBorderPainted(false);
+        sv_kimia2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                sv_kimia2ActionPerformed(evt);
+            }
+        });
+
+        cn_kimia3.setBackground(new java.awt.Color(255, 102, 102));
+        cn_kimia3.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        cn_kimia3.setText("CANCEL");
+        cn_kimia3.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        cn_kimia3.setBorderPainted(false);
+        cn_kimia3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cn_kimia3ActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel11Layout = new javax.swing.GroupLayout(jPanel11);
+        jPanel11.setLayout(jPanel11Layout);
+        jPanel11Layout.setHorizontalGroup(
+            jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jLabel422, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(jPanel11Layout.createSequentialGroup()
+                .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel11Layout.createSequentialGroup()
+                        .addGap(752, 752, 752)
+                        .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel11Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel358, javax.swing.GroupLayout.PREFERRED_SIZE, 752, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel11Layout.createSequentialGroup()
+                                .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(jPanel11Layout.createSequentialGroup()
+                                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                            .addGroup(jPanel11Layout.createSequentialGroup()
+                                                .addGap(241, 241, 241)
+                                                .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                    .addComponent(cbReduksi, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                    .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                                        .addComponent(jLabel362, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel11Layout.createSequentialGroup()
+                                                            .addComponent(jLabel363, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                            .addGap(0, 0, 0)
+                                                            .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                                .addComponent(cbBdKeton, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                                .addComponent(jLabel364, javax.swing.GroupLayout.PREFERRED_SIZE, 69, javax.swing.GroupLayout.PREFERRED_SIZE))))))
+                                            .addGroup(jPanel11Layout.createSequentialGroup()
+                                                .addComponent(jLabel376, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addGap(0, 0, 0)
+                                                .addComponent(jLabel377, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                                .addComponent(txt2Jam1_5, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                            .addGroup(jPanel11Layout.createSequentialGroup()
+                                                .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                                    .addComponent(jLabel367)
+                                                    .addComponent(jLabel366)
+                                                    .addComponent(jLabel365, javax.swing.GroupLayout.Alignment.LEADING)
+                                                    .addComponent(jLabel361)
+                                                    .addComponent(jLabel359, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                                .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                    .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                        .addGroup(jPanel11Layout.createSequentialGroup()
+                                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                            .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                                                .addComponent(txtPuasa)
+                                                                .addComponent(jLabel360)
+                                                                .addComponent(txtPostprandial, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel11Layout.createSequentialGroup()
+                                                            .addGap(5, 5, 5)
+                                                            .addComponent(txtKurvaPuasa, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel11Layout.createSequentialGroup()
+                                                        .addGap(5, 5, 5)
+                                                        .addComponent(txtPk11, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                            .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                                .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel11Layout.createSequentialGroup()
+                                                    .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                                            .addComponent(jLabel369, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 137, Short.MAX_VALUE)
+                                                            .addComponent(jLabel368)
+                                                            .addGroup(jPanel11Layout.createSequentialGroup()
+                                                                .addGap(0, 0, Short.MAX_VALUE)
+                                                                .addComponent(jLabel371, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                                        .addGroup(jPanel11Layout.createSequentialGroup()
+                                                            .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                                                .addComponent(jLabel370, javax.swing.GroupLayout.Alignment.LEADING)
+                                                                .addComponent(jLabel372, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 89, Short.MAX_VALUE))
+                                                            .addGap(0, 0, 0)
+                                                            .addComponent(jLabel373, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                                    .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                        .addComponent(txtToleransi, javax.swing.GroupLayout.Alignment.TRAILING)
+                                                        .addComponent(txt1Jam, javax.swing.GroupLayout.Alignment.TRAILING)
+                                                        .addComponent(txt2Jam)
+                                                        .addComponent(txtPk16))
+                                                    .addGap(138, 138, 138))
+                                                .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel11Layout.createSequentialGroup()
+                                                    .addComponent(jLabel374, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                    .addGap(0, 0, 0)
+                                                    .addComponent(jLabel375, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                                    .addComponent(txt3Jam, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                        .addGap(0, 0, Short.MAX_VALUE))
+                                    .addGroup(jPanel11Layout.createSequentialGroup()
+                                        .addComponent(jLabel383, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(txtLDH, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(jLabel384, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                    .addGroup(jPanel11Layout.createSequentialGroup()
+                                        .addComponent(jLabel381, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(txtALT, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(jLabel382, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                    .addGroup(jPanel11Layout.createSequentialGroup()
+                                        .addComponent(jLabel379, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(txtAST, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(jLabel380, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                    .addComponent(jLabel378)
+                                    .addGroup(jPanel11Layout.createSequentialGroup()
+                                        .addComponent(jLabel386, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(txtAlfaHBDH, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(jLabel385, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                                .addGap(18, 18, 18)
+                                .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(jPanel11Layout.createSequentialGroup()
+                                        .addComponent(jLabel420, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(txtCHE, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(jLabel421, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                    .addComponent(jLabel415, javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addGroup(jPanel11Layout.createSequentialGroup()
+                                        .addComponent(jLabel417, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(txtCK, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(jLabel416))
+                                    .addGroup(jPanel11Layout.createSequentialGroup()
+                                        .addComponent(jLabel419, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(txtGamaGT, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(jLabel418))
+                                    .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                        .addGroup(jPanel11Layout.createSequentialGroup()
+                                            .addComponent(jLabel406, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                            .addComponent(txtUreumUrin, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                            .addComponent(jLabel405, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                        .addGroup(jPanel11Layout.createSequentialGroup()
+                                            .addComponent(jLabel394, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                            .addComponent(txtKreatininUrin, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                            .addComponent(jLabel393, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                        .addGroup(jPanel11Layout.createSequentialGroup()
+                                            .addComponent(jLabel391, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                            .addComponent(txtKreatininDarah, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                            .addComponent(jLabel392, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                        .addGroup(jPanel11Layout.createSequentialGroup()
+                                            .addComponent(jLabel389, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                            .addComponent(txtCCT, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                            .addComponent(jLabel390, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                        .addGroup(jPanel11Layout.createSequentialGroup()
+                                            .addComponent(jLabel387, javax.swing.GroupLayout.PREFERRED_SIZE, 191, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                            .addComponent(txtHbA1c, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                            .addComponent(jLabel388, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addGroup(jPanel11Layout.createSequentialGroup()
+                                            .addComponent(jLabel401, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                            .addComponent(txtUreumDarah, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                            .addComponent(jLabel400, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                        .addGroup(jPanel11Layout.createSequentialGroup()
+                                            .addComponent(jLabel398, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                            .addComponent(txtUreaClearance, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                            .addComponent(jLabel399, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                        .addGroup(jPanel11Layout.createSequentialGroup()
+                                            .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                                .addGroup(jPanel11Layout.createSequentialGroup()
+                                                    .addComponent(jLabel395, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                    .addComponent(txtVolumUrin, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                    .addComponent(jLabel396, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                    .addComponent(txtWaktuUrin, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                                .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel11Layout.createSequentialGroup()
+                                                    .addComponent(jLabel397, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                    .addComponent(txtTinggiBadan, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                    .addComponent(jLabel403)
+                                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                    .addComponent(txtBeratBadan, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                            .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                .addGroup(jPanel11Layout.createSequentialGroup()
+                                                    .addGap(0, 0, Short.MAX_VALUE)
+                                                    .addComponent(jLabel402, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                                .addComponent(jLabel404, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                                    .addGroup(jPanel11Layout.createSequentialGroup()
+                                        .addComponent(jLabel409, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(txtVolumUrin2, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(jLabel410, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(txtWaktuUrin2, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(jLabel412, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(jPanel11Layout.createSequentialGroup()
+                                        .addComponent(jLabel411, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(txtTinggiBadan2, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(jLabel413)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(txtBeratBadan2, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(jLabel414, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))))))
+                    .addGroup(jPanel11Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(sv_kimia2, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(cn_kimia3, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap())
+        );
+        jPanel11Layout.setVerticalGroup(
+            jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel11Layout.createSequentialGroup()
+                .addComponent(jLabel358)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel422, javax.swing.GroupLayout.PREFERRED_SIZE, 4, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel11Layout.createSequentialGroup()
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel11Layout.createSequentialGroup()
+                                .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(jLabel360)
+                                    .addComponent(jLabel359, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(txtPuasa, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel361, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(jLabel365, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtPostprandial, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(jLabel366, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtKurvaPuasa, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(jPanel11Layout.createSequentialGroup()
+                                .addComponent(jLabel362, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(0, 0, 0)
+                                .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(jLabel363, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel364, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(cbReduksi, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(cbBdKeton, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel367, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtPk11, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel368, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtPk16, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel369, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtToleransi, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel370, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(jLabel371, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txt1Jam, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(jLabel372, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel373, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(txt2Jam, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel374, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel375, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txt3Jam, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel376, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel377, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txt2Jam1_5, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel11Layout.createSequentialGroup()
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel387, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(txtHbA1c, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel388, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel389, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(txtCCT, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel390, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel391, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(txtKreatininDarah, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel392, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel394, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtKreatininUrin, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel393, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel395, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(txtVolumUrin, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel396, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtWaktuUrin, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel402, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel397, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(txtTinggiBadan, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel403, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtBeratBadan, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel404, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel398, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(txtUreaClearance, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel399, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel401, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtUreumDarah, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel400, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel406, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtUreumUrin, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel405, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel409, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtVolumUrin2, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel410, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtWaktuUrin2, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel412, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel411, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(txtTinggiBadan2, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel413, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtBeratBadan2, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel414, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel11Layout.createSequentialGroup()
+                        .addComponent(jLabel378, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(txtAST, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel380, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel379, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel381, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(txtALT, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel382, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel383, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(txtLDH, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel384, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel386, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtAlfaHBDH, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel385, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(cn_kimia3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(sv_kimia2, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel11Layout.createSequentialGroup()
+                        .addComponent(jLabel415, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jLabel416, javax.swing.GroupLayout.DEFAULT_SIZE, 33, Short.MAX_VALUE)
+                            .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(txtCK, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel417, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jLabel418, javax.swing.GroupLayout.DEFAULT_SIZE, 33, Short.MAX_VALUE)
+                            .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(txtGamaGT, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel419, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel420, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtCHE, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel421, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGap(5, 5, 5)
+                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout KIMIA2Layout = new javax.swing.GroupLayout(KIMIA2);
+        KIMIA2.setLayout(KIMIA2Layout);
+        KIMIA2Layout.setHorizontalGroup(
+            KIMIA2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(KIMIA2Layout.createSequentialGroup()
+                .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, 793, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0))
+        );
+        KIMIA2Layout.setVerticalGroup(
+            KIMIA2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(KIMIA2Layout.createSequentialGroup()
+                .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, 633, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0))
+        );
+
+        TabHasil.addTab("KIMIA 2", KIMIA2);
+
+        TINJA.setBackground(new java.awt.Color(255, 255, 255));
+
+        jPanel8.setBackground(new java.awt.Color(255, 255, 255));
+
+        jLabel293.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel293.setFont(new java.awt.Font("Georgia", 1, 24)); // NOI18N
+        jLabel293.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel293.setText("HASIL PEMERIKSAAN TINJA");
+
+        jLabel294.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel294.setFont(new java.awt.Font("Georgia", 1, 18)); // NOI18N
+        jLabel294.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel294.setText("RUTIN");
+
+        jLabel295.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel295.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabel295.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel295.setText("Warna");
+        jLabel295.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel296.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel296.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabel296.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel296.setText("Konsistensi");
+        jLabel296.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel297.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel297.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabel297.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel297.setText("Lendir");
+        jLabel297.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel298.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel298.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabel298.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel298.setText("Darah");
+        jLabel298.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel299.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel299.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabel299.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel299.setText("Nanah");
+        jLabel299.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel300.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel300.setFont(new java.awt.Font("Georgia", 1, 18)); // NOI18N
+        jLabel300.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel300.setText("MAKROSKOPI");
+
+        TWarna.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+
+        TKonsistensi.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TKonsistensi.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "Encer", "Lembek", "Padat" }));
+
+        TLendirN.setBackground(new java.awt.Color(255, 255, 255));
+        groupLendir.add(TLendirN);
+        TLendirN.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TLendirN.setText("Neg");
+
+        TDarahN.setBackground(new java.awt.Color(255, 255, 255));
+        groupDarah.add(TDarahN);
+        TDarahN.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TDarahN.setText("Neg");
+
+        TNanahN.setBackground(new java.awt.Color(255, 255, 255));
+        groupNanah.add(TNanahN);
+        TNanahN.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TNanahN.setText("Neg");
+
+        TLendirP.setBackground(new java.awt.Color(255, 255, 255));
+        groupLendir.add(TLendirP);
+        TLendirP.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TLendirP.setText("Pos");
+
+        TDarahP.setBackground(new java.awt.Color(255, 255, 255));
+        groupDarah.add(TDarahP);
+        TDarahP.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TDarahP.setText("Pos");
+
+        TNanahP.setBackground(new java.awt.Color(255, 255, 255));
+        groupNanah.add(TNanahP);
+        TNanahP.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TNanahP.setText("Pos");
+
+        jLabel301.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel301.setFont(new java.awt.Font("Georgia", 1, 18)); // NOI18N
+        jLabel301.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel301.setText("PEMERIKSAAN");
+
+        jLabel302.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel302.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabel302.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel302.setText(" Lekosit");
+        jLabel302.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel303.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel303.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabel303.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel303.setText(" Eritrosit");
+        jLabel303.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel304.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel304.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabel304.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel304.setText(" E. Coli");
+        jLabel304.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel305.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel305.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabel305.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel305.setText(" E. Histolytica");
+        jLabel305.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel306.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel306.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabel306.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel306.setText(" Telur cacing Ascaris");
+        jLabel306.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel307.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel307.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabel307.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel307.setText(" Ankylostoma");
+        jLabel307.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel308.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel308.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabel308.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel308.setText(" Trichiuris");
+        jLabel308.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel309.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel309.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabel309.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel309.setText(" Lain-lain");
+        jLabel309.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        TLekosit.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+
+        TEritrosit.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+
+        TEcoliN.setBackground(new java.awt.Color(255, 255, 255));
+        groupEcoli.add(TEcoliN);
+        TEcoliN.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TEcoliN.setText("Neg");
+
+        TEhistolyticaN.setBackground(new java.awt.Color(255, 255, 255));
+        groupEhistolytica.add(TEhistolyticaN);
+        TEhistolyticaN.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TEhistolyticaN.setText("Neg");
+
+        TTelurcacingN.setBackground(new java.awt.Color(255, 255, 255));
+        groupTelor.add(TTelurcacingN);
+        TTelurcacingN.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TTelurcacingN.setText("Neg");
+
+        TAnkylotomaN.setBackground(new java.awt.Color(255, 255, 255));
+        groupAnky.add(TAnkylotomaN);
+        TAnkylotomaN.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TAnkylotomaN.setText("Neg");
+
+        TTrichiurisN.setBackground(new java.awt.Color(255, 255, 255));
+        groupTrichiuris.add(TTrichiurisN);
+        TTrichiurisN.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TTrichiurisN.setText("Neg");
+
+        TLLN.setBackground(new java.awt.Color(255, 255, 255));
+        groupLain.add(TLLN);
+        TLLN.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TLLN.setText("Neg");
+
+        TEcoliP.setBackground(new java.awt.Color(255, 255, 255));
+        groupEcoli.add(TEcoliP);
+        TEcoliP.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TEcoliP.setText("Pos");
+
+        TEhistolyticaP.setBackground(new java.awt.Color(255, 255, 255));
+        groupEhistolytica.add(TEhistolyticaP);
+        TEhistolyticaP.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TEhistolyticaP.setText("Pos");
+
+        TTelurcacingP.setBackground(new java.awt.Color(255, 255, 255));
+        groupTelor.add(TTelurcacingP);
+        TTelurcacingP.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TTelurcacingP.setText("Pos");
+
+        TAnkylotomaP.setBackground(new java.awt.Color(255, 255, 255));
+        groupAnky.add(TAnkylotomaP);
+        TAnkylotomaP.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TAnkylotomaP.setText("Pos");
+
+        TTrichiurisP.setBackground(new java.awt.Color(255, 255, 255));
+        groupTrichiuris.add(TTrichiurisP);
+        TTrichiurisP.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TTrichiurisP.setText("Pos");
+
+        TLLP.setBackground(new java.awt.Color(255, 255, 255));
+        groupLain.add(TLLP);
+        TLLP.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TLLP.setText("Pos");
+
+        jLabel310.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel310.setFont(new java.awt.Font("Georgia", 1, 18)); // NOI18N
+        jLabel310.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel310.setText("MIKROSKOPI");
+
+        jLabel311.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel311.setFont(new java.awt.Font("Georgia", 1, 18)); // NOI18N
+        jLabel311.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel311.setText("PEMERIKSAAN");
+
+        jLabel312.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel312.setFont(new java.awt.Font("Georgia", 1, 18)); // NOI18N
+        jLabel312.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel312.setText("PENCERNAAN");
+
+        jLabel313.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel313.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabel313.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel313.setText("Amylum");
+        jLabel313.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel314.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel314.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabel314.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel314.setText("Lemak");
+        jLabel314.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel315.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel315.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabel315.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel315.setText("Serat Tumbuh-Tumbuhan");
+        jLabel315.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel316.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel316.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabel316.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel316.setText("Serat Otot");
+        jLabel316.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel317.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel317.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabel317.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel317.setText("Darah Samar");
+        jLabel317.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        TAmylumN.setBackground(new java.awt.Color(255, 255, 255));
+        groupAmylum.add(TAmylumN);
+        TAmylumN.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TAmylumN.setText("Neg");
+
+        TLemakN.setBackground(new java.awt.Color(255, 255, 255));
+        groupLemak.add(TLemakN);
+        TLemakN.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TLemakN.setText("Neg");
+
+        TSeratN.setBackground(new java.awt.Color(255, 255, 255));
+        groupSerat.add(TSeratN);
+        TSeratN.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TSeratN.setText("Neg");
+
+        TSeratototN.setBackground(new java.awt.Color(255, 255, 255));
+        groupSeratotot.add(TSeratototN);
+        TSeratototN.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TSeratototN.setText("Neg");
+
+        TDarahsamarN.setBackground(new java.awt.Color(255, 255, 255));
+        groupDasar.add(TDarahsamarN);
+        TDarahsamarN.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TDarahsamarN.setText("Neg");
+
+        TAmylumP.setBackground(new java.awt.Color(255, 255, 255));
+        groupAmylum.add(TAmylumP);
+        TAmylumP.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TAmylumP.setText("Pos");
+
+        TLemakP.setBackground(new java.awt.Color(255, 255, 255));
+        groupLemak.add(TLemakP);
+        TLemakP.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TLemakP.setText("Pos");
+
+        TSeratP.setBackground(new java.awt.Color(255, 255, 255));
+        groupSerat.add(TSeratP);
+        TSeratP.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TSeratP.setText("Pos");
+
+        TSeratototP.setBackground(new java.awt.Color(255, 255, 255));
+        groupSeratotot.add(TSeratototP);
+        TSeratototP.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TSeratototP.setText("Pos");
+
+        TDarahsamarP.setBackground(new java.awt.Color(255, 255, 255));
+        groupDasar.add(TDarahsamarP);
+        TDarahsamarP.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        TDarahsamarP.setText("Pos");
+
+        jLabel318.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel318.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabel318.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+
+        sv_tinja.setBackground(new java.awt.Color(255, 255, 255));
+        sv_tinja.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        sv_tinja.setText("SAVE");
+        sv_tinja.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        sv_tinja.setBorderPainted(false);
+        sv_tinja.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                sv_tinjaActionPerformed(evt);
+            }
+        });
+
+        cn_tinja.setBackground(new java.awt.Color(255, 102, 102));
+        cn_tinja.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        cn_tinja.setText("CANCEL");
+        cn_tinja.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        cn_tinja.setBorderPainted(false);
+        cn_tinja.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cn_tinjaActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel8Layout = new javax.swing.GroupLayout(jPanel8);
+        jPanel8.setLayout(jPanel8Layout);
+        jPanel8Layout.setHorizontalGroup(
+            jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jLabel318, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(jPanel8Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addComponent(jLabel293, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(jPanel8Layout.createSequentialGroup()
+                            .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jLabel299, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                                    .addComponent(jLabel294, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel295, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel296, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(jLabel297, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel298, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(jPanel8Layout.createSequentialGroup()
+                                    .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                            .addComponent(TDarahN, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(TLendirN, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addComponent(TNanahN, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                    .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                        .addComponent(TLendirP, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(TDarahP, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(TNanahP, javax.swing.GroupLayout.PREFERRED_SIZE, 73, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(TWarna)
+                                    .addComponent(jLabel300, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(TKonsistensi, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGap(32, 32, 32)
+                            .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(jPanel8Layout.createSequentialGroup()
+                                    .addComponent(jLabel301, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGap(6, 6, 6)
+                                    .addComponent(jLabel310, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(jPanel8Layout.createSequentialGroup()
+                                    .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                                        .addComponent(jLabel302, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(jLabel303, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(jLabel304, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(jLabel305, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(jLabel306, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(jLabel307, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(jLabel308, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(jLabel309, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                    .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                        .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel8Layout.createSequentialGroup()
+                                                .addComponent(TEhistolyticaN, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                .addComponent(TEhistolyticaP, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel8Layout.createSequentialGroup()
+                                                .addComponent(TEcoliN, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                .addComponent(TEcoliP, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                            .addComponent(TEritrosit)
+                                            .addComponent(TLekosit)
+                                            .addGroup(jPanel8Layout.createSequentialGroup()
+                                                .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                                    .addComponent(TLLN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                                    .addComponent(TTrichiurisN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                                    .addComponent(TAnkylotomaN, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                                .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                                    .addComponent(TTrichiurisP, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                                    .addComponent(TAnkylotomaP, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                                    .addComponent(TLLP, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                                .addGap(3, 3, 3)))
+                                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel8Layout.createSequentialGroup()
+                                            .addComponent(TTelurcacingN, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                            .addComponent(TTelurcacingP, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                            .addGap(33, 33, 33)
+                            .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jLabel313, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel314, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel315, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel316, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel317, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel311, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                            .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(jPanel8Layout.createSequentialGroup()
+                                    .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(TAmylumN, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(TLemakN, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(TSeratN, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(TSeratototN, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(TDarahsamarN, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                    .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                        .addComponent(TLemakP, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(TSeratP, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(TSeratototP, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(TDarahsamarP, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(TAmylumP, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addComponent(jLabel312, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addGroup(jPanel8Layout.createSequentialGroup()
+                        .addComponent(sv_tinja, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(cn_tinja, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel8Layout.setVerticalGroup(
+            jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel8Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel293)
+                .addGap(13, 13, 13)
+                .addComponent(jLabel318)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel8Layout.createSequentialGroup()
+                        .addGap(148, 148, 148)
+                        .addComponent(TSeratototN, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel8Layout.createSequentialGroup()
+                        .addGap(148, 148, 148)
+                        .addComponent(jLabel316, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel8Layout.createSequentialGroup()
+                        .addGap(111, 111, 111)
+                        .addComponent(TSeratN, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel8Layout.createSequentialGroup()
+                        .addGap(111, 111, 111)
+                        .addComponent(jLabel315, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel8Layout.createSequentialGroup()
+                        .addGap(74, 74, 74)
+                        .addComponent(TLemakN, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel8Layout.createSequentialGroup()
+                        .addGap(74, 74, 74)
+                        .addComponent(jLabel314, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel8Layout.createSequentialGroup()
+                        .addGap(185, 185, 185)
+                        .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(TDarahsamarN, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel317, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel8Layout.createSequentialGroup()
+                        .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel311, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel312, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(6, 6, 6)
+                        .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel8Layout.createSequentialGroup()
+                                .addGap(148, 148, 148)
+                                .addComponent(TDarahsamarP, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel8Layout.createSequentialGroup()
+                                .addGap(111, 111, 111)
+                                .addComponent(TSeratototP, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel8Layout.createSequentialGroup()
+                                .addGap(74, 74, 74)
+                                .addComponent(TSeratP, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel8Layout.createSequentialGroup()
+                                .addGap(37, 37, 37)
+                                .addComponent(TLemakP, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(TAmylumP, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(jLabel313, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(TAmylumN, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addGroup(jPanel8Layout.createSequentialGroup()
+                        .addComponent(jLabel300, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(TWarna, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(TKonsistensi, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                            .addComponent(TLendirN, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(TLendirP, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel297, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                            .addComponent(TDarahN, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(TDarahP, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel298, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(TNanahN, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel299, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(TNanahP, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel8Layout.createSequentialGroup()
+                        .addComponent(jLabel294, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel295, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel296, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel8Layout.createSequentialGroup()
+                        .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel301, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel310, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel8Layout.createSequentialGroup()
+                                .addGap(184, 184, 184)
+                                .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                                    .addComponent(TAnkylotomaN, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(TAnkylotomaP, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel307, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                                    .addComponent(jLabel308, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(TTrichiurisN, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(TTrichiurisP, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                                    .addComponent(TLLP, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(TLLN, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel309, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(jPanel8Layout.createSequentialGroup()
+                                .addGap(148, 148, 148)
+                                .addComponent(jLabel306, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabel302, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel8Layout.createSequentialGroup()
+                                .addGap(37, 37, 37)
+                                .addComponent(jLabel303, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel8Layout.createSequentialGroup()
+                                .addGap(74, 74, 74)
+                                .addComponent(jLabel304, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel8Layout.createSequentialGroup()
+                                .addGap(111, 111, 111)
+                                .addComponent(jLabel305, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel8Layout.createSequentialGroup()
+                                .addGap(148, 148, 148)
+                                .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(TTelurcacingP, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(TTelurcacingN, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(TLekosit, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel8Layout.createSequentialGroup()
+                                .addGap(37, 37, 37)
+                                .addComponent(TEritrosit, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel8Layout.createSequentialGroup()
+                                .addGap(74, 74, 74)
+                                .addComponent(TEcoliN, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel8Layout.createSequentialGroup()
+                                .addGap(74, 74, 74)
+                                .addComponent(TEcoliP, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel8Layout.createSequentialGroup()
+                                .addGap(111, 111, 111)
+                                .addComponent(TEhistolyticaN, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel8Layout.createSequentialGroup()
+                                .addGap(111, 111, 111)
+                                .addComponent(TEhistolyticaP, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
+                .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(cn_tinja, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(sv_tinja, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap())
+        );
+
+        javax.swing.GroupLayout TINJALayout = new javax.swing.GroupLayout(TINJA);
+        TINJA.setLayout(TINJALayout);
+        TINJALayout.setHorizontalGroup(
+            TINJALayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+        );
+        TINJALayout.setVerticalGroup(
+            TINJALayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(TINJALayout.createSequentialGroup()
+                .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 484, Short.MAX_VALUE))
+        );
+
+        TabHasil.addTab("TINJA", TINJA);
+
+        jScrollPane1.setViewportView(TabHasil);
+
+        id_daftar.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        id_daftar.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        jLabel76.setFont(new java.awt.Font("Georgia", 0, 18)); // NOI18N
+        jLabel76.setText("Nama Dokter");
+
+        nm_pasien.setFont(new java.awt.Font("Georgia", 0, 18)); // NOI18N
+        nm_pasien.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(0, 0, 0)));
+
+        nm_dokter.setFont(new java.awt.Font("Georgia", 0, 18)); // NOI18N
+        nm_dokter.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(0, 0, 0)));
+
+        jLabel81.setFont(new java.awt.Font("Georgia", 0, 18)); // NOI18N
+        jLabel81.setText(":");
+
+        jLabel82.setFont(new java.awt.Font("Georgia", 0, 18)); // NOI18N
+        jLabel82.setText(":");
+
+        jLabel83.setFont(new java.awt.Font("Georgia", 0, 18)); // NOI18N
+        jLabel83.setText(":");
+
+        tb_rincian.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        tb_rincian.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane2.setViewportView(tb_rincian);
+
+        sv_hasil.setBackground(new java.awt.Color(0, 255, 0));
+        sv_hasil.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        sv_hasil.setText("SAVE");
+        sv_hasil.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        sv_hasil.setBorderPainted(false);
+        sv_hasil.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                sv_hasilActionPerformed(evt);
+            }
+        });
+
+        cancel.setBackground(new java.awt.Color(255, 153, 153));
+        cancel.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
+        cancel.setText("CANCEL");
+        cancel.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        cancel.setBorderPainted(false);
+        cancel.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cancelActionPerformed(evt);
+            }
+        });
+
+        Layanan.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        Layanan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        bt_tambahLayanan.setText("Tambah Layanan");
+        bt_tambahLayanan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                bt_tambahLayananActionPerformed(evt);
+            }
+        });
+
+        jLabel77.setFont(new java.awt.Font("Georgia", 0, 18)); // NOI18N
+        jLabel77.setText("Nama Pasien");
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane2)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(sv_hasil, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(cancel, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                                        .addComponent(jLabel76, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addGap(12, 12, 12))
+                                    .addComponent(jLabel77, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel81)
+                                    .addComponent(jLabel82)
+                                    .addComponent(jLabel83))
+                                .addGap(18, 18, 18)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(id_daftar, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(nm_pasien, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(nm_dokter, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(88, 88, 88)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addComponent(Layanan, javax.swing.GroupLayout.PREFERRED_SIZE, 196, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(bt_tambahLayanan))
+                                    .addComponent(jLabel3))))
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap(131, Short.MAX_VALUE))
+            .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 814, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(109, 109, 109)
+                        .addComponent(jLabel76))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabel1)
+                        .addGap(14, 14, 14)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(jLabel2)
+                                    .addComponent(jLabel81))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(jLabel82)
+                                    .addComponent(jLabel77))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel83))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(id_daftar, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel3))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(nm_pasien, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                        .addComponent(Layanan, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(bt_tambahLayanan)))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(nm_dokter, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 392, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(23, 23, 23)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(sv_hasil, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE)
+                    .addComponent(cancel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(50, Short.MAX_VALUE))
+        );
+
+        jScrollPane3.setViewportView(jPanel1);
+
+        main_panel.add(jScrollPane3, "card3");
+
+        add(main_panel, "card2");
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void txtBetaGlobulinActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBetaGlobulinActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtBetaGlobulinActionPerformed
+
+    private void cn_kimia3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cn_kimia3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cn_kimia3ActionPerformed
+
+    private void cn_tinjaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cn_tinjaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cn_tinjaActionPerformed
+
+    private void sv_urineActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sv_urineActionPerformed
+        // TODO add your handling code here:
+        Connection kon = koneksi.koneksiDb();
+        String sql = "INSERT INTO hasil_urine (id_pendaftaran, warna, kejernihan, berat_jenis, reaksi, protein, "
+    + "protein_esbach, protein_bence_jones, reduksi, "
+    + "benda_keton, darah_samar, tes_kehamilan, "
+    + "sendimen_eritrosit, lekosit, silinder, epitel, kristal_jenis, kristal_bentuk, "
+    + "bakteri, bilirubin, urobilinogen, urobilin, nitrit) "
+    + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+try (PreparedStatement ps = kon.prepareStatement(sql)) {
+    ps.setString(1, id_daftar.getSelectedItem().toString()); // ID Pendaftaran
+    ps.setString(2, cmbWarna.getSelectedItem().toString());
+    ps.setString(3, cmbKejernihan.getSelectedItem().toString());
+    ps.setString(4, cmbBeratJenis.getSelectedItem().toString());
+    ps.setString(5, cmbReaksi.getSelectedItem().toString());
+    ps.setString(6, cmbProtein.getSelectedItem().toString());
+    
+    ps.setString(7, pos_PE.isSelected() ? "Positive" : "Negative"); // Protein Esbach
+    ps.setString(8, pos_PBJ.isSelected() ? "Positive" : "Negative"); // Protein Bence Jones
+
+    ps.setString(9, cmbReduksi.getSelectedItem().toString());
+
+    ps.setString(10, pos_BK.isSelected() ? "Positive" : "Negative"); // Benda Keton
+    ps.setString(11, pos_DS.isSelected() ? "Positive" : "Negative"); // Darah Samar
+    ps.setString(12, pos_TK.isSelected() ? "Positive" : "Negative"); // Tes Kehamilan
+
+    ps.setString(13, cmbSendimenEritrosit.getSelectedItem().toString());
+    ps.setString(14, cmbLekosit.getSelectedItem().toString());
+    ps.setString(15, pos_S.isSelected() ? "Positive" : "Negative");
+
+    ps.setString(16, cmbEpitel.getSelectedItem().toString());
+    ps.setString(17, cmbKristal.getSelectedItem().toString());
+    ps.setString(18, cmbKristal2.getSelectedItem().toString());
+    
+    ps.setString(19, cmbBakteri.getSelectedItem().toString());
+    ps.setString(20, cmbBilirubin.getSelectedItem().toString());
+    ps.setString(21, cmbUrobilinogen.getSelectedItem().toString());
+    ps.setString(22, cmbUrobilin.getSelectedItem().toString());
+    ps.setString(23, cmbNitrit.getSelectedItem().toString());
+
+    ps.executeUpdate();
+    JOptionPane.showMessageDialog(null, "Data berhasil disimpan!");
+    tampilkanHasilUrineKeTabel();
+    resetFormUrin();
+    
+      ps.close();
+} catch (SQLException e) {
+    JOptionPane.showMessageDialog(null, "Gagal menyimpan: " + e.getMessage());
+}
+    }//GEN-LAST:event_sv_urineActionPerformed
+
+    private void sv_hematologiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sv_hematologiActionPerformed
+        // TODO add your handling code here:
+        try {
+        String sql = "INSERT INTO hasil_hematologi (id_pendaftaran, hemoglobin, hematokrit, eritrosit, mch, her, mchc, " +
+                "retikulosit, leukosit, basofil, eosinofil, batang, segmen, limfosit, monosit, led_wintrobe, westergren, trombosit, " +
+                "masa_pendarahan, masa_pembekuan, percobaan_pembendungan, retraksi_bekuan, resistensi_osmotik, " +
+                "sel_le, reaksi_le, malaria, gol_darah) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        Connection kon = koneksi.koneksiDb();
+        PreparedStatement ps = kon.prepareStatement(sql);
+        ps.setString(1, id_daftar.getSelectedItem().toString()); // misal dari TextField ID
+
+        ps.setString(2, txtHemoglobin.getText());
+        ps.setString(3, txtHematokrit.getText());
+        ps.setString(4, txtEritrosit.getText());
+        ps.setString(5, txtVER_MCH.getText());
+        ps.setString(6, txtHER_MCH.getText());
+        ps.setString(7, txtKHER_MCHC.getText());
+        ps.setString(8, txtRetikulosit.getText());
+        ps.setString(9, txtLeukosit.getText());
+        ps.setString(10, txtBasofil.getText());
+        ps.setString(11, txtEosinofil.getText());
+        ps.setString(12, txtBatang.getText());
+        ps.setString(13, txtSegmen.getText());
+        ps.setString(14, txtLimfosit.getText());
+        ps.setString(15, txtMonosit.getText());
+        ps.setString(16, txtLED.getText());
+        ps.setString(17, txtWestergren.getText());
+        ps.setString(18, txtTrombosit.getText());
+        ps.setString(19, txtMasaPendarahan.getText());
+        ps.setString(20, txtMasaPembekuan.getText());
+        ps.setString(21, txtPembendungan.getText());
+        ps.setString(22, txtRetraksi.getText());
+        ps.setString(23, txtResistensiOsmotik.getText());
+        ps.setString(24, txtSelLE.getText());
+        ps.setString(25, txtReaksiLE.getText());
+        ps.setString(26, txtMalaria.getText());
+        ps.setString(27, txtGolDarah.getText());
+
+        ps.executeUpdate();
+        JOptionPane.showMessageDialog(null, "Data berhasil disimpan ke database!");
+        tampilkanHasilHematologiKeTabel();
+        resetFormHematologi();
+        
+          ps.close();
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(null, "Gagal simpan data: " + e.getMessage());
+    }
+    }//GEN-LAST:event_sv_hematologiActionPerformed
+
+    private void sv_serologiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sv_serologiActionPerformed
+        // TODO add your handling code here:
+          try {
+        String sql = "INSERT INTO hasil_serologi (id_pendaftaran, tpha, vdrl, wr, hbs_ag, anti_hbs, hbe_ag, anti_hbe, anti_hbc, anti_ha, " +
+                "afp, cea, igg, iga, igm, ige, widal_typhus_h, paratyphus_a_h, paratyphus_b_h, paratyphus_c_h, typhus_o, " +
+                "paratyphus_a_o, paratyphus_b_o, paratyphus_c_o, asto, crp, raf, t4, t3_uptake, fti, t3, tsh) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        Connection kon = koneksi.koneksiDb();
+        PreparedStatement ps = kon.prepareStatement(sql);
+        ps.setString(1, id_daftar.getSelectedItem().toString());
+        ps.setString(2, rbtnTPHANeg.isSelected() ? "Negative" : "Positive");
+        ps.setString(3, rbtnVDRLNeg.isSelected() ? "Negative" : "Positive");
+        ps.setString(4, rbtnWRNeg.isSelected() ? "Negative" : "Positive");
+        ps.setString(5, rbtnHBsAgNeg.isSelected() ? "Negative" : "Positive");
+        ps.setString(6, cmbAntiHBs.getSelectedItem().toString());
+        ps.setString(7, cmbHbeAg.getSelectedItem().toString());
+        ps.setString(8, cmbAntiHBe.getSelectedItem().toString());
+        ps.setString(9, cmbAntiHBc.getSelectedItem().toString());
+        ps.setString(10, cmbAntiHA.getSelectedItem().toString());
+        ps.setString(11, txtAFP.getText());
+        ps.setString(12, txtEA.getText());
+        ps.setString(13, txtIgG.getText());
+        ps.setString(14, txtIgA.getText());
+        ps.setString(15, txtIgM.getText());
+        ps.setString(16, txtIgE.getText());
+        ps.setString(17, cmbTyphusH.getSelectedItem().toString());
+        ps.setString(18, cmbParatyphusAH.getSelectedItem().toString());
+        ps.setString(19, cmbParatyphusBH.getSelectedItem().toString());
+        ps.setString(20, cmbParatyphusCH.getSelectedItem().toString());
+        ps.setString(21, cmbTyphusO.getSelectedItem().toString());
+        ps.setString(22, cmbParatyphusAO.getSelectedItem().toString());
+        ps.setString(23, cmbParatyphusBO.getSelectedItem().toString());
+        ps.setString(24, cmbParatyphusCO.getSelectedItem().toString());
+        ps.setString(25, txtASTO.getText());
+        ps.setString(26, rbtnCRPNeg.isSelected() ? "Negative" : "Positive");
+        ps.setString(27, rbtnRAfNeg.isSelected() ? "Negative" : "Positive");
+        ps.setString(28, txtT4.getText());
+        ps.setString(29, txtT3Uptake.getText());
+        ps.setString(30, txtFTI.getText());
+        ps.setString(31, txtT3.getText());
+        ps.setString(32, txtTSH.getText());
+
+        ps.executeUpdate();
+        JOptionPane.showMessageDialog(null, "Data serologi berhasil disimpan ke database!");
+        tampilkanHasilSerologiKeTabel();
+        resetFormSerologi();
+        
+          ps.close();
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(null, "Gagal menyimpan data serologi: " + e.getMessage());
+    }
+    }//GEN-LAST:event_sv_serologiActionPerformed
+
+    private void sv_kimia1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sv_kimia1ActionPerformed
+        // TODO add your handling code here:
+        try {
+        Connection kon = koneksi.koneksiDb();
+        String sql = "INSERT INTO hasil_kimia1 (id_pendaftaran, bilirubin_total, bilirubin_direk, bilirubin_indirek, indeks_ikterus, " +
+                     "fosfatase_alkali, fosfat_asam_total, protein_total, albumin, globulin, " +
+                     "elektro_albumin, alfa1_globulin, alfa2_globulin, beta_globulin, gama_globulin, retensi_bsp, " +
+                     "ttt, kunkel, lipida_total, kolesterol_total, kolesterol_hdl, kolesterol_ldl, trigliserida, "+
+                     "beta_lipoprotein, ureum, kreatinin, asam_urat, ca, p, na, k, cl) " +
+                     "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+        PreparedStatement ps = kon.prepareStatement(sql);
+        ps.setString(1, id_daftar.getSelectedItem().toString());
+        ps.setString(2, txtBilirubinTotal.getText());
+        ps.setString(3, txtBilirubinDirek.getText());
+        ps.setString(4, txtBilirubinIndirek.getText());
+        ps.setString(5, txtIndeksIkterus.getText());
+        ps.setString(6, txtFosfataseAlkali.getText());
+        ps.setString(7, txtFosfatAsamTotal.getText());
+        ps.setString(8, txtProteinTotal.getText());
+        ps.setString(9, txtAlbumin.getText());
+        ps.setString(10, txtGlobulin.getText());
+        ps.setString(11, txtElektroAlbumin.getText());
+        ps.setString(12, txtAlfa1Globulin.getText());
+        ps.setString(13, txtAlfa2Globulin.getText());
+        ps.setString(14, txtBetaGlobulin.getText());
+        ps.setString(15, txtGamaGlobulin.getText());
+        ps.setString(16, txtRetensiBSP.getText());
+        ps.setString(17, txtTTT.getText());
+        ps.setString(18, txtKunkel.getText());
+        ps.setString(19, txtLipidaTotal.getText());
+        ps.setString(20, txtKolesterolTotal.getText());
+        ps.setString(21, txtHdl.getText());
+        ps.setString(22, txtLdl.getText());
+        ps.setString(23, txtTrigliserida.getText());
+        ps.setString(24, txtBetaLipoprotein.getText());
+        ps.setString(25, txtUreum.getText());
+        ps.setString(26, txtKreatinin.getText());
+        ps.setString(27, txtAsamUrat.getText());
+        ps.setString(28, txtCa.getText());
+        ps.setString(29, txtP.getText());
+        ps.setString(30, txtNa.getText());
+        ps.setString(31, txtK.getText());
+        ps.setString(32, txtCl.getText());
+
+        ps.executeUpdate();
+        JOptionPane.showMessageDialog(null, "Data Kimia I berhasil disimpan.");
+        tampilkanHasilKimia1KeTabel();
+        resetFormKimia1();
+        
+        ps.close();
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(null, "Gagal menyimpan data Kimia I: " + e.getMessage());
+    }
+    }//GEN-LAST:event_sv_kimia1ActionPerformed
+
+    private void sv_kimia2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sv_kimia2ActionPerformed
+        // TODO add your handling code here:
+         try {
+        Connection kon = koneksi.koneksiDb(); // koneksi ke DB
+        String sql = "INSERT INTO hasil_kimia2 (" +
+                "id_pendaftaran, gula_puasa, gula_postprandial, gula_sewaktu, gula_kurva_11, gula_kurva_16, " +
+                "toleransi_glukosa, toleransi_1jam, toleransi_2jam, toleransi_3jam, toleransi_2jam_ulang, " +
+                "ast_sgot, alt_sgpt, ldh, alfa_hbdh, reduksi, bd_keton, " +
+                "hba1c, cct, kreatinin_darah, kreatinin_urine, volume_urine_cct	, waktu_urine_cct, tinggi_badan_cct, berat_badan_cct, " +
+                "urea_clearance, ureum_darah, ureum_urine, volume_urine_cs, waktu_urine_cs, tinggi_badan_cs, berat_badan_cs, " +
+                "ck_cpk, gamma_gt, che) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+        PreparedStatement ps = kon.prepareStatement(sql);
+
+        ps.setString(1, id_daftar.getSelectedItem().toString());
+        ps.setString(2, txtPuasa.getText());
+        ps.setString(3, txtPostprandial.getText());
+        ps.setString(4, txtKurvaPuasa.getText());
+        ps.setString(5, txtPk11.getText());
+        ps.setString(6, txtPk16.getText());
+        ps.setString(7, txtToleransi.getText());
+        ps.setString(8, txt1Jam.getText());
+        ps.setString(9, txt2Jam.getText());
+        ps.setString(10, txt3Jam.getText());
+        ps.setString(11, txt2Jam1_5.getText());
+        ps.setString(12, txtAST.getText());
+        ps.setString(13, txtALT.getText());
+        ps.setString(14, txtLDH.getText());
+        ps.setString(15, txtAlfaHBDH.getText());
+        ps.setString(16, cbReduksi.getSelectedItem().toString());
+        ps.setString(17, cbBdKeton.getSelectedItem().toString());
+        ps.setString(18, txtHbA1c.getText());
+        ps.setString(19, txtCCT.getText());
+        ps.setString(20, txtKreatininDarah.getText());
+        ps.setString(21, txtKreatininUrin.getText());
+        ps.setString(22, txtVolumUrin.getText());
+        ps.setString(23, txtWaktuUrin.getText());
+        ps.setString(24, txtTinggiBadan.getText());
+        ps.setString(25, txtBeratBadan.getText());
+        ps.setString(26, txtUreaClearance.getText());
+        ps.setString(27, txtUreumDarah.getText());
+        ps.setString(28, txtUreumUrin.getText());
+        ps.setString(29, txtVolumUrin2.getText());
+        ps.setString(30, txtWaktuUrin2.getText());
+        ps.setString(31, txtTinggiBadan2.getText());
+        ps.setString(32, txtBeratBadan2.getText());
+        ps.setString(33, txtCK.getText());
+        ps.setString(34, txtGamaGT.getText());
+        ps.setString(35, txtCHE.getText());
+
+        ps.executeUpdate();
+        JOptionPane.showMessageDialog(null, "Data pemeriksaan Kimia II berhasil disimpan!");
+        tampilkanHasilKimia2KeTabel();
+        resetFormKimia2();
+                
+        ps.close();
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(null, "Gagal menyimpan data: " + e.getMessage());
+    }
+    }//GEN-LAST:event_sv_kimia2ActionPerformed
+
+    private void sv_tinjaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sv_tinjaActionPerformed
+        // TODO add your handling code here:
+        Connection kon = koneksi.koneksiDb();
+        String sql = "INSERT INTO hasil_tinja (id_pendaftaran, warna, konsistensi, lendir, darah, nanah, "
+        + "leukosit, eritrosit, ecoli, histolytica, "
+        + "telur_cacing_ascaris, ankylostoma, trichuris, "
+        + "lain_lain, amylum, lemak, serat_tumbuhan, serat_otot, darah_samar)"
+        + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+try (PreparedStatement ps = kon.prepareStatement(sql)) {
+    ps.setString(1, id_daftar.getSelectedItem().toString());
+    ps.setString(2, TWarna.getText());
+    ps.setString(3, TKonsistensi.getSelectedItem().toString());
+    ps.setString(4, TLendirP.isSelected() ? "Positive" : "Negative"); 
+    ps.setString(5, TDarahP.isSelected() ? "Positive" : "Negative"); 
+    ps.setString(6, TNanahP.isSelected() ? "Positive" : "Negative"); 
+    ps.setString(7, TLekosit.getText());
+    ps.setString(8, TEritrosit.getText());
+    ps.setString(9, TEcoliP.isSelected() ? "Positive" : "Negative"); 
+    ps.setString(10, TEhistolyticaP.isSelected() ? "Positive" : "Negative"); 
+    ps.setString(11, TTelurcacingP.isSelected() ? "Positive" : "Negative"); 
+    ps.setString(12, TAnkylotomaP.isSelected() ? "Positive" : "Negative"); 
+    ps.setString(13, TTrichiurisP.isSelected() ? "Positive" : "Negative"); 
+    ps.setString(14, TLLP.isSelected() ? "Positive" : "Negative"); 
+    ps.setString(15, TAmylumP.isSelected() ? "Positive" : "Negative"); 
+    ps.setString(16, TLemakP.isSelected() ? "Positive" : "Negative"); 
+    ps.setString(17, TSeratP.isSelected() ? "Positive" : "Negative"); 
+    ps.setString(18, TSeratototP.isSelected() ? "Positive" : "Negative"); 
+    ps.setString(19, TDarahsamarP.isSelected() ? "Positive" : "Negative"); 
+
+    ps.executeUpdate();
+    JOptionPane.showMessageDialog(null, "Data berhasil disimpan!");
+    tampilkanHasilTinjaKeTabel();
+    resetFormTinja();
+    
+      ps.close();
+} catch (SQLException e) {
+    JOptionPane.showMessageDialog(null, "Gagal menyimpan: " + e.getMessage());
+}
+    }//GEN-LAST:event_sv_tinjaActionPerformed
+
+    private void sv_hasilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sv_hasilActionPerformed
+        // TODO add your handling code here:
+        String idPendaftaran = id_daftar.getSelectedItem().toString();
+        simpanPreviewKeDatabase(idPendaftaran);
+            try {
+                Connection kon = koneksi.koneksiDb();
+                String update = "UPDATE pendaftaran SET status_hasil = 'sudah' WHERE id_pendaftaran = ?";
+                PreparedStatement pstUpdate = kon.prepareStatement(update);
+                pstUpdate.setString(1, id_daftar.getSelectedItem().toString());
+                pstUpdate.executeUpdate();
+            }catch (SQLException e) {
+                JOptionPane.showMessageDialog(null, "Gagal menyimpan data" + e.getMessage());
+            }
+        
+        DefaultTableModel model = (DefaultTableModel) tb_rincian.getModel();
+        model.setRowCount(0);
+
+    }//GEN-LAST:event_sv_hasilActionPerformed
+
+    private void cancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cancelActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cancelActionPerformed
+
+    private void bt_tambahLayananActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bt_tambahLayananActionPerformed
+        // TODO add your handling code here: 
+        try {
+            Connection kon = koneksi.koneksiDb();
+            // Ambil layanan dari combo
+            String namaLayanan = Layanan.getSelectedItem().toString();
+            String idLayanan = mapLayanan.get(namaLayanan);   // ambil id_layanan dari HashMap
+            int harga = mapHarga.get(namaLayanan);            // ambil harga dari HashMap
+            String idPendaftaran = id_daftar.getSelectedItem().toString();
+            
+            // Insert langsung ke database
+            PreparedStatement ps = kon.prepareStatement(
+                "INSERT INTO pendaftaran_detail (id_pendaftaran, id_layanan, harga) VALUES (?, ?, ?)"
+            );
+
+            ps.setString(1, idPendaftaran);  
+            ps.setString(2, idLayanan);
+            ps.setInt(3, harga);
+
+            ps.executeUpdate();
+
+            JOptionPane.showMessageDialog(null, "Layanan berhasil ditambahkan!");
+            TabHasil.removeAll();
+            TabHasil.revalidate();
+            TabHasil.repaint(); 
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            JOptionPane.showMessageDialog(null, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_bt_tambahLayananActionPerformed
+
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel AFP;
+    private javax.swing.JLabel EA;
+    private javax.swing.JLabel HBsAg;
+    private javax.swing.JPanel HEMATOLOGI;
+    private javax.swing.JLabel HbeAg;
+    private javax.swing.JLabel IgA;
+    private javax.swing.JLabel IgE;
+    private javax.swing.JLabel IgG;
+    private javax.swing.JLabel IgM;
+    private javax.swing.JPanel KIMIA1;
+    private javax.swing.JPanel KIMIA2;
+    private javax.swing.JComboBox<String> Layanan;
+    private javax.swing.JPanel SEROLOGI;
+    private javax.swing.JRadioButton TAmylumN;
+    private javax.swing.JRadioButton TAmylumP;
+    private javax.swing.JRadioButton TAnkylotomaN;
+    private javax.swing.JRadioButton TAnkylotomaP;
+    private javax.swing.JRadioButton TDarahN;
+    private javax.swing.JRadioButton TDarahP;
+    private javax.swing.JRadioButton TDarahsamarN;
+    private javax.swing.JRadioButton TDarahsamarP;
+    private javax.swing.JRadioButton TEcoliN;
+    private javax.swing.JRadioButton TEcoliP;
+    private javax.swing.JRadioButton TEhistolyticaN;
+    private javax.swing.JRadioButton TEhistolyticaP;
+    private javax.swing.JTextField TEritrosit;
+    private javax.swing.JPanel TINJA;
+    private javax.swing.JComboBox<String> TKonsistensi;
+    private javax.swing.JRadioButton TLLN;
+    private javax.swing.JRadioButton TLLP;
+    private javax.swing.JTextField TLekosit;
+    private javax.swing.JRadioButton TLemakN;
+    private javax.swing.JRadioButton TLemakP;
+    private javax.swing.JRadioButton TLendirN;
+    private javax.swing.JRadioButton TLendirP;
+    private javax.swing.JRadioButton TNanahN;
+    private javax.swing.JRadioButton TNanahP;
+    private javax.swing.JRadioButton TSeratN;
+    private javax.swing.JRadioButton TSeratP;
+    private javax.swing.JRadioButton TSeratototN;
+    private javax.swing.JRadioButton TSeratototP;
+    private javax.swing.JRadioButton TTelurcacingN;
+    private javax.swing.JRadioButton TTelurcacingP;
+    private javax.swing.JRadioButton TTrichiurisN;
+    private javax.swing.JRadioButton TTrichiurisP;
+    private javax.swing.JTextField TWarna;
+    private javax.swing.JTabbedPane TabHasil;
+    private javax.swing.JPanel URINE;
+    private javax.swing.JLabel antiHA;
+    private javax.swing.JLabel antiHBc;
+    private javax.swing.JLabel antiHBe;
+    private javax.swing.JLabel antihbs;
+    private javax.swing.JLabel asto;
+    private javax.swing.JButton bt_tambahLayanan;
+    private javax.swing.JButton cancel;
+    private javax.swing.JComboBox<String> cbBdKeton;
+    private javax.swing.JComboBox<String> cbReduksi;
+    private javax.swing.JComboBox<String> cmbAntiHA;
+    private javax.swing.JComboBox<String> cmbAntiHBc;
+    private javax.swing.JComboBox<String> cmbAntiHBe;
+    private javax.swing.JComboBox<String> cmbAntiHBs;
+    private javax.swing.JComboBox<String> cmbBakteri;
+    private javax.swing.JComboBox<String> cmbBeratJenis;
+    private javax.swing.JComboBox<String> cmbBilirubin;
+    private javax.swing.JComboBox<String> cmbEpitel;
+    private javax.swing.JComboBox<String> cmbHbeAg;
+    private javax.swing.JComboBox<String> cmbKejernihan;
+    private javax.swing.JComboBox<String> cmbKristal;
+    private javax.swing.JComboBox<String> cmbKristal2;
+    private javax.swing.JComboBox<String> cmbLekosit;
+    private javax.swing.JComboBox<String> cmbNitrit;
+    private javax.swing.JComboBox<String> cmbParatyphusAH;
+    private javax.swing.JComboBox<String> cmbParatyphusAO;
+    private javax.swing.JComboBox<String> cmbParatyphusBH;
+    private javax.swing.JComboBox<String> cmbParatyphusBO;
+    private javax.swing.JComboBox<String> cmbParatyphusCH;
+    private javax.swing.JComboBox<String> cmbParatyphusCO;
+    private javax.swing.JComboBox<String> cmbProtein;
+    private javax.swing.JComboBox<String> cmbReaksi;
+    private javax.swing.JComboBox<String> cmbReduksi;
+    private javax.swing.JComboBox<String> cmbSendimenEritrosit;
+    private javax.swing.JComboBox<String> cmbTyphusH;
+    private javax.swing.JComboBox<String> cmbTyphusO;
+    private javax.swing.JComboBox<String> cmbUrobilin;
+    private javax.swing.JComboBox<String> cmbUrobilinogen;
+    private javax.swing.JComboBox<String> cmbWarna;
+    private javax.swing.JButton cn_hematologi;
+    private javax.swing.JButton cn_kimia2;
+    private javax.swing.JButton cn_kimia3;
+    private javax.swing.JButton cn_serologi;
+    private javax.swing.JButton cn_tinja;
+    private javax.swing.JButton cn_urine;
+    private javax.swing.JLabel crp;
+    private javax.swing.JLabel ft1;
+    private javax.swing.ButtonGroup groupAmylum;
+    private javax.swing.ButtonGroup groupAnky;
+    private javax.swing.ButtonGroup groupBenceJones;
+    private javax.swing.ButtonGroup groupBendaKeton;
+    private javax.swing.ButtonGroup groupCRP;
+    private javax.swing.ButtonGroup groupDarah;
+    private javax.swing.ButtonGroup groupDarahSamar;
+    private javax.swing.ButtonGroup groupDasar;
+    private javax.swing.ButtonGroup groupEcoli;
+    private javax.swing.ButtonGroup groupEhistolytica;
+    private javax.swing.ButtonGroup groupEsbach;
+    private javax.swing.ButtonGroup groupHBsAg;
+    private javax.swing.ButtonGroup groupLain;
+    private javax.swing.ButtonGroup groupLemak;
+    private javax.swing.ButtonGroup groupLendir;
+    private javax.swing.ButtonGroup groupNanah;
+    private javax.swing.ButtonGroup groupRAF;
+    private javax.swing.ButtonGroup groupSerat;
+    private javax.swing.ButtonGroup groupSeratotot;
+    private javax.swing.ButtonGroup groupSilinder;
+    private javax.swing.ButtonGroup groupTPHA;
+    private javax.swing.ButtonGroup groupTelor;
+    private javax.swing.ButtonGroup groupTesKehamilan;
+    private javax.swing.ButtonGroup groupTrichiuris;
+    private javax.swing.ButtonGroup groupVDRL;
+    private javax.swing.ButtonGroup groupWR;
+    private javax.swing.JLabel hasil1;
+    private javax.swing.JLabel hasil2;
+    private javax.swing.JComboBox<String> id_daftar;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
+    private javax.swing.JLabel jLabel15;
+    private javax.swing.JLabel jLabel16;
+    private javax.swing.JLabel jLabel17;
+    private javax.swing.JLabel jLabel18;
+    private javax.swing.JLabel jLabel181;
+    private javax.swing.JLabel jLabel182;
+    private javax.swing.JLabel jLabel183;
+    private javax.swing.JLabel jLabel184;
+    private javax.swing.JLabel jLabel185;
+    private javax.swing.JLabel jLabel186;
+    private javax.swing.JLabel jLabel187;
+    private javax.swing.JLabel jLabel188;
+    private javax.swing.JLabel jLabel189;
+    private javax.swing.JLabel jLabel19;
+    private javax.swing.JLabel jLabel190;
+    private javax.swing.JLabel jLabel191;
+    private javax.swing.JLabel jLabel192;
+    private javax.swing.JLabel jLabel193;
+    private javax.swing.JLabel jLabel194;
+    private javax.swing.JLabel jLabel195;
+    private javax.swing.JLabel jLabel196;
+    private javax.swing.JLabel jLabel197;
+    private javax.swing.JLabel jLabel198;
+    private javax.swing.JLabel jLabel199;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel20;
+    private javax.swing.JLabel jLabel200;
+    private javax.swing.JLabel jLabel201;
+    private javax.swing.JLabel jLabel202;
+    private javax.swing.JLabel jLabel203;
+    private javax.swing.JLabel jLabel204;
+    private javax.swing.JLabel jLabel205;
+    private javax.swing.JLabel jLabel206;
+    private javax.swing.JLabel jLabel207;
+    private javax.swing.JLabel jLabel208;
+    private javax.swing.JLabel jLabel209;
+    private javax.swing.JLabel jLabel21;
+    private javax.swing.JLabel jLabel210;
+    private javax.swing.JLabel jLabel211;
+    private javax.swing.JLabel jLabel212;
+    private javax.swing.JLabel jLabel213;
+    private javax.swing.JLabel jLabel214;
+    private javax.swing.JLabel jLabel215;
+    private javax.swing.JLabel jLabel216;
+    private javax.swing.JLabel jLabel217;
+    private javax.swing.JLabel jLabel218;
+    private javax.swing.JLabel jLabel219;
+    private javax.swing.JLabel jLabel22;
+    private javax.swing.JLabel jLabel220;
+    private javax.swing.JLabel jLabel221;
+    private javax.swing.JLabel jLabel222;
+    private javax.swing.JLabel jLabel223;
+    private javax.swing.JLabel jLabel224;
+    private javax.swing.JLabel jLabel225;
+    private javax.swing.JLabel jLabel226;
+    private javax.swing.JLabel jLabel227;
+    private javax.swing.JLabel jLabel228;
+    private javax.swing.JLabel jLabel229;
+    private javax.swing.JLabel jLabel23;
+    private javax.swing.JLabel jLabel230;
+    private javax.swing.JLabel jLabel232;
+    private javax.swing.JLabel jLabel234;
+    private javax.swing.JLabel jLabel236;
+    private javax.swing.JLabel jLabel238;
+    private javax.swing.JLabel jLabel24;
+    private javax.swing.JLabel jLabel25;
+    private javax.swing.JLabel jLabel26;
+    private javax.swing.JLabel jLabel27;
+    private javax.swing.JLabel jLabel28;
+    private javax.swing.JLabel jLabel29;
+    private javax.swing.JLabel jLabel293;
+    private javax.swing.JLabel jLabel294;
+    private javax.swing.JLabel jLabel295;
+    private javax.swing.JLabel jLabel296;
+    private javax.swing.JLabel jLabel297;
+    private javax.swing.JLabel jLabel298;
+    private javax.swing.JLabel jLabel299;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel30;
+    private javax.swing.JLabel jLabel300;
+    private javax.swing.JLabel jLabel301;
+    private javax.swing.JLabel jLabel302;
+    private javax.swing.JLabel jLabel303;
+    private javax.swing.JLabel jLabel304;
+    private javax.swing.JLabel jLabel305;
+    private javax.swing.JLabel jLabel306;
+    private javax.swing.JLabel jLabel307;
+    private javax.swing.JLabel jLabel308;
+    private javax.swing.JLabel jLabel309;
+    private javax.swing.JLabel jLabel31;
+    private javax.swing.JLabel jLabel310;
+    private javax.swing.JLabel jLabel311;
+    private javax.swing.JLabel jLabel312;
+    private javax.swing.JLabel jLabel313;
+    private javax.swing.JLabel jLabel314;
+    private javax.swing.JLabel jLabel315;
+    private javax.swing.JLabel jLabel316;
+    private javax.swing.JLabel jLabel317;
+    private javax.swing.JLabel jLabel318;
+    private javax.swing.JLabel jLabel32;
+    private javax.swing.JLabel jLabel327;
+    private javax.swing.JLabel jLabel328;
+    private javax.swing.JLabel jLabel329;
+    private javax.swing.JLabel jLabel33;
+    private javax.swing.JLabel jLabel330;
+    private javax.swing.JLabel jLabel331;
+    private javax.swing.JLabel jLabel332;
+    private javax.swing.JLabel jLabel333;
+    private javax.swing.JLabel jLabel334;
+    private javax.swing.JLabel jLabel335;
+    private javax.swing.JLabel jLabel336;
+    private javax.swing.JLabel jLabel337;
+    private javax.swing.JLabel jLabel338;
+    private javax.swing.JLabel jLabel339;
+    private javax.swing.JLabel jLabel34;
+    private javax.swing.JLabel jLabel340;
+    private javax.swing.JLabel jLabel341;
+    private javax.swing.JLabel jLabel342;
+    private javax.swing.JLabel jLabel343;
+    private javax.swing.JLabel jLabel344;
+    private javax.swing.JLabel jLabel345;
+    private javax.swing.JLabel jLabel346;
+    private javax.swing.JLabel jLabel347;
+    private javax.swing.JLabel jLabel348;
+    private javax.swing.JLabel jLabel349;
+    private javax.swing.JLabel jLabel35;
+    private javax.swing.JLabel jLabel350;
+    private javax.swing.JLabel jLabel351;
+    private javax.swing.JLabel jLabel352;
+    private javax.swing.JLabel jLabel353;
+    private javax.swing.JLabel jLabel354;
+    private javax.swing.JLabel jLabel355;
+    private javax.swing.JLabel jLabel356;
+    private javax.swing.JLabel jLabel357;
+    private javax.swing.JLabel jLabel358;
+    private javax.swing.JLabel jLabel359;
+    private javax.swing.JLabel jLabel36;
+    private javax.swing.JLabel jLabel360;
+    private javax.swing.JLabel jLabel361;
+    private javax.swing.JLabel jLabel362;
+    private javax.swing.JLabel jLabel363;
+    private javax.swing.JLabel jLabel364;
+    private javax.swing.JLabel jLabel365;
+    private javax.swing.JLabel jLabel366;
+    private javax.swing.JLabel jLabel367;
+    private javax.swing.JLabel jLabel368;
+    private javax.swing.JLabel jLabel369;
+    private javax.swing.JLabel jLabel37;
+    private javax.swing.JLabel jLabel370;
+    private javax.swing.JLabel jLabel371;
+    private javax.swing.JLabel jLabel372;
+    private javax.swing.JLabel jLabel373;
+    private javax.swing.JLabel jLabel374;
+    private javax.swing.JLabel jLabel375;
+    private javax.swing.JLabel jLabel376;
+    private javax.swing.JLabel jLabel377;
+    private javax.swing.JLabel jLabel378;
+    private javax.swing.JLabel jLabel379;
+    private javax.swing.JLabel jLabel38;
+    private javax.swing.JLabel jLabel380;
+    private javax.swing.JLabel jLabel381;
+    private javax.swing.JLabel jLabel382;
+    private javax.swing.JLabel jLabel383;
+    private javax.swing.JLabel jLabel384;
+    private javax.swing.JLabel jLabel385;
+    private javax.swing.JLabel jLabel386;
+    private javax.swing.JLabel jLabel387;
+    private javax.swing.JLabel jLabel388;
+    private javax.swing.JLabel jLabel389;
+    private javax.swing.JLabel jLabel39;
+    private javax.swing.JLabel jLabel390;
+    private javax.swing.JLabel jLabel391;
+    private javax.swing.JLabel jLabel392;
+    private javax.swing.JLabel jLabel393;
+    private javax.swing.JLabel jLabel394;
+    private javax.swing.JLabel jLabel395;
+    private javax.swing.JLabel jLabel396;
+    private javax.swing.JLabel jLabel397;
+    private javax.swing.JLabel jLabel398;
+    private javax.swing.JLabel jLabel399;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel40;
+    private javax.swing.JLabel jLabel400;
+    private javax.swing.JLabel jLabel401;
+    private javax.swing.JLabel jLabel402;
+    private javax.swing.JLabel jLabel403;
+    private javax.swing.JLabel jLabel404;
+    private javax.swing.JLabel jLabel405;
+    private javax.swing.JLabel jLabel406;
+    private javax.swing.JLabel jLabel409;
+    private javax.swing.JLabel jLabel41;
+    private javax.swing.JLabel jLabel410;
+    private javax.swing.JLabel jLabel411;
+    private javax.swing.JLabel jLabel412;
+    private javax.swing.JLabel jLabel413;
+    private javax.swing.JLabel jLabel414;
+    private javax.swing.JLabel jLabel415;
+    private javax.swing.JLabel jLabel416;
+    private javax.swing.JLabel jLabel417;
+    private javax.swing.JLabel jLabel418;
+    private javax.swing.JLabel jLabel419;
+    private javax.swing.JLabel jLabel42;
+    private javax.swing.JLabel jLabel420;
+    private javax.swing.JLabel jLabel421;
+    private javax.swing.JLabel jLabel422;
+    private javax.swing.JLabel jLabel43;
+    private javax.swing.JLabel jLabel44;
+    private javax.swing.JLabel jLabel45;
+    private javax.swing.JLabel jLabel46;
+    private javax.swing.JLabel jLabel47;
+    private javax.swing.JLabel jLabel48;
+    private javax.swing.JLabel jLabel49;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel50;
+    private javax.swing.JLabel jLabel51;
+    private javax.swing.JLabel jLabel52;
+    private javax.swing.JLabel jLabel53;
+    private javax.swing.JLabel jLabel54;
+    private javax.swing.JLabel jLabel55;
+    private javax.swing.JLabel jLabel56;
+    private javax.swing.JLabel jLabel57;
+    private javax.swing.JLabel jLabel58;
+    private javax.swing.JLabel jLabel59;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel60;
+    private javax.swing.JLabel jLabel61;
+    private javax.swing.JLabel jLabel62;
+    private javax.swing.JLabel jLabel63;
+    private javax.swing.JLabel jLabel64;
+    private javax.swing.JLabel jLabel65;
+    private javax.swing.JLabel jLabel66;
+    private javax.swing.JLabel jLabel67;
+    private javax.swing.JLabel jLabel68;
+    private javax.swing.JLabel jLabel69;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel70;
+    private javax.swing.JLabel jLabel71;
+    private javax.swing.JLabel jLabel72;
+    private javax.swing.JLabel jLabel73;
+    private javax.swing.JLabel jLabel74;
+    private javax.swing.JLabel jLabel75;
+    private javax.swing.JLabel jLabel76;
+    private javax.swing.JLabel jLabel77;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel81;
+    private javax.swing.JLabel jLabel82;
+    private javax.swing.JLabel jLabel83;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JLabel jLabelASTO;
+    private javax.swing.JLabel jLabelFT;
+    private javax.swing.JLabel jLabelT3;
+    private javax.swing.JLabel jLabelT3up;
+    private javax.swing.JLabel jLabelTSH;
+    private javax.swing.JLabel jLabelt4;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel10;
+    private javax.swing.JPanel jPanel11;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel7;
+    private javax.swing.JPanel jPanel8;
+    private javax.swing.JPanel jPanel9;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JLabel judul;
+    private javax.swing.JLabel judul1;
+    private javax.swing.JPanel main_panel;
+    private javax.swing.JLabel mgIgA;
+    private javax.swing.JLabel mgIgE;
+    private javax.swing.JLabel mgIgG;
+    private javax.swing.JLabel mgIgM;
+    private javax.swing.JRadioButton neg_BK;
+    private javax.swing.JRadioButton neg_DS;
+    private javax.swing.JRadioButton neg_PBJ;
+    private javax.swing.JRadioButton neg_PE;
+    private javax.swing.JRadioButton neg_S;
+    private javax.swing.JRadioButton neg_TK;
+    private javax.swing.JLabel ngAFP;
+    private javax.swing.JLabel nm_dokter;
+    private javax.swing.JLabel nm_pasien;
+    private javax.swing.JLabel paraAH;
+    private javax.swing.JLabel paraAO;
+    private javax.swing.JLabel paraBH;
+    private javax.swing.JLabel paraBO;
+    private javax.swing.JLabel paraCH;
+    private javax.swing.JLabel paraCO;
+    private javax.swing.JLabel pemeriksaan1;
+    private javax.swing.JLabel pemeriksaan2;
+    private javax.swing.JRadioButton pos_BK;
+    private javax.swing.JRadioButton pos_DS;
+    private javax.swing.JRadioButton pos_PBJ;
+    private javax.swing.JRadioButton pos_PE;
+    private javax.swing.JRadioButton pos_S;
+    private javax.swing.JRadioButton pos_TK;
+    private javax.swing.JLabel raf;
+    private javax.swing.JRadioButton rbtnCRPNeg;
+    private javax.swing.JRadioButton rbtnCRPPos;
+    private javax.swing.JRadioButton rbtnHBsAgNeg;
+    private javax.swing.JRadioButton rbtnHBsAgPos;
+    private javax.swing.JRadioButton rbtnRAfNeg;
+    private javax.swing.JRadioButton rbtnRAfPos;
+    private javax.swing.JRadioButton rbtnTPHANeg;
+    private javax.swing.JRadioButton rbtnTPHAPos;
+    private javax.swing.JRadioButton rbtnVDRLNeg;
+    private javax.swing.JRadioButton rbtnVDRLPos;
+    private javax.swing.JRadioButton rbtnWRNeg;
+    private javax.swing.JRadioButton rbtnWRPos;
+    private javax.swing.JButton sv_hasil;
+    private javax.swing.JButton sv_hematologi;
+    private javax.swing.JButton sv_kimia1;
+    private javax.swing.JButton sv_kimia2;
+    private javax.swing.JButton sv_serologi;
+    private javax.swing.JButton sv_tinja;
+    private javax.swing.JButton sv_urine;
+    private javax.swing.JLabel t3;
+    private javax.swing.JLabel t3uptake;
+    private javax.swing.JLabel t4;
+    private javax.swing.JTable tb_rincian;
+    private javax.swing.JLabel tpha;
+    private javax.swing.JLabel tsh;
+    private javax.swing.JTextField txt1Jam;
+    private javax.swing.JTextField txt2Jam;
+    private javax.swing.JTextField txt2Jam1_5;
+    private javax.swing.JTextField txt3Jam;
+    private javax.swing.JTextField txtAFP;
+    private javax.swing.JTextField txtALT;
+    private javax.swing.JTextField txtAST;
+    private javax.swing.JTextField txtASTO;
+    private javax.swing.JTextField txtAlbumin;
+    private javax.swing.JTextField txtAlfa1Globulin;
+    private javax.swing.JTextField txtAlfa2Globulin;
+    private javax.swing.JTextField txtAlfaHBDH;
+    private javax.swing.JTextField txtAsamUrat;
+    private javax.swing.JTextField txtBasofil;
+    private javax.swing.JTextField txtBatang;
+    private javax.swing.JTextField txtBeratBadan;
+    private javax.swing.JTextField txtBeratBadan2;
+    private javax.swing.JTextField txtBetaGlobulin;
+    private javax.swing.JTextField txtBetaLipoprotein;
+    private javax.swing.JTextField txtBilirubinDirek;
+    private javax.swing.JTextField txtBilirubinIndirek;
+    private javax.swing.JTextField txtBilirubinTotal;
+    private javax.swing.JTextField txtCCT;
+    private javax.swing.JTextField txtCHE;
+    private javax.swing.JTextField txtCK;
+    private javax.swing.JTextField txtCa;
+    private javax.swing.JTextField txtCl;
+    private javax.swing.JTextField txtEA;
+    private javax.swing.JTextField txtElektroAlbumin;
+    private javax.swing.JTextField txtEosinofil;
+    private javax.swing.JTextField txtEritrosit;
+    private javax.swing.JTextField txtFTI;
+    private javax.swing.JTextField txtFosfatAsamTotal;
+    private javax.swing.JTextField txtFosfataseAlkali;
+    private javax.swing.JTextField txtGamaGT;
+    private javax.swing.JTextField txtGamaGlobulin;
+    private javax.swing.JTextField txtGlobulin;
+    private javax.swing.JTextField txtGolDarah;
+    private javax.swing.JTextField txtHER_MCH;
+    private javax.swing.JTextField txtHbA1c;
+    private javax.swing.JTextField txtHdl;
+    private javax.swing.JTextField txtHematokrit;
+    private javax.swing.JTextField txtHemoglobin;
+    private javax.swing.JTextField txtIgA;
+    private javax.swing.JTextField txtIgE;
+    private javax.swing.JTextField txtIgG;
+    private javax.swing.JTextField txtIgM;
+    private javax.swing.JTextField txtIndeksIkterus;
+    private javax.swing.JTextField txtK;
+    private javax.swing.JTextField txtKHER_MCHC;
+    private javax.swing.JTextField txtKolesterolTotal;
+    private javax.swing.JTextField txtKreatinin;
+    private javax.swing.JTextField txtKreatininDarah;
+    private javax.swing.JTextField txtKreatininUrin;
+    private javax.swing.JTextField txtKunkel;
+    private javax.swing.JTextField txtKurvaPuasa;
+    private javax.swing.JTextField txtLDH;
+    private javax.swing.JTextField txtLED;
+    private javax.swing.JTextField txtLdl;
+    private javax.swing.JTextField txtLeukosit;
+    private javax.swing.JTextField txtLimfosit;
+    private javax.swing.JTextField txtLipidaTotal;
+    private javax.swing.JTextField txtMalaria;
+    private javax.swing.JTextField txtMasaPembekuan;
+    private javax.swing.JTextField txtMasaPendarahan;
+    private javax.swing.JTextField txtMonosit;
+    private javax.swing.JTextField txtNa;
+    private javax.swing.JTextField txtP;
+    private javax.swing.JTextField txtPembendungan;
+    private javax.swing.JTextField txtPk11;
+    private javax.swing.JTextField txtPk16;
+    private javax.swing.JTextField txtPostprandial;
+    private javax.swing.JTextField txtProteinTotal;
+    private javax.swing.JTextField txtPuasa;
+    private javax.swing.JTextField txtReaksiLE;
+    private javax.swing.JTextField txtResistensiOsmotik;
+    private javax.swing.JTextField txtRetensiBSP;
+    private javax.swing.JTextField txtRetikulosit;
+    private javax.swing.JTextField txtRetraksi;
+    private javax.swing.JTextField txtSegmen;
+    private javax.swing.JTextField txtSelLE;
+    private javax.swing.JTextField txtT3;
+    private javax.swing.JTextField txtT3Uptake;
+    private javax.swing.JTextField txtT4;
+    private javax.swing.JTextField txtTSH;
+    private javax.swing.JTextField txtTTT;
+    private javax.swing.JTextField txtTinggiBadan;
+    private javax.swing.JTextField txtTinggiBadan2;
+    private javax.swing.JTextField txtToleransi;
+    private javax.swing.JTextField txtTrigliserida;
+    private javax.swing.JTextField txtTrombosit;
+    private javax.swing.JTextField txtUreaClearance;
+    private javax.swing.JTextField txtUreum;
+    private javax.swing.JTextField txtUreumDarah;
+    private javax.swing.JTextField txtUreumUrin;
+    private javax.swing.JTextField txtVER_MCH;
+    private javax.swing.JTextField txtVolumUrin;
+    private javax.swing.JTextField txtVolumUrin2;
+    private javax.swing.JTextField txtWaktuUrin;
+    private javax.swing.JTextField txtWaktuUrin2;
+    private javax.swing.JTextField txtWestergren;
+    private javax.swing.JLabel typhusH;
+    private javax.swing.JLabel typhusO;
+    private javax.swing.JLabel ugEA;
+    private javax.swing.JLabel vdrl;
+    private javax.swing.JLabel wr;
+    // End of variables declaration//GEN-END:variables
+
+public void resetFormUrin() {
+    // Kolom teks dan combo box
+    cmbWarna.setSelectedIndex(0);
+    cmbKejernihan.setSelectedIndex(0);
+    cmbBeratJenis.setSelectedIndex(0);
+    cmbReaksi.setSelectedIndex(0);
+    cmbProtein.setSelectedIndex(0);
+    cmbReduksi.setSelectedIndex(0);
+
+
+    cmbSendimenEritrosit.setSelectedIndex(0);
+    cmbLekosit.setSelectedIndex(0);
+    cmbEpitel.setSelectedIndex(0);
+    cmbKristal.setSelectedIndex(0);
+    cmbKristal2.setSelectedIndex(0);
+    cmbBakteri.setSelectedIndex(0);
+    cmbBilirubin.setSelectedIndex(0);
+    cmbUrobilinogen.setSelectedIndex(0);
+    cmbUrobilin.setSelectedIndex(0);
+    cmbNitrit.setSelectedIndex(0);
+
+    // Radio button (clearSelection)
+    groupEsbach.clearSelection();
+    groupBenceJones.clearSelection();
+    groupBendaKeton.clearSelection();
+    groupDarahSamar.clearSelection();
+    groupTesKehamilan.clearSelection();
+    groupSilinder.clearSelection();
+}
+
+public void resetFormHematologi() {
+    txtHemoglobin.setText("");
+    txtHematokrit.setText("");
+    txtEritrosit.setText("");
+    txtVER_MCH.setText("");
+    txtHER_MCH.setText("");
+    txtKHER_MCHC.setText("");
+    txtRetikulosit.setText("");
+    txtLeukosit.setText("");
+    txtBasofil.setText("");
+    txtEosinofil.setText("");
+    txtBatang.setText("");
+    txtSegmen.setText("");
+    txtLimfosit.setText("");
+    txtMonosit.setText("");
+    txtLED.setText("");
+    txtWestergren.setText("");
+    txtTrombosit.setText("");
+    txtMasaPendarahan.setText("");
+    txtMasaPembekuan.setText("");
+    txtPembendungan.setText("");
+    txtRetraksi.setText("");
+    txtResistensiOsmotik.setText("");
+    txtSelLE.setText("");
+    txtReaksiLE.setText("");
+    txtMalaria.setText("");
+    txtGolDarah.setText("");
+}
+
+public void resetFormSerologi() {
+    // Text Field
+    txtAFP.setText("");
+    txtEA.setText("");
+    txtIgG.setText("");
+    txtIgA.setText("");
+    txtIgM.setText("");
+    txtIgE.setText("");
+    txtASTO.setText("");
+    txtT4.setText("");
+    txtT3Uptake.setText("");
+    txtFTI.setText("");
+    txtT3.setText("");
+    txtTSH.setText("");
+
+    // ComboBox (set ke indeks pertama)
+    cmbAntiHBs.setSelectedIndex(0);
+    cmbHbeAg.setSelectedIndex(0);
+    cmbAntiHBe.setSelectedIndex(0);
+    cmbAntiHBc.setSelectedIndex(0);
+    cmbAntiHA.setSelectedIndex(0);
+
+    cmbTyphusH.setSelectedIndex(0);
+    cmbParatyphusAH.setSelectedIndex(0);
+    cmbParatyphusBH.setSelectedIndex(0);
+    cmbParatyphusCH.setSelectedIndex(0);
+    cmbTyphusO.setSelectedIndex(0);
+    cmbParatyphusAO.setSelectedIndex(0);
+    cmbParatyphusBO.setSelectedIndex(0);
+    cmbParatyphusCO.setSelectedIndex(0);
+
+    // Radio Button (kosongkan ButtonGroup)
+    groupTPHA.clearSelection();
+    groupVDRL.clearSelection();
+    groupWR.clearSelection();
+    groupHBsAg.clearSelection();
+    groupCRP.clearSelection();
+    groupRAF.clearSelection();
+}
+
+public void resetFormKimia1() {
+    txtBilirubinTotal.setText("");
+    txtBilirubinDirek.setText("");
+    txtBilirubinIndirek.setText("");
+    txtIndeksIkterus.setText("");
+    txtFosfataseAlkali.setText("");
+    txtFosfatAsamTotal.setText("");
+    txtProteinTotal.setText("");
+    txtAlbumin.setText("");
+    txtGlobulin.setText("");
+    txtElektroAlbumin.setText("");
+    txtAlfa1Globulin.setText("");
+    txtAlfa2Globulin.setText("");
+    txtBetaGlobulin.setText("");
+    txtGamaGlobulin.setText("");
+    txtRetensiBSP.setText("");
+    
+    txtTTT.setText("");
+    txtKunkel.setText("");
+    txtLipidaTotal.setText("");
+    txtKolesterolTotal.setText("");
+    txtHdl.setText("");
+    txtLdl.setText("");
+    txtTrigliserida.setText("");
+    txtBetaLipoprotein.setText("");
+    txtUreum.setText("");
+    txtKreatinin.setText("");
+    txtAsamUrat.setText("");
+    txtCa.setText("");
+    txtP.setText("");
+    txtNa.setText("");
+    txtK.setText("");
+    txtCl.setText("");
+}
+
+public void resetFormKimia2() {
+    txtPuasa.setText("");
+    txtPostprandial.setText("");
+    txtKurvaPuasa.setText("");
+    txtPk11.setText("");
+    txtPk16.setText("");
+    txtToleransi.setText("");
+    txt1Jam.setText("");
+    txt2Jam.setText("");
+    txt3Jam.setText("");
+    txt2Jam1_5.setText("");
+    txtAST.setText("");
+    txtALT.setText("");
+    txtLDH.setText("");
+    txtAlfaHBDH.setText("");
+    cbReduksi.setSelectedIndex(0);
+    cbBdKeton.setSelectedIndex(0);
+    txtHbA1c.setText("");
+    txtCCT.setText("");
+    txtKreatininDarah.setText("");
+    txtKreatininUrin.setText("");
+    txtVolumUrin.setText("");
+    txtWaktuUrin.setText("");
+    txtTinggiBadan.setText("");
+    txtBeratBadan.setText("");
+    txtUreaClearance.setText("");
+    txtUreumDarah.setText("");
+    txtUreumUrin.setText("");
+    txtVolumUrin2.setText("");
+    txtWaktuUrin2.setText("");
+    txtTinggiBadan2.setText("");
+    txtBeratBadan2.setText("");
+    txtCK.setText("");
+    txtGamaGT.setText("");
+    txtCHE.setText("");
+}
+
+public void resetFormTinja(){
+    TWarna.setText("");
+    TLekosit.setText("");
+    TEritrosit.setText("");
+    TKonsistensi.setSelectedItem(0);
+    groupLendir.clearSelection();
+    groupDarah.clearSelection();
+    groupEcoli.clearSelection();
+    groupEhistolytica.clearSelection();
+    groupTelor.clearSelection();
+    groupAnky.clearSelection();
+    groupTrichiuris.clearSelection();
+    groupLain.clearSelection();
+    groupAmylum.clearSelection();
+    groupLemak.clearSelection();
+    groupSerat.clearSelection();
+    groupSeratotot.clearSelection();
+    groupDasar.clearSelection();
+}
+
+private void tambahBarisJikaAda(DefaultTableModel model, String namaPemeriksaan, String Hasil, String NamaLayanan) {
+    if (Hasil != null && !Hasil.trim().isEmpty()) {
+        model.addRow(new Object[]{namaPemeriksaan, Hasil, NamaLayanan});
+    }
+}
+
+public void tampilkanHasilUrineKeTabel() {
+    // Ambil model tabel
+    DefaultTableModel model = (DefaultTableModel) tb_rincian.getModel();
+
+    // Tambahkan baris hasil pemeriksaan satu per satu
+    tambahBarisJikaAda(model,"Warna", cmbWarna.getSelectedItem().toString(), "Urine");
+    tambahBarisJikaAda(model,"Kejernihan", cmbKejernihan.getSelectedItem().toString(), "Urine");
+    tambahBarisJikaAda(model,"Berat Jenis", cmbBeratJenis.getSelectedItem().toString(), "Urine");
+    tambahBarisJikaAda(model,"Reaksi", cmbReaksi.getSelectedItem().toString(), "Urine");
+    tambahBarisJikaAda(model,"Protein", cmbProtein.getSelectedItem().toString(), "Urine");
+    tambahBarisJikaAda(model,"Reduksi", cmbReduksi.getSelectedItem().toString(), "Urine");
+    tambahBarisJikaAda(model,"Sendimen Eritrosit", cmbSendimenEritrosit.getSelectedItem().toString(), "Urine");
+    tambahBarisJikaAda(model,"Lekosi", cmbLekosit.getSelectedItem().toString(), "Urine");
+    tambahBarisJikaAda(model,"Epitel", cmbEpitel.getSelectedItem().toString(), "Urine");
+    tambahBarisJikaAda(model,"Kristal Jenis", cmbKristal.getSelectedItem().toString(), "Urine");
+    tambahBarisJikaAda(model,"Kristal Bentuk", cmbKristal2.getSelectedItem().toString(), "Urine");
+    tambahBarisJikaAda(model,"Bakteri", cmbBakteri.getSelectedItem().toString(), "Urine");
+    tambahBarisJikaAda(model,"Bilirubin", cmbBilirubin.getSelectedItem().toString(), "Urine");
+    tambahBarisJikaAda(model,"Urobilinogen", cmbUrobilinogen.getSelectedItem().toString(), "Urine");
+    tambahBarisJikaAda(model,"Urobilin", cmbUrobilin.getSelectedItem().toString(), "Urine");
+    tambahBarisJikaAda(model,"Nitrit", cmbNitrit.getSelectedItem().toString(), "Urine");
+
+    // Contoh jika kamu pakai radio button untuk tes kehamilan
+    String hasilPE = pos_PE.isSelected() ? "Positif" : neg_PE.isSelected() ? "Negatif" : "";
+    String hasilPBJ = pos_PBJ.isSelected() ? "Positif" : neg_PBJ.isSelected() ? "Negatif" : "";
+    String hasilBK = pos_BK.isSelected() ? "Positif" : neg_BK.isSelected() ? "Negatif" : "";
+    String hasilDS = pos_DS.isSelected() ? "Positif" : neg_DS.isSelected() ? "Negatif" : "";
+    String hasilTK = pos_TK.isSelected() ? "Positif" : neg_TK.isSelected() ? "Negatif" : "";
+    String hasilS = pos_S.isSelected() ? "Positif" : neg_S.isSelected() ? "Negatif" : "";
+    
+    tambahBarisJikaAda(model,"Protein Esbach", hasilPE, "Urine");
+    tambahBarisJikaAda(model,"Protein Esbach Jones", hasilPBJ, "Urine");
+    tambahBarisJikaAda(model,"Benda Keton", hasilBK, "Urine");
+    tambahBarisJikaAda(model,"Darah Samar", hasilDS, "Urine");
+    tambahBarisJikaAda(model,"Tes Kehamilan", hasilTK, "Urine");
+    tambahBarisJikaAda(model,"Silinder", hasilS, "Urine");
+     
+}
+
+public void tampilkanHasilHematologiKeTabel() {
+    // Ambil model tabel
+    DefaultTableModel model = (DefaultTableModel) tb_rincian.getModel();
+
+    // Tambahkan baris hasil pemeriksaan satu per satu
+    tambahBarisJikaAda(model,"Hemoglobin", txtHemoglobin.getText(), "Hematologi");
+    tambahBarisJikaAda(model,"Hematokrit", txtHematokrit.getText(), "Hematologi");
+    tambahBarisJikaAda(model,"Eritrosit", txtEritrosit.getText(), "Hematologi");
+    tambahBarisJikaAda(model,"VER MCH", txtVER_MCH.getText(), "Hematologi");
+    tambahBarisJikaAda(model,"HER MCH", txtHER_MCH.getText(), "Hematologi");
+    tambahBarisJikaAda(model,"KHER MCHC", txtKHER_MCHC.getText(), "Hematologi");
+    tambahBarisJikaAda(model,"Rerikulosit", txtRetikulosit.getText(), "Hematologi");
+    tambahBarisJikaAda(model,"Leukosit", txtLeukosit.getText(), "Hematologi");
+    tambahBarisJikaAda(model,"Basofil", txtBasofil.getText(), "Hematologi");
+    tambahBarisJikaAda(model,"Eosinofil", txtEosinofil.getText(), "Hematologi");
+    tambahBarisJikaAda(model,"Batang", txtBatang.getText(), "Hematologi");
+    tambahBarisJikaAda(model,"Segmen", txtSegmen.getText(), "Hematologi");
+    tambahBarisJikaAda(model,"Limfosit", txtLimfosit.getText(), "Hematologi");
+    tambahBarisJikaAda(model,"Monosit", txtMonosit.getText(), "Hematologi");
+    tambahBarisJikaAda(model,"LED", txtLED.getText(), "Hematologi");
+    tambahBarisJikaAda(model,"Westergren", txtWestergren.getText(), "Hematologi");
+    tambahBarisJikaAda(model,"Trombosit", txtTrombosit.getText(), "Hematologi");
+    tambahBarisJikaAda(model,"Masa Pendarahan", txtMasaPendarahan.getText(), "Hematologi");
+    tambahBarisJikaAda(model,"Masa embekuan", txtMasaPembekuan.getText(), "Hematologi");
+    tambahBarisJikaAda(model,"Nitrit", txtPembendungan.getText(), "Hematologi");
+    tambahBarisJikaAda(model,"Retraksi", txtRetraksi.getText(), "Hematologi");
+    tambahBarisJikaAda(model,"Resistensi Osmotik", txtResistensiOsmotik.getText(), "Hematologi");
+    tambahBarisJikaAda(model,"SelLE", txtSelLE.getText(), "Hematologi");
+    tambahBarisJikaAda(model,"ReaksiLE", txtReaksiLE.getText(), "Hematologi");
+    tambahBarisJikaAda(model,"Malaria", txtMalaria.getText(), "Hematologi");
+    tambahBarisJikaAda(model,"GolDarah", txtGolDarah.getText(), "Hematologi");
+}
+
+public void tampilkanHasilSerologiKeTabel() {
+    DefaultTableModel model = (DefaultTableModel) tb_rincian.getModel();//Ambil Tabel Model
+
+    tambahBarisJikaAda(model,"Anti - HBs", cmbAntiHBs.getSelectedItem().toString(), "Serologi");
+    tambahBarisJikaAda(model,"Hbe Ag", cmbHbeAg.getSelectedItem().toString(), "Serologi");
+    tambahBarisJikaAda(model,"Anti - HBe", cmbAntiHBe.getSelectedItem().toString(), "Serologi");
+    tambahBarisJikaAda(model,"Anti - HBc", cmbAntiHBc.getSelectedItem().toString(), "Serologi");
+    tambahBarisJikaAda(model,"Anti - HA", cmbAntiHA.getSelectedItem().toString(), "Serologi");
+    tambahBarisJikaAda(model,"Typhus H", cmbTyphusH.getSelectedItem().toString(), "Serologi");
+    tambahBarisJikaAda(model,"Paratyphus A H", cmbParatyphusAH.getSelectedItem().toString(), "Serologi");
+    tambahBarisJikaAda(model,"Paratyphus B H", cmbParatyphusBH.getSelectedItem().toString(), "Serologi");
+    tambahBarisJikaAda(model,"Paratyphus C H", cmbParatyphusCH.getSelectedItem().toString(), "Serologi");
+    tambahBarisJikaAda(model,"Typhus O", cmbTyphusO.getSelectedItem().toString(), "Serologi");
+    tambahBarisJikaAda(model,"Paratyphus A O", cmbParatyphusAO.getSelectedItem().toString(), "Serologi");
+    tambahBarisJikaAda(model,"Paratyphus B O", cmbParatyphusBO.getSelectedItem().toString(), "Serologi");
+    tambahBarisJikaAda(model,"Paratyphus C O", cmbParatyphusCO.getSelectedItem().toString(), "Serologi");
+
+    tambahBarisJikaAda(model,"AFP (alfa-fetoprotein)", txtAFP.getText(), "Serologi");
+    tambahBarisJikaAda(model,"EA (carcing-embryonic Ag)", txtEA.getText(), "Serologi");
+    tambahBarisJikaAda(model,"Imunoglobulin : IgG", txtIgG.getText(), "Serologi");
+    tambahBarisJikaAda(model,"IgA", txtIgA.getText(), "Serologi");
+    tambahBarisJikaAda(model,"IgM", txtIgM.getText(), "Serologi");
+    tambahBarisJikaAda(model,"IgE", txtIgE.getText(), "Serologi");
+    tambahBarisJikaAda(model,"ASTO", txtASTO.getText(), "Serologi");
+    tambahBarisJikaAda(model,"T4", txtT4.getText(), "Serologi");
+    tambahBarisJikaAda(model,"T3 Uptake", txtT3Uptake.getText(), "Serologi");
+    tambahBarisJikaAda(model,"FTI", txtFTI.getText(), "Serologi");
+    tambahBarisJikaAda(model,"T3", txtT3.getText(), "Serologi");
+    tambahBarisJikaAda(model,"TSH", txtTSH.getText(), "Serologi");
+
+    String hasilTPHA = rbtnTPHAPos.isSelected() ? "Positif" : rbtnTPHANeg.isSelected() ? "Negatif" : "";
+    String hasilVDRLN = rbtnVDRLPos.isSelected() ? "Positif" : rbtnVDRLNeg.isSelected() ? "Negatif" : "";
+    String hasilWR = rbtnWRPos.isSelected() ? "Positif" : rbtnWRNeg.isSelected() ? "Negatif" : "";
+    String hasilHBsAg = rbtnHBsAgPos.isSelected() ? "Positif" : rbtnHBsAgNeg.isSelected() ? "Negatif" : "";
+    String hasilCRP = rbtnCRPPos.isSelected() ? "Positif" : rbtnCRPNeg.isSelected() ? "Negatif" : "";
+    String hasiRAf = rbtnRAfNeg.isSelected() ? "Positif" : rbtnRAfNeg.isSelected() ? "Negatif" : "";
+    
+    tambahBarisJikaAda(model,"TPHA", hasilTPHA, "Serologi");
+    tambahBarisJikaAda(model,"VDRL", hasilVDRLN, "Serologi");
+    tambahBarisJikaAda(model,"WR", hasilWR, "Serologi");
+    tambahBarisJikaAda(model,"HBsAg", hasilHBsAg, "Serologi");
+    tambahBarisJikaAda(model,"CRP", hasilCRP, "Serologi");
+    tambahBarisJikaAda(model,"RAF", hasiRAf, "Serologi");
+     
+}
+
+public void tampilkanHasilKimia1KeTabel() {
+    DefaultTableModel model = (DefaultTableModel) tb_rincian.getModel();//Ambil Tabel Model
+    
+    tambahBarisJikaAda(model,"Bilirubin Total", txtBilirubinTotal.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"Bilirubin Direk", txtBilirubinDirek.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"Bilirubin Indirek", txtBilirubinIndirek.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"Indeks Ikterus", txtIndeksIkterus.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"Fosfatase Alkali", txtFosfataseAlkali.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"FosfatAsam Total", txtFosfatAsamTotal.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"Protein Total", txtProteinTotal.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"Albumin", txtAlbumin.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"Globulin", txtGlobulin.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"Elektro Albumin", txtElektroAlbumin.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"Alfa 1 Globulin", txtAlfa1Globulin.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"Alfa 2 Globulin", txtAlfa2Globulin.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"Beta Globulin", txtBetaGlobulin.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"Gama Globulin", txtGamaGlobulin.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"Retensi BSP", txtRetensiBSP.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"TTT", txtTTT.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"Kunkel", txtKunkel.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"Lipida Total", txtLipidaTotal.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"Kolesterol Total", txtKolesterolTotal.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"HDL", txtHdl.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"LDL", txtLdl.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"Trigli serida", txtTrigliserida.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"Beta Lipoprotein", txtBetaLipoprotein.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"Ureum", txtUreum.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"Kreatinin", txtKreatinin.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"AsamUrat", txtAsamUrat.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"Ca", txtCa.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"P", txtP.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"Na", txtNa.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"K", txtK.getText(), "Kimia 1");
+    tambahBarisJikaAda(model,"Cl", txtCl.getText(), "Kimia 1");
+}
+
+public void tampilkanHasilKimia2KeTabel() {
+    DefaultTableModel model = (DefaultTableModel) tb_rincian.getModel();//Ambil Tabel Model
+    
+    tambahBarisJikaAda(model,"Puasa [N 80-110 mg/dl]",txtPuasa.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Postprandial [N : 140]",txtPostprandial.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Kurva Puasa",txtKurvaPuasa.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Puasa Pukul 11",txtPk11.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Puasa Pukul 16",txtPk16.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Toleransi Puasa",txtToleransi.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Toleransi Puasa Setelah 1 Jam | 1/2",txt1Jam.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Toleransi Puasa Setelah 2 Jam | 1",txt2Jam.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Toleransi Puasa Setelah 3 Jam | 1,5",txt3Jam.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Toleransi Puaasa Setelah 2 Jam berulang",txt2Jam1_5.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"AST [SGOT]",txtAST.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"ALT [SGPT]",txtALT.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"LDH",txtLDH.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Alfa HBDH",txtAlfaHBDH.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Reduksi",cbReduksi.getSelectedItem().toString(), "Kimia 2");
+    tambahBarisJikaAda(model,"Benda Keton",cbBdKeton.getSelectedItem().toString(), "Kimia 2");
+    tambahBarisJikaAda(model,"Glycosylated Hemaglobin [HbA1]:",txtHbA1c.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Creatinine Clearance [CCT]",txtCCT.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Kreatinin Darah",txtKreatininDarah.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Kreatinin Urin",txtKreatininUrin.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Volum Urin CCT",txtVolumUrin.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Waktu Urin CCT",txtWaktuUrin.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Tinggi Badan CCT",txtTinggiBadan.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Berat Badan CCT",txtBeratBadan.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Urea Clearance",txtUreaClearance.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Ureum Darah",txtUreumDarah.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Ureum Urin",txtUreumUrin.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Volume Urin Cs",txtVolumUrin2.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Waktu Urin Cs",txtWaktuUrin2.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Tinggi Badan Cs",txtTinggiBadan2.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Berat Badan Cs",txtBeratBadan2.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"CK [CPK]",txtCK.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"Gama GT",txtGamaGT.getText(), "Kimia 2");
+    tambahBarisJikaAda(model,"CH",txtCHE.getText(), "Kimia 2");
+}
+
+public void tampilkanHasilTinjaKeTabel() {
+    DefaultTableModel model = (DefaultTableModel) tb_rincian.getModel();//Ambil Tabel Model
+    
+    tambahBarisJikaAda(model,"Warna",TWarna.getText(), "Tinja");
+    tambahBarisJikaAda(model,"Lekosi",TLekosit.getText(), "Tinja");
+    tambahBarisJikaAda(model,"Eritrosit",TEritrosit.getText(), "Tinja");
+    
+    String hasilL = TLendirP.isSelected() ? "Positif" : TLendirN.isSelected() ? "Negatif" : "";
+    String hasilD = TDarahP.isSelected() ? "Positif" : TDarahN.isSelected() ? "Negatif" : "";
+    String hasilN = TNanahP.isSelected() ? "Positif" : TNanahN.isSelected() ? "Negatif" : "";
+    String hasilEc = TEcoliP.isSelected() ? "Positif" : TEcoliN.isSelected() ? "Negatif" : "";
+    String hasilEh = TEhistolyticaP.isSelected() ? "Positif" : TEhistolyticaN.isSelected() ? "Negatif" : "";
+    String hasilT = TTelurcacingP.isSelected() ? "Positif" : TTelurcacingN.isSelected() ? "Negatif" : "";
+    String hasilA = TAnkylotomaP.isSelected() ? "Positif" : TAnkylotomaN.isSelected() ? "Negatif" : "";
+    String hasilLL = TLLP.isSelected() ? "Positif" : TLLN.isSelected() ? "Negatif" : "";
+    String hasilAM = TAmylumP.isSelected() ? "Positif" : TAmylumN.isSelected() ? "Negatif" : "";
+    String hasilTri = TTrichiurisP.isSelected() ? "Positif" : TTrichiurisN.isSelected() ? "Negatif" : "";
+    
+    String hasilLE = TLemakP.isSelected() ? "Positif" : TLemakN.isSelected() ? "Negatif" : "";
+    String hasilSe = TSeratP.isSelected() ? "Positif" : TSeratN.isSelected() ? "Negatif" : "";
+    String hasilSO = TSeratototP.isSelected() ? "Positif" : TSeratototN.isSelected() ? "Negatif" : "";
+    String hasilDS = TDarahsamarP.isSelected() ? "Positif" : TDarahsamarN.isSelected() ? "Negatif" : "";
+    
+    tambahBarisJikaAda(model,"Lendir", hasilL, "Tinja");
+    tambahBarisJikaAda(model,"Darah", hasilD, "Tinja");
+    tambahBarisJikaAda(model,"Nanah", hasilN, "Tinja");
+    tambahBarisJikaAda(model,"E. Coli", hasilEc, "Tinja");
+    tambahBarisJikaAda(model,"E. Histolytica", hasilEh, "Tinja");
+    tambahBarisJikaAda(model,"Telur cacing Ascaris", hasilT, "Tinja");
+    tambahBarisJikaAda(model,"Ankylotoma", hasilA, "Tinja");
+    tambahBarisJikaAda(model,"Trichiuris", hasilTri, "Tinja");
+    tambahBarisJikaAda(model,"Amylum", hasilTri, "Tinja");
+    tambahBarisJikaAda(model,"Lemak", hasilLE, "Tinja");
+    tambahBarisJikaAda(model,"Serat Tumbuh-tumbuhan", hasilSe, "Tinja");
+    tambahBarisJikaAda(model,"Serat Otot", hasilSO, "Tinja");
+    tambahBarisJikaAda(model,"Darah Samar", hasilDS, "Tinja");
+}
+
+private void simpanPreviewKeDatabase(String idPendaftaran) {
+    DefaultTableModel model = (DefaultTableModel) tb_rincian.getModel();
+    String sql = "INSERT INTO hasil_periksa (id_pendaftaran, nama_pemeriksaan, hasil_pemeriksaan, layanan) VALUES (?, ?, ?, ?)";
+
+    try {
+        Connection con = koneksi.koneksiDb(); // Pastikan koneksi sudah siap
+        PreparedStatement pst = con.prepareStatement(sql);
+
+        for (int i = 0; i < model.getRowCount(); i++) {
+            String nama = model.getValueAt(i, 0).toString();
+            String hasil = model.getValueAt(i, 1).toString();
+            String layanan = model.getValueAt(i, 2).toString();
+
+            pst.setString(1, idPendaftaran);
+            pst.setString(2, nama);
+            pst.setString(3, hasil);
+            pst.setString(4, layanan);
+            pst.addBatch(); // Kumpulkan batch
+        }
+
+        pst.executeBatch(); // Jalankan semua sekaligus
+        JOptionPane.showMessageDialog(this, "Data hasil berhasil disimpan ke database!");
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(this, "Gagal simpan data: " + e.getMessage());
+        e.printStackTrace();
+    }
+}
+}
