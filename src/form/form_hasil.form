@@ -278,7 +278,7 @@
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="102" alignment="0" attributes="0">
                                       <Component id="jPanel10" min="-2" max="-2" attributes="0"/>
-                                      <EmptySpace min="0" pref="170" max="32767" attributes="0"/>
+                                      <EmptySpace min="0" pref="183" max="32767" attributes="0"/>
                                   </Group>
                               </Group>
                             </DimensionLayout>
@@ -297,7 +297,7 @@
                                       <Component id="jLabel4" alignment="0" max="32767" attributes="0"/>
                                       <Component id="h1_urine" alignment="1" max="32767" attributes="0"/>
                                       <Group type="102" attributes="0">
-                                          <EmptySpace pref="92" max="32767" attributes="0"/>
+                                          <EmptySpace pref="100" max="32767" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
                                               <Group type="102" attributes="0">
                                                   <Component id="sv_urine" min="-2" pref="80" max="-2" attributes="0"/>
@@ -412,7 +412,7 @@
                                                           <Component id="cmbEpitel" alignment="1" min="-2" pref="214" max="-2" attributes="0"/>
                                                       </Group>
                                                   </Group>
-                                                  <EmptySpace pref="90" max="32767" attributes="0"/>
+                                                  <EmptySpace pref="92" max="32767" attributes="0"/>
                                               </Group>
                                           </Group>
                                       </Group>
@@ -427,7 +427,7 @@
                                           <Component id="jLabel4" min="-2" pref="4" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
                                               <Group type="102" attributes="0">
-                                                  <EmptySpace type="separate" max="-2" attributes="0"/>
+                                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                                   <Group type="103" groupAlignment="0" attributes="0">
                                                       <Component id="h2_hasil" alignment="0" min="-2" pref="38" max="-2" attributes="0"/>
                                                       <Group type="103" groupAlignment="3" attributes="0">
@@ -438,7 +438,7 @@
                                                   <EmptySpace max="32767" attributes="0"/>
                                               </Group>
                                               <Group type="102" alignment="1" attributes="0">
-                                                  <EmptySpace max="32767" attributes="0"/>
+                                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                                   <Component id="h2_pemeriksaan" min="-2" pref="38" max="-2" attributes="0"/>
                                                   <EmptySpace max="-2" attributes="0"/>
                                               </Group>
@@ -1658,7 +1658,7 @@
                                       <Component id="jLabel5" alignment="0" max="32767" attributes="0"/>
                                       <Component id="h1_hematologi" alignment="1" max="32767" attributes="0"/>
                                       <Group type="102" attributes="0">
-                                          <EmptySpace pref="66" max="32767" attributes="0"/>
+                                          <EmptySpace pref="71" max="32767" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
                                               <Group type="102" attributes="0">
                                                   <Component id="sv_hematologi" min="-2" pref="97" max="-2" attributes="0"/>
@@ -1724,7 +1724,7 @@
                                                       <Component id="jLabel205" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
                                                       <Component id="jLabel200" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
                                                   </Group>
-                                                  <EmptySpace pref="35" max="32767" attributes="0"/>
+                                                  <EmptySpace pref="38" max="32767" attributes="0"/>
                                                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                                       <Component id="jLabel230" alignment="0" pref="130" max="32767" attributes="0"/>
                                                       <Component id="jLabel214" alignment="0" pref="130" max="32767" attributes="0"/>
@@ -1771,7 +1771,7 @@
                                                       </Group>
                                                       <Component id="txtGolDarah" min="-2" pref="130" max="-2" attributes="0"/>
                                                   </Group>
-                                                  <EmptySpace pref="37" max="32767" attributes="0"/>
+                                                  <EmptySpace pref="39" max="32767" attributes="0"/>
                                               </Group>
                                           </Group>
                                       </Group>
@@ -1784,16 +1784,16 @@
                                           <Component id="h1_hematologi" min="-2" pref="28" max="-2" attributes="0"/>
                                           <EmptySpace max="-2" attributes="0"/>
                                           <Component id="jLabel5" min="-2" pref="4" max="-2" attributes="0"/>
-                                          <EmptySpace type="separate" max="-2" attributes="0"/>
+                                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
                                               <Group type="102" attributes="0">
                                                   <Group type="103" groupAlignment="0" attributes="0">
-                                                      <Component id="h2_hasil_hem" alignment="1" min="-2" pref="17" max="-2" attributes="0"/>
+                                                      <Component id="h2_hasil_hem" alignment="1" min="-2" pref="38" max="-2" attributes="0"/>
                                                       <Group type="103" groupAlignment="3" attributes="0">
-                                                          <Component id="h2_pemer_hem" alignment="3" min="-2" max="-2" attributes="0"/>
-                                                          <Component id="h2_pemer_hem2" alignment="3" min="-2" max="-2" attributes="0"/>
-                                                          <Component id="h2_hasil_hem2" alignment="3" min="-2" max="-2" attributes="0"/>
-                                                          <Component id="h2_nilai_hem2" alignment="3" min="-2" max="-2" attributes="0"/>
+                                                          <Component id="h2_pemer_hem" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                          <Component id="h2_pemer_hem2" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                          <Component id="h2_hasil_hem2" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                          <Component id="h2_nilai_hem2" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                                                       </Group>
                                                   </Group>
                                                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
@@ -1986,7 +1986,7 @@
                                                   </Group>
                                               </Group>
                                               <Group type="102" alignment="0" attributes="0">
-                                                  <Component id="h2_nilai_hem" min="-2" max="-2" attributes="0"/>
+                                                  <Component id="h2_nilai_hem" min="-2" pref="38" max="-2" attributes="0"/>
                                                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                                   <Component id="jLabel199" min="-2" pref="38" max="-2" attributes="0"/>
                                                   <EmptySpace max="-2" attributes="0"/>
@@ -2250,7 +2250,7 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="12" style="0"/>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;Hitung Jenis : &lt;br&gt;basofil&lt;/html&gt;"/>
+                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&amp;nbsp;Hitung Jenis : &lt;br&gt;&amp;nbsp;basofil&lt;/html&gt;"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder/>
@@ -2557,7 +2557,7 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="12" style="0"/>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;Laju endap (LED)&lt;br&gt;Wintrobe&lt;/html&gt;"/>
+                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&amp;nbsp;Laju endap (LED)&lt;br&gt;&amp;nbsp;Wintrobe&lt;/html&gt;"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder/>
@@ -2573,7 +2573,7 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="12" style="0"/>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&amp;lt;&lt;10 mm/setelah (Laki)&lt;br&gt;&amp;lt;&lt;20 1 jam (Per)&lt;/html&gt;"/>
+                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&amp;nbsp;&amp;lt;&lt;10 mm/setelah (Laki)&lt;br&gt;&amp;nbsp;&amp;lt;&lt;20 1 jam (Per)&lt;/html&gt;"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder/>
@@ -2717,7 +2717,7 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="12" style="0"/>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="&lt;html&gt; Percobaan&lt;br&gt;Pembendungan&lt;/html&gt;"/>
+                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&amp;nbsp;Percobaan&lt;br&gt;&amp;nbsp;Pembendungan&lt;/html&gt;"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder/>
@@ -3264,8 +3264,6 @@
                               <Layout>
                                 <DimensionLayout dim="0">
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="judul1" max="32767" attributes="0"/>
-                                      <Component id="judul" alignment="1" max="32767" attributes="0"/>
                                       <Group type="102" attributes="0">
                                           <EmptySpace pref="78" max="32767" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
@@ -3273,9 +3271,9 @@
                                                   <Group type="103" groupAlignment="0" attributes="0">
                                                       <Group type="102" attributes="0">
                                                           <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                                              <Component id="tpha" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                              <Component id="vdrl" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                              <Component id="pemeriksaan1" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
+                                                              <Component id="tpha" alignment="0" min="-2" pref="180" max="-2" attributes="0"/>
+                                                              <Component id="vdrl" alignment="0" min="-2" pref="180" max="-2" attributes="0"/>
+                                                              <Component id="pemeriksaan1" alignment="0" min="-2" pref="180" max="-2" attributes="0"/>
                                                           </Group>
                                                           <EmptySpace max="-2" attributes="0"/>
                                                           <Group type="103" groupAlignment="0" attributes="0">
@@ -3294,14 +3292,14 @@
                                                           </Group>
                                                       </Group>
                                                       <Group type="102" alignment="0" attributes="0">
-                                                          <Component id="wr" min="-2" pref="170" max="-2" attributes="0"/>
+                                                          <Component id="wr" min="-2" pref="180" max="-2" attributes="0"/>
                                                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                                           <Component id="rbtnWRNeg" min="-2" pref="90" max="-2" attributes="0"/>
                                                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                                           <Component id="rbtnWRPos" min="-2" pref="90" max="-2" attributes="0"/>
                                                       </Group>
                                                       <Group type="102" alignment="0" attributes="0">
-                                                          <Component id="HBsAg" min="-2" pref="170" max="-2" attributes="0"/>
+                                                          <Component id="HBsAg" min="-2" pref="180" max="-2" attributes="0"/>
                                                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                                           <Component id="rbtnHBsAgNeg" min="-2" pref="90" max="-2" attributes="0"/>
                                                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
@@ -3309,10 +3307,10 @@
                                                       </Group>
                                                       <Group type="102" alignment="0" attributes="0">
                                                           <Group type="103" groupAlignment="0" attributes="0">
-                                                              <Component id="antihbs" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                              <Component id="HbeAg" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                              <Component id="antiHBe" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                              <Component id="antiHBc" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
+                                                              <Component id="antihbs" alignment="0" min="-2" pref="180" max="-2" attributes="0"/>
+                                                              <Component id="HbeAg" alignment="0" min="-2" pref="180" max="-2" attributes="0"/>
+                                                              <Component id="antiHBe" alignment="0" min="-2" pref="180" max="-2" attributes="0"/>
+                                                              <Component id="antiHBc" alignment="0" min="-2" pref="180" max="-2" attributes="0"/>
                                                           </Group>
                                                           <EmptySpace max="-2" attributes="0"/>
                                                           <Group type="103" groupAlignment="0" attributes="0">
@@ -3324,8 +3322,8 @@
                                                       </Group>
                                                       <Group type="102" alignment="0" attributes="0">
                                                           <Group type="103" groupAlignment="0" attributes="0">
-                                                              <Component id="IgG" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                              <Component id="IgA" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
+                                                              <Component id="IgG" alignment="0" min="-2" pref="180" max="-2" attributes="0"/>
+                                                              <Component id="IgA" alignment="0" min="-2" pref="180" max="-2" attributes="0"/>
                                                           </Group>
                                                           <EmptySpace max="-2" attributes="0"/>
                                                           <Group type="103" groupAlignment="0" max="-2" attributes="0">
@@ -3342,33 +3340,33 @@
                                                           </Group>
                                                       </Group>
                                                       <Group type="102" alignment="0" attributes="0">
-                                                          <Component id="EA" min="-2" pref="170" max="-2" attributes="0"/>
+                                                          <Component id="EA" min="-2" pref="180" max="-2" attributes="0"/>
                                                           <EmptySpace max="-2" attributes="0"/>
                                                           <Component id="txtEA" min="-2" pref="43" max="-2" attributes="0"/>
                                                           <EmptySpace max="-2" attributes="0"/>
                                                           <Component id="ugEA" min="-2" pref="135" max="-2" attributes="0"/>
                                                       </Group>
                                                       <Group type="102" alignment="0" attributes="0">
-                                                          <Component id="IgM" min="-2" pref="170" max="-2" attributes="0"/>
+                                                          <Component id="IgM" min="-2" pref="180" max="-2" attributes="0"/>
                                                           <EmptySpace max="-2" attributes="0"/>
                                                           <Component id="txtIgM" min="-2" pref="43" max="-2" attributes="0"/>
                                                           <EmptySpace max="-2" attributes="0"/>
                                                           <Component id="mgIgM" min="-2" pref="135" max="-2" attributes="0"/>
                                                       </Group>
                                                       <Group type="102" alignment="0" attributes="0">
-                                                          <Component id="antiHA" min="-2" pref="170" max="-2" attributes="0"/>
+                                                          <Component id="antiHA" min="-2" pref="180" max="-2" attributes="0"/>
                                                           <EmptySpace max="-2" attributes="0"/>
                                                           <Component id="cmbAntiHA" min="-2" pref="182" max="-2" attributes="0"/>
                                                       </Group>
                                                       <Group type="102" alignment="0" attributes="0">
-                                                          <Component id="AFP" min="-2" pref="170" max="-2" attributes="0"/>
+                                                          <Component id="AFP" min="-2" pref="180" max="-2" attributes="0"/>
                                                           <EmptySpace max="-2" attributes="0"/>
                                                           <Component id="txtAFP" min="-2" pref="43" max="-2" attributes="0"/>
                                                           <EmptySpace max="-2" attributes="0"/>
                                                           <Component id="ngAFP" min="-2" pref="135" max="-2" attributes="0"/>
                                                       </Group>
                                                       <Group type="102" alignment="0" attributes="0">
-                                                          <Component id="IgE" min="-2" pref="170" max="-2" attributes="0"/>
+                                                          <Component id="IgE" min="-2" pref="180" max="-2" attributes="0"/>
                                                           <EmptySpace max="-2" attributes="0"/>
                                                           <Component id="txtIgE" min="-2" pref="42" max="-2" attributes="0"/>
                                                           <EmptySpace max="-2" attributes="0"/>
@@ -3493,15 +3491,18 @@
                                               </Group>
                                           </Group>
                                       </Group>
+                                      <Component id="judul1" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="judul" alignment="0" max="32767" attributes="0"/>
                                   </Group>
                                 </DimensionLayout>
                                 <DimensionLayout dim="1">
                                   <Group type="103" groupAlignment="0" attributes="0">
                                       <Group type="102" attributes="0">
-                                          <Component id="judul" min="-2" pref="50" max="-2" attributes="0"/>
+                                          <EmptySpace max="-2" attributes="0"/>
+                                          <Component id="judul" min="-2" max="-2" attributes="0"/>
                                           <EmptySpace max="-2" attributes="0"/>
                                           <Component id="judul1" min="-2" pref="4" max="-2" attributes="0"/>
-                                          <EmptySpace type="separate" max="-2" attributes="0"/>
+                                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="3" attributes="0">
                                               <Component id="pemeriksaan1" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                                               <Component id="hasil1" alignment="3" min="-2" pref="36" max="-2" attributes="0"/>
@@ -3665,7 +3666,7 @@
                                                   </Group>
                                               </Group>
                                           </Group>
-                                          <EmptySpace pref="78" max="32767" attributes="0"/>
+                                          <EmptySpace pref="102" max="32767" attributes="0"/>
                                       </Group>
                                   </Group>
                                 </DimensionLayout>
@@ -3723,7 +3724,7 @@
                                     <Property name="text" type="java.lang.String" value="  TPHA"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -3739,7 +3740,7 @@
                                     <Property name="text" type="java.lang.String" value="  VDRL"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -3755,7 +3756,7 @@
                                     <Property name="text" type="java.lang.String" value="  WR"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -3771,7 +3772,7 @@
                                     <Property name="text" type="java.lang.String" value="  HBsAg"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -3787,7 +3788,7 @@
                                     <Property name="text" type="java.lang.String" value="  Anti - HBs"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -3803,7 +3804,7 @@
                                     <Property name="text" type="java.lang.String" value="  Hbe Ag"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -3819,7 +3820,7 @@
                                     <Property name="text" type="java.lang.String" value="  Anti - HBe"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -3835,7 +3836,7 @@
                                     <Property name="text" type="java.lang.String" value="  Anti - HBc"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -3851,7 +3852,7 @@
                                     <Property name="text" type="java.lang.String" value="  Anti - HA"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -3867,7 +3868,7 @@
                                     <Property name="text" type="java.lang.String" value="  AFP (alfa-fetoprotein)"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -3883,7 +3884,7 @@
                                     <Property name="text" type="java.lang.String" value="  EA (carcing-embryonic Ag)"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -3899,7 +3900,7 @@
                                     <Property name="text" type="java.lang.String" value="  Imunoglobulin : IgG"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -3916,7 +3917,7 @@
                                     <Property name="text" type="java.lang.String" value=" IgA"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -3933,7 +3934,7 @@
                                     <Property name="text" type="java.lang.String" value=" IgM"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -3950,7 +3951,7 @@
                                     <Property name="text" type="java.lang.String" value=" IgE"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -4486,7 +4487,7 @@
                                     <Property name="text" type="java.lang.String" value="N : &lt; 15 ng/ml"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -4503,7 +4504,7 @@
                                     <Property name="text" type="java.lang.String" value="&lt; 7.5 ug/l"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -4520,7 +4521,7 @@
                                     <Property name="text" type="java.lang.String" value="N:800-1800 mg/dl"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -4537,7 +4538,7 @@
                                     <Property name="text" type="java.lang.String" value="90-450 mg/dl "/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -4554,7 +4555,7 @@
                                     <Property name="text" type="java.lang.String" value="80-280 md/dl "/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -4572,7 +4573,7 @@
                                     <Property name="toolTipText" type="java.lang.String" value=""/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -4602,7 +4603,7 @@
                                     <Property name="toolTipText" type="java.lang.String" value=""/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -4619,7 +4620,7 @@
                                     <Property name="text" type="java.lang.String" value="Paratyphus A H  "/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -4636,7 +4637,7 @@
                                     <Property name="text" type="java.lang.String" value="Paratyphus B H  "/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -4653,7 +4654,7 @@
                                     <Property name="text" type="java.lang.String" value="Paratyphus C H  "/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -4670,7 +4671,7 @@
                                     <Property name="text" type="java.lang.String" value="Typhus        O  "/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -4687,7 +4688,7 @@
                                     <Property name="text" type="java.lang.String" value="Paratyphus A O  "/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -4704,7 +4705,7 @@
                                     <Property name="text" type="java.lang.String" value="Paratyphus B O  "/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -4721,7 +4722,7 @@
                                     <Property name="text" type="java.lang.String" value="  ASTO"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -4737,7 +4738,7 @@
                                     <Property name="text" type="java.lang.String" value="  RAF (factor-rheumatoid)"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -4753,7 +4754,7 @@
                                     <Property name="text" type="java.lang.String" value="  CRP (C-reactive protein)"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -4770,7 +4771,7 @@
                                     <Property name="text" type="java.lang.String" value="  T4"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -4787,7 +4788,7 @@
                                     <Property name="text" type="java.lang.String" value="  T3 up-take"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -4804,7 +4805,7 @@
                                     <Property name="text" type="java.lang.String" value="  T3"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -4821,7 +4822,7 @@
                                     <Property name="text" type="java.lang.String" value="  TSH"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -4838,7 +4839,7 @@
                                     <Property name="text" type="java.lang.String" value="  FT I (free thyroxine index)"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -5136,7 +5137,7 @@
                                     <Property name="text" type="java.lang.String" value="  N : 5 - 13 ug/dl"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -5153,7 +5154,7 @@
                                     <Property name="text" type="java.lang.String" value="  23 - 32 %"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -5170,7 +5171,7 @@
                                     <Property name="text" type="java.lang.String" value="  1.2 - 4.2"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -5187,7 +5188,7 @@
                                     <Property name="text" type="java.lang.String" value="  0.6 - 2.4 ng/ml"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -5204,7 +5205,7 @@
                                     <Property name="text" type="java.lang.String" value="  &lt;7 ulu/ml"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -5298,7 +5299,7 @@
                                     <Property name="text" type="java.lang.String" value="N : &lt;2000 S Todd  "/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
+                                        <LineBorder/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -5327,7 +5328,7 @@
                                   <Group type="102" alignment="0" attributes="0">
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Component id="jPanel2" min="-2" max="-2" attributes="0"/>
-                                      <EmptySpace pref="82" max="32767" attributes="0"/>
+                                      <EmptySpace pref="92" max="32767" attributes="0"/>
                                   </Group>
                               </Group>
                             </DimensionLayout>
@@ -5336,7 +5337,7 @@
                                   <Group type="102" alignment="0" attributes="0">
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Component id="jPanel2" min="-2" max="-2" attributes="0"/>
-                                      <EmptySpace pref="177" max="32767" attributes="0"/>
+                                      <EmptySpace pref="183" max="32767" attributes="0"/>
                                   </Group>
                               </Group>
                             </DimensionLayout>
@@ -9031,7 +9032,7 @@
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="102" alignment="0" attributes="0">
                                       <Component id="jPanel8" min="-2" max="-2" attributes="0"/>
-                                      <EmptySpace min="0" pref="460" max="32767" attributes="0"/>
+                                      <EmptySpace min="0" pref="466" max="32767" attributes="0"/>
                                   </Group>
                               </Group>
                             </DimensionLayout>
