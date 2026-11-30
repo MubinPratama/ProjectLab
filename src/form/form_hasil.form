@@ -1910,10 +1910,8 @@
                                                               <Group type="102" alignment="0" attributes="0">
                                                                   <Group type="103" groupAlignment="0" attributes="0">
                                                                       <Component id="jLabel191" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                      <Group type="103" groupAlignment="3" attributes="0">
-                                                                          <Component id="txtBasofil" alignment="0" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                          <Component id="jLabel207" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                      </Group>
+                                                                      <Component id="txtBasofil" alignment="0" min="-2" pref="38" max="-2" attributes="0"/>
+                                                                      <Component id="jLabel207" min="-2" pref="38" max="-2" attributes="0"/>
                                                                   </Group>
                                                                   <EmptySpace max="-2" attributes="0"/>
                                                                   <Group type="103" groupAlignment="0" attributes="0">
@@ -3220,7 +3218,11 @@
                           <Layout>
                             <DimensionLayout dim="0">
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="jPanel9" alignment="1" max="32767" attributes="0"/>
+                                  <Group type="102" alignment="0" attributes="0">
+                                      <EmptySpace max="-2" attributes="0"/>
+                                      <Component id="jPanel9" min="-2" pref="1044" max="-2" attributes="0"/>
+                                      <EmptySpace pref="60" max="32767" attributes="0"/>
+                                  </Group>
                               </Group>
                             </DimensionLayout>
                             <DimensionLayout dim="1">
@@ -3252,120 +3254,178 @@
                                       <Component id="judul1" max="32767" attributes="0"/>
                                       <Component id="judul" alignment="1" max="32767" attributes="0"/>
                                       <Group type="102" alignment="0" attributes="0">
-                                          <EmptySpace min="-2" pref="47" max="-2" attributes="0"/>
+                                          <EmptySpace max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
                                               <Group type="102" attributes="0">
-                                                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                                      <Component id="wr" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                      <Component id="antihbs" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                      <Component id="HbeAg" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                      <Component id="antiHBe" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                      <Component id="antiHBc" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                      <Component id="antiHA" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                      <Component id="AFP" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                      <Component id="EA" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                      <Component id="IgG" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                      <Component id="IgA" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                      <Component id="IgM" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                      <Component id="IgE" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                      <Component id="tpha" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                      <Component id="vdrl" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                      <Component id="pemeriksaan1" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                      <Component id="HBsAg" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                  </Group>
-                                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                                   <Group type="103" groupAlignment="0" attributes="0">
-                                                      <Group type="102" alignment="0" attributes="0">
-                                                          <Group type="103" groupAlignment="1" attributes="0">
-                                                              <Component id="rbtnWRNeg" min="-2" pref="90" max="-2" attributes="0"/>
-                                                              <Component id="rbtnHBsAgNeg" min="-2" pref="90" max="-2" attributes="0"/>
-                                                          </Group>
-                                                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                                      <Group type="102" attributes="0">
                                                           <Group type="103" groupAlignment="0" attributes="0">
-                                                              <Component id="rbtnHBsAgPos" min="-2" pref="90" max="-2" attributes="0"/>
-                                                              <Component id="rbtnWRPos" min="-2" pref="90" max="-2" attributes="0"/>
+                                                              <Group type="102" attributes="0">
+                                                                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                                                      <Component id="tpha" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
+                                                                      <Component id="vdrl" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
+                                                                      <Component id="pemeriksaan1" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
+                                                                  </Group>
+                                                                  <EmptySpace max="-2" attributes="0"/>
+                                                                  <Group type="103" groupAlignment="0" attributes="0">
+                                                                      <Component id="hasil1" alignment="0" min="-2" pref="182" max="-2" attributes="0"/>
+                                                                      <Group type="102" alignment="0" attributes="0">
+                                                                          <Group type="103" groupAlignment="1" attributes="0">
+                                                                              <Component id="rbtnTPHANeg" alignment="1" min="-2" pref="90" max="-2" attributes="0"/>
+                                                                              <Component id="rbtnVDRLNeg" min="-2" pref="90" max="-2" attributes="0"/>
+                                                                          </Group>
+                                                                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                                                          <Group type="103" groupAlignment="0" attributes="0">
+                                                                              <Component id="rbtnVDRLPos" min="-2" pref="90" max="-2" attributes="0"/>
+                                                                              <Component id="rbtnTPHAPos" min="-2" pref="90" max="-2" attributes="0"/>
+                                                                          </Group>
+                                                                      </Group>
+                                                                  </Group>
+                                                              </Group>
+                                                              <Group type="102" alignment="0" attributes="0">
+                                                                  <Component id="wr" min="-2" pref="170" max="-2" attributes="0"/>
+                                                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                                                  <Component id="rbtnWRNeg" min="-2" pref="90" max="-2" attributes="0"/>
+                                                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                                                  <Component id="rbtnWRPos" min="-2" pref="90" max="-2" attributes="0"/>
+                                                              </Group>
+                                                              <Group type="102" alignment="0" attributes="0">
+                                                                  <Component id="HBsAg" min="-2" pref="170" max="-2" attributes="0"/>
+                                                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                                                  <Component id="rbtnHBsAgNeg" min="-2" pref="90" max="-2" attributes="0"/>
+                                                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                                                  <Component id="rbtnHBsAgPos" min="-2" pref="90" max="-2" attributes="0"/>
+                                                              </Group>
+                                                              <Group type="102" alignment="0" attributes="0">
+                                                                  <Group type="103" groupAlignment="0" attributes="0">
+                                                                      <Component id="antihbs" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
+                                                                      <Component id="HbeAg" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
+                                                                      <Component id="antiHBe" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
+                                                                      <Component id="antiHBc" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
+                                                                  </Group>
+                                                                  <EmptySpace max="-2" attributes="0"/>
+                                                                  <Group type="103" groupAlignment="0" attributes="0">
+                                                                      <Component id="cmbAntiHBc" min="-2" pref="182" max="-2" attributes="0"/>
+                                                                      <Component id="cmbAntiHBe" min="-2" pref="182" max="-2" attributes="0"/>
+                                                                      <Component id="cmbHbeAg" min="-2" pref="182" max="-2" attributes="0"/>
+                                                                      <Component id="cmbAntiHBs" min="-2" pref="184" max="-2" attributes="0"/>
+                                                                  </Group>
+                                                              </Group>
+                                                              <Group type="102" alignment="0" attributes="0">
+                                                                  <Group type="103" groupAlignment="0" attributes="0">
+                                                                      <Component id="IgG" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
+                                                                      <Component id="IgA" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
+                                                                  </Group>
+                                                                  <EmptySpace max="-2" attributes="0"/>
+                                                                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                                                      <Group type="102" attributes="0">
+                                                                          <Component id="txtIgA" min="-2" pref="43" max="-2" attributes="0"/>
+                                                                          <EmptySpace max="32767" attributes="0"/>
+                                                                          <Component id="mgIgA" min="-2" pref="135" max="-2" attributes="0"/>
+                                                                      </Group>
+                                                                      <Group type="102" attributes="0">
+                                                                          <Component id="txtIgG" min="-2" pref="43" max="-2" attributes="0"/>
+                                                                          <EmptySpace max="-2" attributes="0"/>
+                                                                          <Component id="mgIgG" min="-2" pref="135" max="-2" attributes="0"/>
+                                                                      </Group>
+                                                                  </Group>
+                                                              </Group>
+                                                          </Group>
+                                                          <Group type="103" groupAlignment="0" attributes="0">
+                                                              <Group type="102" alignment="0" attributes="0">
+                                                                  <EmptySpace min="-2" pref="201" max="-2" attributes="0"/>
+                                                                  <Component id="paraCO" min="-2" pref="185" max="-2" attributes="0"/>
+                                                              </Group>
+                                                              <Group type="102" alignment="0" attributes="0">
+                                                                  <EmptySpace min="-2" pref="201" max="-2" attributes="0"/>
+                                                                  <Component id="paraBO" min="-2" pref="185" max="-2" attributes="0"/>
+                                                              </Group>
+                                                              <Group type="102" alignment="0" attributes="0">
+                                                                  <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
+                                                                  <Group type="103" groupAlignment="0" attributes="0">
+                                                                      <Component id="typhusO" min="-2" pref="185" max="-2" attributes="0"/>
+                                                                      <Component id="paraCH" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
+                                                                      <Group type="102" alignment="0" attributes="0">
+                                                                          <EmptySpace min="-2" pref="293" max="-2" attributes="0"/>
+                                                                          <Component id="paraAO" min="-2" pref="185" max="-2" attributes="0"/>
+                                                                      </Group>
+                                                                  </Group>
+                                                              </Group>
+                                                              <Group type="102" alignment="0" attributes="0">
+                                                                  <EmptySpace min="-2" pref="170" max="-2" attributes="0"/>
+                                                                  <Component id="asto" min="-2" pref="185" max="-2" attributes="0"/>
+                                                              </Group>
+                                                              <Group type="102" alignment="0" attributes="0">
+                                                                  <EmptySpace type="separate" max="-2" attributes="0"/>
+                                                                  <Group type="103" groupAlignment="0" attributes="0">
+                                                                      <Component id="typhusH" min="-2" pref="185" max="-2" attributes="0"/>
+                                                                      <Component id="pemeriksaan2" min="-2" pref="185" max="-2" attributes="0"/>
+                                                                      <Component id="paraAH" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
+                                                                  </Group>
+                                                              </Group>
+                                                              <Group type="102" alignment="0" attributes="0">
+                                                                  <EmptySpace type="separate" max="-2" attributes="0"/>
+                                                                  <Component id="paraBH" min="-2" pref="185" max="-2" attributes="0"/>
+                                                              </Group>
                                                           </Group>
                                                       </Group>
                                                       <Group type="102" alignment="0" attributes="0">
-                                                          <Group type="103" groupAlignment="1" attributes="0">
-                                                              <Component id="rbtnTPHANeg" alignment="1" min="-2" pref="90" max="-2" attributes="0"/>
-                                                              <Component id="rbtnVDRLNeg" min="-2" pref="90" max="-2" attributes="0"/>
-                                                          </Group>
-                                                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                                          <Group type="103" groupAlignment="0" attributes="0">
-                                                              <Component id="rbtnVDRLPos" min="-2" pref="90" max="-2" attributes="0"/>
-                                                              <Component id="rbtnTPHAPos" min="-2" pref="90" max="-2" attributes="0"/>
-                                                          </Group>
-                                                      </Group>
-                                                      <Component id="hasil1" alignment="1" max="32767" attributes="0"/>
-                                                      <Component id="cmbAntiHBs" max="32767" attributes="0"/>
-                                                      <Component id="cmbHbeAg" alignment="0" max="32767" attributes="0"/>
-                                                      <Component id="cmbAntiHBe" alignment="0" max="32767" attributes="0"/>
-                                                      <Component id="cmbAntiHBc" alignment="0" max="32767" attributes="0"/>
-                                                      <Component id="cmbAntiHA" alignment="0" max="32767" attributes="0"/>
-                                                      <Group type="102" alignment="0" attributes="0">
+                                                          <Component id="EA" min="-2" pref="170" max="-2" attributes="0"/>
+                                                          <EmptySpace max="-2" attributes="0"/>
                                                           <Component id="txtEA" min="-2" pref="43" max="-2" attributes="0"/>
                                                           <EmptySpace max="-2" attributes="0"/>
-                                                          <Component id="ugEA" max="32767" attributes="0"/>
+                                                          <Component id="ugEA" min="-2" pref="135" max="-2" attributes="0"/>
                                                       </Group>
                                                       <Group type="102" alignment="0" attributes="0">
-                                                          <Component id="txtAFP" min="-2" pref="43" max="-2" attributes="0"/>
+                                                          <Component id="IgM" min="-2" pref="170" max="-2" attributes="0"/>
                                                           <EmptySpace max="-2" attributes="0"/>
-                                                          <Component id="ngAFP" min="-2" pref="134" max="-2" attributes="0"/>
+                                                          <Component id="txtIgM" min="-2" pref="43" max="-2" attributes="0"/>
+                                                          <EmptySpace max="-2" attributes="0"/>
+                                                          <Component id="mgIgM" min="-2" pref="135" max="-2" attributes="0"/>
                                                       </Group>
                                                       <Group type="102" alignment="0" attributes="0">
-                                                          <Group type="103" groupAlignment="0" attributes="0">
-                                                              <Component id="txtIgM" alignment="0" max="32767" attributes="0"/>
-                                                              <Component id="txtIgA" alignment="0" min="-2" pref="43" max="-2" attributes="0"/>
-                                                          </Group>
+                                                          <Component id="IgE" min="-2" pref="170" max="-2" attributes="0"/>
                                                           <EmptySpace max="-2" attributes="0"/>
-                                                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                                              <Component id="mgIgA" pref="134" max="32767" attributes="0"/>
-                                                              <Component id="mgIgM" max="32767" attributes="0"/>
-                                                          </Group>
+                                                          <Component id="txtIgE" min="-2" pref="42" max="-2" attributes="0"/>
+                                                          <EmptySpace max="-2" attributes="0"/>
+                                                          <Component id="mgIgE" min="-2" pref="135" max="-2" attributes="0"/>
                                                       </Group>
                                                       <Group type="102" alignment="0" attributes="0">
-                                                          <Component id="txtIgG" min="-2" pref="43" max="-2" attributes="0"/>
-                                                          <EmptySpace max="-2" attributes="0"/>
-                                                          <Component id="mgIgG" min="-2" pref="134" max="-2" attributes="0"/>
-                                                      </Group>
-                                                      <Group type="102" attributes="0">
-                                                          <Component id="txtIgE" max="32767" attributes="0"/>
-                                                          <EmptySpace max="-2" attributes="0"/>
-                                                          <Component id="mgIgE" min="-2" pref="134" max="-2" attributes="0"/>
+                                                          <Component id="sv_serologi" min="-2" pref="100" max="-2" attributes="0"/>
+                                                          <EmptySpace type="separate" max="-2" attributes="0"/>
+                                                          <Component id="cn_serologi" min="-2" pref="100" max="-2" attributes="0"/>
                                                       </Group>
                                                   </Group>
+                                                  <EmptySpace max="32767" attributes="0"/>
+                                                  <Group type="103" groupAlignment="0" attributes="0">
+                                                      <Component id="tsh" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
+                                                      <Component id="crp" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
+                                                      <Component id="raf" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
+                                                      <Component id="t4" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
+                                                      <Component id="t3uptake" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
+                                                      <Component id="t3" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
+                                                      <Component id="ft1" min="-2" pref="194" max="-2" attributes="0"/>
+                                                  </Group>
+                                                  <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
                                               </Group>
                                               <Group type="102" attributes="0">
-                                                  <Component id="sv_serologi" min="-2" pref="100" max="-2" attributes="0"/>
-                                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                                  <Component id="cn_serologi" min="-2" pref="100" max="-2" attributes="0"/>
+                                                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                                      <Group type="102" alignment="0" attributes="0">
+                                                          <Component id="antiHA" min="-2" pref="170" max="-2" attributes="0"/>
+                                                          <EmptySpace max="-2" attributes="0"/>
+                                                          <Component id="cmbAntiHA" min="-2" pref="182" max="-2" attributes="0"/>
+                                                      </Group>
+                                                      <Group type="102" alignment="0" attributes="0">
+                                                          <Component id="AFP" min="-2" pref="170" max="-2" attributes="0"/>
+                                                          <EmptySpace max="-2" attributes="0"/>
+                                                          <Component id="txtAFP" min="-2" pref="43" max="-2" attributes="0"/>
+                                                          <EmptySpace max="-2" attributes="0"/>
+                                                          <Component id="ngAFP" min="-2" pref="135" max="-2" attributes="0"/>
+                                                      </Group>
+                                                  </Group>
                                                   <EmptySpace max="32767" attributes="0"/>
                                               </Group>
                                           </Group>
-                                          <EmptySpace pref="251" max="32767" attributes="0"/>
-                                          <Group type="103" groupAlignment="0" attributes="0">
-                                              <Component id="paraAO" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                                              <Component id="paraBO" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                                              <Component id="tsh" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                                              <Component id="asto" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                                              <Component id="crp" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                                              <Component id="raf" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                                              <Component id="t4" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                                              <Component id="t3uptake" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                                              <Component id="t3" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                                              <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                                  <Component id="ft1" alignment="0" pref="193" max="32767" attributes="0"/>
-                                                  <Component id="paraAH" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                                                  <Component id="pemeriksaan2" alignment="0" max="-2" attributes="0"/>
-                                                  <Component id="typhusH" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                                              </Group>
-                                              <Component id="paraBH" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                                              <Component id="paraCH" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                                              <Component id="typhusO" min="-2" pref="185" max="-2" attributes="0"/>
-                                              <Component id="paraCO" min="-2" pref="185" max="-2" attributes="0"/>
-                                          </Group>
-                                          <EmptySpace min="-2" pref="31" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                               <Component id="cmbParatyphusAH" alignment="0" max="32767" attributes="0"/>
                                               <Component id="cmbParatyphusBH" alignment="0" max="32767" attributes="0"/>
@@ -3422,66 +3482,72 @@
                                 </DimensionLayout>
                                 <DimensionLayout dim="1">
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Group type="102" attributes="0">
+                                      <Group type="102" alignment="0" attributes="0">
+                                          <Component id="judul" min="-2" pref="50" max="-2" attributes="0"/>
+                                          <EmptySpace max="-2" attributes="0"/>
+                                          <Component id="judul1" min="-2" pref="4" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
-                                              <Group type="102" alignment="0" attributes="0">
-                                                  <Component id="judul" min="-2" pref="50" max="-2" attributes="0"/>
-                                                  <EmptySpace max="-2" attributes="0"/>
-                                                  <Component id="judul1" min="-2" pref="4" max="-2" attributes="0"/>
+                                              <Group type="102" attributes="0">
+                                                  <EmptySpace min="-2" pref="229" max="-2" attributes="0"/>
+                                                  <Component id="paraCO" min="-2" pref="38" max="-2" attributes="0"/>
+                                                  <EmptySpace pref="647" max="32767" attributes="0"/>
+                                              </Group>
+                                              <Group type="102" alignment="1" attributes="0">
+                                                  <EmptySpace max="32767" attributes="0"/>
+                                                  <Component id="asto" min="-2" pref="38" max="-2" attributes="0"/>
+                                                  <EmptySpace max="32767" attributes="0"/>
+                                              </Group>
+                                              <Group type="102" alignment="1" attributes="0">
                                                   <Group type="103" groupAlignment="0" attributes="0">
-                                                      <Group type="102" attributes="0">
-                                                          <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
-                                                          <Group type="103" groupAlignment="0" attributes="0">
-                                                              <Component id="pemeriksaan2" alignment="3" min="-2" pref="36" max="-2" attributes="0"/>
-                                                              <Component id="hasil2" alignment="3" min="-2" pref="36" max="-2" attributes="0"/>
-                                                          </Group>
-                                                      </Group>
                                                       <Group type="102" alignment="0" attributes="0">
-                                                          <Group type="103" groupAlignment="0" attributes="0">
-                                                              <Group type="102" alignment="0" attributes="0">
-                                                                  <EmptySpace min="-2" pref="107" max="-2" attributes="0"/>
-                                                                  <Component id="rbtnVDRLPos" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                  <Group type="103" groupAlignment="0" attributes="0">
-                                                                      <Group type="102" alignment="0" attributes="0">
-                                                                          <EmptySpace min="-2" pref="47" max="-2" attributes="0"/>
-                                                                          <Group type="103" groupAlignment="0" attributes="0">
-                                                                              <Component id="rbtnHBsAgNeg" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                              <Component id="rbtnHBsAgPos" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                          </Group>
-                                                                      </Group>
-                                                                      <Group type="102" alignment="0" attributes="0">
-                                                                          <EmptySpace max="-2" attributes="0"/>
-                                                                          <Group type="103" groupAlignment="0" attributes="0">
-                                                                              <Component id="rbtnWRNeg" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                              <Component id="rbtnWRPos" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                          </Group>
-                                                                      </Group>
-                                                                  </Group>
-                                                              </Group>
-                                                              <Group type="102" alignment="1" attributes="0">
-                                                                  <EmptySpace type="separate" max="-2" attributes="0"/>
-                                                                  <Group type="103" groupAlignment="3" attributes="0">
-                                                                      <Component id="pemeriksaan1" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                      <Component id="hasil1" alignment="3" min="-2" pref="36" max="-2" attributes="0"/>
-                                                                  </Group>
-                                                                  <EmptySpace max="-2" attributes="0"/>
-                                                                  <Group type="103" groupAlignment="3" attributes="0">
-                                                                      <Component id="tpha" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                      <Component id="rbtnTPHANeg" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                      <Component id="rbtnTPHAPos" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                  </Group>
-                                                                  <EmptySpace max="-2" attributes="0"/>
-                                                                  <Group type="103" groupAlignment="3" attributes="0">
-                                                                      <Component id="vdrl" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                      <Component id="rbtnVDRLNeg" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                  </Group>
-                                                                  <EmptySpace max="-2" attributes="0"/>
-                                                                  <Component id="wr" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                  <EmptySpace max="-2" attributes="0"/>
-                                                                  <Component id="HBsAg" min="-2" pref="38" max="-2" attributes="0"/>
-                                                              </Group>
+                                                          <EmptySpace min="-2" pref="107" max="-2" attributes="0"/>
+                                                          <Component id="paraAO" min="-2" pref="38" max="-2" attributes="0"/>
+                                                          <EmptySpace min="-2" pref="45" max="-2" attributes="0"/>
+                                                      </Group>
+                                                      <Group type="102" alignment="1" attributes="0">
+                                                          <EmptySpace type="separate" max="-2" attributes="0"/>
+                                                          <Group type="103" groupAlignment="3" attributes="0">
+                                                              <Component id="pemeriksaan1" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              <Component id="hasil1" alignment="3" min="-2" pref="36" max="-2" attributes="0"/>
+                                                              <Component id="pemeriksaan2" alignment="3" min="-2" pref="36" max="-2" attributes="0"/>
                                                           </Group>
                                                           <EmptySpace max="-2" attributes="0"/>
+                                                          <Group type="103" groupAlignment="3" attributes="0">
+                                                              <Component id="tpha" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              <Component id="rbtnTPHANeg" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              <Component id="rbtnTPHAPos" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              <Component id="typhusH" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                          </Group>
+                                                          <EmptySpace max="-2" attributes="0"/>
+                                                          <Group type="103" groupAlignment="3" attributes="0">
+                                                              <Component id="vdrl" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              <Component id="rbtnVDRLNeg" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              <Component id="rbtnVDRLPos" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              <Component id="paraAH" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                          </Group>
+                                                          <EmptySpace max="-2" attributes="0"/>
+                                                          <Group type="103" groupAlignment="3" attributes="0">
+                                                              <Component id="wr" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              <Component id="rbtnWRNeg" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              <Component id="rbtnWRPos" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              <Component id="paraBH" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                          </Group>
+                                                          <EmptySpace max="-2" attributes="0"/>
+                                                          <Group type="103" groupAlignment="3" attributes="0">
+                                                              <Component id="HBsAg" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              <Component id="rbtnHBsAgNeg" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              <Component id="rbtnHBsAgPos" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                          </Group>
+                                                          <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>
+                                                      </Group>
+                                                  </Group>
+                                                  <Group type="103" groupAlignment="0" attributes="0">
+                                                      <Group type="102" attributes="0">
+                                                          <Component id="paraCH" min="-2" pref="38" max="-2" attributes="0"/>
+                                                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                                          <Component id="typhusO" min="-2" pref="38" max="-2" attributes="0"/>
+                                                      </Group>
+                                                      <Group type="102" alignment="0" attributes="0">
                                                           <Group type="103" groupAlignment="3" attributes="0">
                                                               <Component id="antihbs" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                                                               <Component id="cmbAntiHBs" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
@@ -3507,88 +3573,80 @@
                                                               <Component id="cmbAntiHA" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                                                           </Group>
                                                           <EmptySpace max="-2" attributes="0"/>
-                                                          <Group type="103" groupAlignment="0" attributes="0">
-                                                              <Group type="102" attributes="0">
-                                                                  <Component id="AFP" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                  <EmptySpace max="-2" attributes="0"/>
-                                                                  <Component id="EA" min="-2" pref="38" max="-2" attributes="0"/>
-                                                              </Group>
-                                                              <Group type="102" attributes="0">
-                                                                  <Group type="103" groupAlignment="0" attributes="0">
-                                                                      <Component id="txtAFP" alignment="0" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                      <Component id="ngAFP" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                  </Group>
-                                                                  <EmptySpace max="-2" attributes="0"/>
-                                                                  <Group type="103" groupAlignment="0" attributes="0">
-                                                                      <Component id="txtEA" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                      <Component id="ugEA" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                  </Group>
-                                                              </Group>
+                                                          <Group type="103" groupAlignment="3" attributes="0">
+                                                              <Component id="AFP" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              <Component id="txtAFP" alignment="3" min="-2" pref="37" max="-2" attributes="0"/>
+                                                              <Component id="ngAFP" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                                                           </Group>
                                                           <EmptySpace max="-2" attributes="0"/>
-                                                          <Group type="103" groupAlignment="0" attributes="0">
-                                                              <Group type="102" attributes="0">
-                                                                  <Component id="IgG" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                  <EmptySpace max="-2" attributes="0"/>
-                                                                  <Component id="IgA" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                  <EmptySpace max="-2" attributes="0"/>
-                                                                  <Component id="IgM" min="-2" pref="38" max="-2" attributes="0"/>
-                                                              </Group>
-                                                              <Group type="102" attributes="0">
-                                                                  <Group type="103" groupAlignment="0" attributes="0">
-                                                                      <Component id="txtIgG" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                      <Component id="mgIgG" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                  </Group>
-                                                                  <EmptySpace max="-2" attributes="0"/>
-                                                                  <Group type="103" groupAlignment="0" attributes="0">
-                                                                      <Component id="txtIgA" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                      <Component id="mgIgA" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                  </Group>
-                                                                  <EmptySpace max="-2" attributes="0"/>
-                                                                  <Group type="103" groupAlignment="0" attributes="0">
-                                                                      <Component id="txtIgM" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                      <Component id="mgIgM" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                  </Group>
-                                                              </Group>
+                                                          <Group type="103" groupAlignment="3" attributes="0">
+                                                              <Component id="EA" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              <Component id="txtEA" alignment="3" min="-2" pref="37" max="-2" attributes="0"/>
+                                                              <Component id="ugEA" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                                                           </Group>
                                                           <EmptySpace max="-2" attributes="0"/>
-                                                          <Group type="103" groupAlignment="0" attributes="0">
-                                                              <Component id="IgE" min="-2" pref="38" max="-2" attributes="0"/>
-                                                              <Group type="103" groupAlignment="0" attributes="0">
-                                                                  <Component id="txtIgE" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                                                  <Component id="mgIgE" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                                              </Group>
+                                                          <Group type="103" groupAlignment="3" attributes="0">
+                                                              <Component id="IgG" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              <Component id="txtIgG" alignment="3" min="-2" pref="37" max="-2" attributes="0"/>
+                                                              <Component id="mgIgG" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                          </Group>
+                                                          <EmptySpace max="-2" attributes="0"/>
+                                                          <Group type="103" groupAlignment="3" attributes="0">
+                                                              <Component id="IgA" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              <Component id="txtIgA" alignment="3" min="-2" pref="37" max="-2" attributes="0"/>
+                                                              <Component id="mgIgA" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                          </Group>
+                                                          <EmptySpace max="-2" attributes="0"/>
+                                                          <Group type="103" groupAlignment="3" attributes="0">
+                                                              <Component id="IgM" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              <Component id="txtIgM" alignment="3" min="-2" pref="37" max="-2" attributes="0"/>
+                                                              <Component id="mgIgM" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                          </Group>
+                                                          <EmptySpace max="-2" attributes="0"/>
+                                                          <Group type="103" groupAlignment="3" attributes="0">
+                                                              <Component id="IgE" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              <Component id="txtIgE" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              <Component id="mgIgE" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                          </Group>
+                                                          <EmptySpace type="separate" max="-2" attributes="0"/>
+                                                          <Group type="103" groupAlignment="3" attributes="0">
+                                                              <Component id="sv_serologi" alignment="3" min="-2" pref="34" max="-2" attributes="0"/>
+                                                              <Component id="cn_serologi" alignment="3" min="-2" pref="34" max="-2" attributes="0"/>
                                                           </Group>
                                                       </Group>
                                                   </Group>
-                                                  <EmptySpace type="separate" max="-2" attributes="0"/>
-                                                  <Group type="103" groupAlignment="3" attributes="0">
-                                                      <Component id="sv_serologi" alignment="3" min="-2" pref="34" max="-2" attributes="0"/>
-                                                      <Component id="cn_serologi" alignment="3" min="-2" pref="34" max="-2" attributes="0"/>
-                                                  </Group>
+                                                  <EmptySpace pref="145" max="32767" attributes="0"/>
                                               </Group>
+                                              <Group type="102" attributes="0">
+                                                  <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
+                                                  <Component id="hasil2" min="-2" pref="36" max="-2" attributes="0"/>
+                                                  <EmptySpace type="separate" pref="866" max="32767" attributes="0"/>
+                                              </Group>
+                                          </Group>
+                                      </Group>
+                                      <Group type="102" attributes="0">
+                                          <Group type="103" groupAlignment="0" attributes="0">
                                               <Group type="102" alignment="0" attributes="0">
-                                                  <EmptySpace min="231" pref="231" max="-2" attributes="0"/>
+                                                  <EmptySpace min="-2" pref="289" max="-2" attributes="0"/>
                                                   <Group type="103" groupAlignment="0" attributes="0">
                                                       <Group type="102" alignment="1" attributes="0">
-                                                          <Component id="cmbParatyphusAH" min="-2" pref="38" max="-2" attributes="0"/>
-                                                          <EmptySpace max="-2" attributes="0"/>
                                                           <Component id="cmbParatyphusBH" min="-2" pref="38" max="-2" attributes="0"/>
                                                           <EmptySpace max="-2" attributes="0"/>
                                                           <Component id="cmbParatyphusCH" min="-2" pref="38" max="-2" attributes="0"/>
                                                           <EmptySpace max="-2" attributes="0"/>
                                                           <Component id="cmbTyphusO" min="-2" pref="38" max="-2" attributes="0"/>
                                                           <EmptySpace max="-2" attributes="0"/>
-                                                          <Component id="cmbParatyphusAO" min="-2" pref="38" max="-2" attributes="0"/>
+                                                          <Group type="103" groupAlignment="3" attributes="0">
+                                                              <Component id="cmbParatyphusAO" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              <Component id="paraBO" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                          </Group>
                                                           <EmptySpace max="-2" attributes="0"/>
                                                           <Component id="cmbParatyphusBO" min="-2" pref="38" max="-2" attributes="0"/>
                                                           <EmptySpace min="-2" pref="44" max="-2" attributes="0"/>
                                                       </Group>
                                                       <Component id="cmbParatyphusCO" alignment="1" min="-2" pref="38" max="-2" attributes="0"/>
                                                   </Group>
-                                                  <EmptySpace type="separate" max="-2" attributes="0"/>
-                                                  <Component id="asto" min="-2" pref="38" max="-2" attributes="0"/>
-                                                  <EmptySpace min="-2" pref="4" max="-2" attributes="0"/>
+                                                  <EmptySpace min="-2" pref="60" max="-2" attributes="0"/>
                                                   <Group type="103" groupAlignment="1" attributes="0">
                                                       <Group type="102" alignment="1" attributes="0">
                                                           <Group type="103" groupAlignment="3" attributes="0">
@@ -3646,37 +3704,13 @@
                                                   </Group>
                                               </Group>
                                               <Group type="102" attributes="0">
-                                                  <EmptySpace min="108" pref="108" max="-2" attributes="0"/>
-                                                  <Group type="103" groupAlignment="0" attributes="0">
-                                                      <Group type="102" attributes="0">
-                                                          <EmptySpace min="-2" pref="7" max="-2" attributes="0"/>
-                                                          <Component id="cmbTyphusH" min="-2" pref="38" max="-2" attributes="0"/>
-                                                      </Group>
-                                                      <Component id="typhusH" alignment="0" min="-2" pref="38" max="-2" attributes="0"/>
-                                                  </Group>
-                                                  <EmptySpace max="-2" attributes="0"/>
-                                                  <Group type="103" groupAlignment="0" attributes="0">
-                                                      <Group type="102" alignment="0" attributes="0">
-                                                          <EmptySpace min="-2" pref="85" max="-2" attributes="0"/>
-                                                          <Component id="paraCH" min="-2" pref="38" max="-2" attributes="0"/>
-                                                      </Group>
-                                                      <Group type="102" alignment="0" attributes="0">
-                                                          <Component id="paraAH" min="-2" pref="38" max="-2" attributes="0"/>
-                                                          <EmptySpace max="-2" attributes="0"/>
-                                                          <Component id="paraBH" min="-2" pref="38" max="-2" attributes="0"/>
-                                                      </Group>
-                                                  </Group>
-                                                  <EmptySpace min="-2" pref="43" max="-2" attributes="0"/>
-                                                  <Component id="typhusO" min="-2" pref="38" max="-2" attributes="0"/>
-                                                  <EmptySpace max="-2" attributes="0"/>
-                                                  <Component id="paraAO" min="-2" pref="38" max="-2" attributes="0"/>
-                                                  <EmptySpace max="-2" attributes="0"/>
-                                                  <Component id="paraBO" min="-2" pref="38" max="-2" attributes="0"/>
-                                                  <EmptySpace max="-2" attributes="0"/>
-                                                  <Component id="paraCO" min="-2" pref="38" max="-2" attributes="0"/>
+                                                  <EmptySpace min="-2" pref="115" max="-2" attributes="0"/>
+                                                  <Component id="cmbTyphusH" min="-2" pref="38" max="-2" attributes="0"/>
+                                                  <EmptySpace min="0" pref="0" max="-2" attributes="0"/>
+                                                  <Component id="cmbParatyphusAH" min="-2" pref="38" max="-2" attributes="0"/>
                                               </Group>
                                           </Group>
-                                          <EmptySpace pref="67" max="32767" attributes="0"/>
+                                          <EmptySpace pref="53" max="32767" attributes="0"/>
                                       </Group>
                                   </Group>
                                 </DimensionLayout>
@@ -3981,7 +4015,10 @@
                                 <Component class="javax.swing.JRadioButton" name="rbtnTPHANeg">
                                   <Properties>
                                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                                      <Color blue="0" green="ff" red="ff" type="rgb"/>
+                                    </Property>
+                                    <Property name="model" type="javax.swing.ButtonModel" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                                      <ComponentRef name="default"/>
                                     </Property>
                                     <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
                                       <ComponentRef name="groupTPHA"/>
@@ -3995,7 +4032,10 @@
                                 <Component class="javax.swing.JRadioButton" name="rbtnTPHAPos">
                                   <Properties>
                                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                                      <Color blue="0" green="ff" red="ff" type="rgb"/>
+                                    </Property>
+                                    <Property name="model" type="javax.swing.ButtonModel" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                                      <ComponentRef name="default"/>
                                     </Property>
                                     <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
                                       <ComponentRef name="groupTPHA"/>
@@ -4012,7 +4052,10 @@
                                 <Component class="javax.swing.JRadioButton" name="rbtnVDRLNeg">
                                   <Properties>
                                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                                      <Color blue="0" green="ff" red="ff" type="rgb"/>
+                                    </Property>
+                                    <Property name="model" type="javax.swing.ButtonModel" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                                      <ComponentRef name="default"/>
                                     </Property>
                                     <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
                                       <ComponentRef name="groupVDRL"/>
@@ -4026,7 +4069,10 @@
                                 <Component class="javax.swing.JRadioButton" name="rbtnVDRLPos">
                                   <Properties>
                                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                                      <Color blue="0" green="ff" red="ff" type="rgb"/>
+                                    </Property>
+                                    <Property name="model" type="javax.swing.ButtonModel" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                                      <ComponentRef name="default"/>
                                     </Property>
                                     <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
                                       <ComponentRef name="groupVDRL"/>
@@ -4043,7 +4089,10 @@
                                 <Component class="javax.swing.JRadioButton" name="rbtnWRNeg">
                                   <Properties>
                                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                                      <Color blue="0" green="ff" red="ff" type="rgb"/>
+                                    </Property>
+                                    <Property name="model" type="javax.swing.ButtonModel" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                                      <ComponentRef name="default"/>
                                     </Property>
                                     <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
                                       <ComponentRef name="groupWR"/>
@@ -4057,7 +4106,10 @@
                                 <Component class="javax.swing.JRadioButton" name="rbtnWRPos">
                                   <Properties>
                                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                                      <Color blue="0" green="ff" red="ff" type="rgb"/>
+                                    </Property>
+                                    <Property name="model" type="javax.swing.ButtonModel" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                                      <ComponentRef name="default"/>
                                     </Property>
                                     <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
                                       <ComponentRef name="groupWR"/>
@@ -4071,7 +4123,10 @@
                                 <Component class="javax.swing.JRadioButton" name="rbtnHBsAgNeg">
                                   <Properties>
                                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                                      <Color blue="0" green="ff" red="ff" type="rgb"/>
+                                    </Property>
+                                    <Property name="model" type="javax.swing.ButtonModel" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                                      <ComponentRef name="default"/>
                                     </Property>
                                     <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
                                       <ComponentRef name="groupHBsAg"/>
@@ -4085,7 +4140,10 @@
                                 <Component class="javax.swing.JRadioButton" name="rbtnHBsAgPos">
                                   <Properties>
                                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                                      <Color blue="0" green="ff" red="ff" type="rgb"/>
+                                    </Property>
+                                    <Property name="model" type="javax.swing.ButtonModel" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                                      <ComponentRef name="default"/>
                                     </Property>
                                     <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
                                       <ComponentRef name="groupHBsAg"/>
@@ -4586,6 +4644,7 @@
                                     </Property>
                                     <Property name="horizontalAlignment" type="int" value="0"/>
                                     <Property name="text" type="java.lang.String" value="  Widel : Typhus              H  "/>
+                                    <Property name="toolTipText" type="java.lang.String" value=""/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder thickness="2"/>
@@ -4601,7 +4660,7 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="14" style="0"/>
                                     </Property>
-                                    <Property name="horizontalAlignment" type="int" value="4"/>
+                                    <Property name="horizontalAlignment" type="int" value="0"/>
                                     <Property name="text" type="java.lang.String" value="Paratyphus A H  "/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
@@ -4618,7 +4677,7 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="14" style="0"/>
                                     </Property>
-                                    <Property name="horizontalAlignment" type="int" value="4"/>
+                                    <Property name="horizontalAlignment" type="int" value="0"/>
                                     <Property name="text" type="java.lang.String" value="Paratyphus B H  "/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
@@ -4635,7 +4694,7 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="14" style="0"/>
                                     </Property>
-                                    <Property name="horizontalAlignment" type="int" value="4"/>
+                                    <Property name="horizontalAlignment" type="int" value="0"/>
                                     <Property name="text" type="java.lang.String" value="Paratyphus C H  "/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
@@ -4652,7 +4711,7 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="14" style="0"/>
                                     </Property>
-                                    <Property name="horizontalAlignment" type="int" value="4"/>
+                                    <Property name="horizontalAlignment" type="int" value="0"/>
                                     <Property name="text" type="java.lang.String" value="Typhus        O  "/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
@@ -4669,7 +4728,7 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="14" style="0"/>
                                     </Property>
-                                    <Property name="horizontalAlignment" type="int" value="4"/>
+                                    <Property name="horizontalAlignment" type="int" value="0"/>
                                     <Property name="text" type="java.lang.String" value="Paratyphus A O  "/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
@@ -4686,7 +4745,7 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="14" style="0"/>
                                     </Property>
-                                    <Property name="horizontalAlignment" type="int" value="4"/>
+                                    <Property name="horizontalAlignment" type="int" value="0"/>
                                     <Property name="text" type="java.lang.String" value="Paratyphus B O  "/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
@@ -4703,9 +4762,8 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="14" style="0"/>
                                     </Property>
-                                    <Property name="horizontalAlignment" type="int" value="4"/>
+                                    <Property name="horizontalAlignment" type="int" value="0"/>
                                     <Property name="text" type="java.lang.String" value="Paratyphus C O  "/>
-                                    <Property name="verticalAlignment" type="int" value="1"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder thickness="2"/>
@@ -4721,8 +4779,8 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="14" style="0"/>
                                     </Property>
+                                    <Property name="horizontalAlignment" type="int" value="0"/>
                                     <Property name="text" type="java.lang.String" value="  ASTO"/>
-                                    <Property name="verticalAlignment" type="int" value="1"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder thickness="2"/>
