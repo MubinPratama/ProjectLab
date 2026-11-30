@@ -271,12 +271,15 @@
                           <Layout>
                             <DimensionLayout dim="0">
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="jPanel10" alignment="1" max="32767" attributes="0"/>
+                                  <Component id="jPanel10" max="32767" attributes="0"/>
                               </Group>
                             </DimensionLayout>
                             <DimensionLayout dim="1">
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="jPanel10" min="-2" pref="572" max="-2" attributes="0"/>
+                                  <Group type="102" alignment="0" attributes="0">
+                                      <Component id="jPanel10" min="-2" max="-2" attributes="0"/>
+                                      <EmptySpace min="0" pref="170" max="32767" attributes="0"/>
+                                  </Group>
                               </Group>
                             </DimensionLayout>
                           </Layout>
@@ -292,75 +295,86 @@
                                 <DimensionLayout dim="0">
                                   <Group type="103" groupAlignment="0" attributes="0">
                                       <Component id="jLabel4" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="h1_urine" alignment="1" max="32767" attributes="0"/>
                                       <Group type="102" attributes="0">
-                                          <EmptySpace pref="67" max="32767" attributes="0"/>
+                                          <EmptySpace pref="92" max="32767" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
                                               <Group type="102" attributes="0">
+                                                  <Component id="sv_urine" min="-2" pref="80" max="-2" attributes="0"/>
+                                                  <EmptySpace max="-2" attributes="0"/>
+                                                  <Component id="cn_urine" min="-2" pref="80" max="-2" attributes="0"/>
+                                                  <EmptySpace max="32767" attributes="0"/>
+                                              </Group>
+                                              <Group type="102" attributes="0">
                                                   <Group type="103" groupAlignment="0" attributes="0">
-                                                      <Component id="jLabel340" alignment="0" min="-2" pref="145" max="-2" attributes="0"/>
-                                                      <Component id="jLabel341" alignment="0" min="-2" pref="145" max="-2" attributes="0"/>
-                                                      <Group type="102" alignment="0" attributes="0">
-                                                          <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                                              <Component id="h2_pemeriksaan" max="32767" attributes="0"/>
-                                                              <Component id="jLabel331" alignment="0" max="32767" attributes="0"/>
-                                                              <Component id="jLabel332" alignment="0" max="32767" attributes="0"/>
-                                                              <Component id="jLabel333" alignment="0" max="32767" attributes="0"/>
-                                                              <Component id="jLabel335" alignment="0" max="32767" attributes="0"/>
-                                                              <Component id="jLabel334" alignment="0" max="32767" attributes="0"/>
-                                                              <Component id="jLabel336" alignment="0" max="32767" attributes="0"/>
-                                                              <Component id="jLabel337" alignment="0" max="32767" attributes="0"/>
-                                                              <Component id="jLabel339" alignment="0" max="32767" attributes="0"/>
-                                                              <Component id="jLabel338" alignment="0" max="32767" attributes="0"/>
-                                                              <Component id="jLabel330" alignment="0" min="-2" pref="145" max="-2" attributes="0"/>
+                                                      <Group type="103" alignment="0" groupAlignment="1" attributes="0">
+                                                          <Component id="jLabel331" alignment="0" min="-2" pref="142" max="-2" attributes="0"/>
+                                                          <Component id="jLabel332" alignment="0" min="-2" pref="142" max="-2" attributes="0"/>
+                                                          <Component id="jLabel333" alignment="0" min="-2" pref="142" max="-2" attributes="0"/>
+                                                          <Component id="jLabel335" alignment="0" min="-2" pref="142" max="-2" attributes="0"/>
+                                                          <Component id="jLabel334" alignment="0" min="-2" pref="142" max="-2" attributes="0"/>
+                                                          <Component id="jLabel336" alignment="0" min="-2" pref="142" max="-2" attributes="0"/>
+                                                          <Component id="jLabel337" alignment="0" min="-2" pref="142" max="-2" attributes="0"/>
+                                                          <Component id="jLabel330" alignment="0" min="-2" pref="142" max="-2" attributes="0"/>
+                                                          <Group type="102" alignment="1" attributes="0">
+                                                              <Group type="103" groupAlignment="1" attributes="0">
+                                                                  <Component id="jLabel339" min="-2" pref="142" max="-2" attributes="0"/>
+                                                                  <Component id="jLabel338" alignment="0" min="-2" pref="142" max="-2" attributes="0"/>
+                                                              </Group>
+                                                              <EmptySpace max="-2" attributes="0"/>
+                                                              <Component id="jLabel346" min="-2" max="-2" attributes="0"/>
                                                           </Group>
-                                                          <EmptySpace type="separate" min="-2" max="-2" attributes="0"/>
+                                                          <Component id="h2_pemeriksaan" alignment="0" min="-2" pref="142" max="-2" attributes="0"/>
+                                                      </Group>
+                                                      <Component id="jLabel340" alignment="0" min="-2" pref="142" max="-2" attributes="0"/>
+                                                      <Component id="jLabel341" alignment="0" min="-2" pref="142" max="-2" attributes="0"/>
+                                                  </Group>
+                                                  <EmptySpace type="separate" max="-2" attributes="0"/>
+                                                  <Group type="103" groupAlignment="0" attributes="0">
+                                                      <Component id="h2_hasil" min="-2" pref="215" max="-2" attributes="0"/>
+                                                      <Group type="102" alignment="0" attributes="0">
+                                                          <Component id="neg_PBJ" min="-2" max="-2" attributes="0"/>
+                                                          <EmptySpace type="separate" max="-2" attributes="0"/>
+                                                          <Component id="pos_PBJ" min="-2" max="-2" attributes="0"/>
+                                                      </Group>
+                                                      <Group type="103" alignment="0" groupAlignment="0" max="-2" attributes="0">
+                                                          <Component id="cmbKejernihan" alignment="0" max="32767" attributes="0"/>
+                                                          <Component id="cmbBeratJenis" alignment="0" max="32767" attributes="0"/>
+                                                          <Component id="cmbProtein" alignment="0" pref="215" max="32767" attributes="0"/>
+                                                          <Component id="cmbWarna" alignment="0" max="32767" attributes="0"/>
+                                                          <Component id="cmbReaksi" alignment="0" max="32767" attributes="0"/>
+                                                      </Group>
+                                                      <Group type="102" alignment="0" attributes="0">
+                                                          <Component id="neg_PE" min="-2" max="-2" attributes="0"/>
+                                                          <EmptySpace type="separate" max="-2" attributes="0"/>
+                                                          <Component id="pos_PE" min="-2" max="-2" attributes="0"/>
+                                                      </Group>
+                                                      <Component id="cmbReduksi" alignment="0" min="-2" pref="215" max="-2" attributes="0"/>
+                                                      <Group type="102" alignment="0" attributes="0">
                                                           <Group type="103" groupAlignment="0" attributes="0">
-                                                              <Component id="h2_hasil" min="-2" pref="215" max="-2" attributes="0"/>
                                                               <Group type="102" alignment="0" attributes="0">
-                                                                  <Component id="neg_PBJ" min="-2" max="-2" attributes="0"/>
-                                                                  <EmptySpace type="separate" max="-2" attributes="0"/>
-                                                                  <Component id="pos_PBJ" min="-2" max="-2" attributes="0"/>
+                                                                  <Component id="jCheckBox1" min="-2" max="-2" attributes="0"/>
+                                                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                                                  <Component id="jCheckBox2" min="-2" max="-2" attributes="0"/>
                                                               </Group>
-                                                              <Group type="103" alignment="0" groupAlignment="0" max="-2" attributes="0">
-                                                                  <Component id="cmbKejernihan" alignment="0" max="32767" attributes="0"/>
-                                                                  <Component id="cmbBeratJenis" alignment="0" max="32767" attributes="0"/>
-                                                                  <Component id="cmbProtein" alignment="0" pref="215" max="32767" attributes="0"/>
-                                                                  <Component id="cmbWarna" alignment="0" max="32767" attributes="0"/>
-                                                                  <Component id="cmbReaksi" alignment="0" max="32767" attributes="0"/>
-                                                              </Group>
-                                                              <Group type="102" alignment="0" attributes="0">
-                                                                  <Component id="neg_PE" min="-2" max="-2" attributes="0"/>
-                                                                  <EmptySpace type="separate" max="-2" attributes="0"/>
-                                                                  <Component id="pos_PE" min="-2" max="-2" attributes="0"/>
-                                                              </Group>
-                                                              <Component id="cmbReduksi" alignment="0" min="-2" pref="215" max="-2" attributes="0"/>
-                                                              <Group type="102" alignment="0" attributes="0">
-                                                                  <Group type="103" groupAlignment="1" attributes="0">
-                                                                      <Component id="neg_TK" alignment="1" min="-2" max="-2" attributes="0"/>
-                                                                      <Component id="neg_BK" alignment="0" min="-2" max="-2" attributes="0"/>
-                                                                      <Component id="neg_DS" alignment="0" min="-2" max="-2" attributes="0"/>
-                                                                  </Group>
-                                                                  <EmptySpace type="separate" max="-2" attributes="0"/>
-                                                                  <Group type="103" groupAlignment="0" attributes="0">
-                                                                      <Component id="pos_DS" alignment="0" min="-2" max="-2" attributes="0"/>
-                                                                      <Component id="pos_BK" alignment="0" min="-2" max="-2" attributes="0"/>
-                                                                      <Component id="pos_TK" alignment="0" min="-2" max="-2" attributes="0"/>
-                                                                  </Group>
-                                                              </Group>
-                                                              <Group type="102" alignment="0" attributes="0">
-                                                                  <EmptySpace min="-2" pref="3" max="-2" attributes="0"/>
-                                                                  <Component id="jLabel342" min="-2" max="-2" attributes="0"/>
-                                                                  <EmptySpace type="separate" max="-2" attributes="0"/>
-                                                                  <Component id="jLabel343" min="-2" max="-2" attributes="0"/>
-                                                                  <EmptySpace type="separate" max="-2" attributes="0"/>
-                                                                  <Component id="jLabel344" min="-2" max="-2" attributes="0"/>
-                                                                  <EmptySpace type="separate" max="-2" attributes="0"/>
-                                                                  <Component id="jLabel345" min="-2" max="-2" attributes="0"/>
+                                                              <Component id="neg_BK" alignment="0" max="-2" attributes="0"/>
+                                                              <Component id="neg_DS" alignment="0" max="-2" attributes="0"/>
+                                                              <Component id="neg_TK" alignment="0" max="-2" attributes="0"/>
+                                                          </Group>
+                                                          <EmptySpace max="-2" attributes="0"/>
+                                                          <Group type="103" groupAlignment="0" attributes="0">
+                                                              <Component id="pos_TK" max="-2" attributes="0"/>
+                                                              <Component id="pos_DS" max="-2" attributes="0"/>
+                                                              <Component id="pos_BK" max="-2" attributes="0"/>
+                                                              <Group type="102" attributes="0">
+                                                                  <Component id="jCheckBox3" min="-2" max="-2" attributes="0"/>
+                                                                  <EmptySpace max="-2" attributes="0"/>
+                                                                  <Component id="jCheckBox4" min="-2" pref="61" max="-2" attributes="0"/>
                                                               </Group>
                                                           </Group>
                                                       </Group>
                                                   </Group>
-                                                  <EmptySpace type="separate" pref="73" max="32767" attributes="0"/>
+                                                  <EmptySpace type="separate" max="32767" attributes="0"/>
                                                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                                       <Component id="h2_permeriksaan2" max="32767" attributes="0"/>
                                                       <Component id="jLabel348" alignment="0" max="32767" attributes="0"/>
@@ -398,16 +412,10 @@
                                                           <Component id="cmbEpitel" alignment="1" min="-2" pref="214" max="-2" attributes="0"/>
                                                       </Group>
                                                   </Group>
-                                              </Group>
-                                              <Group type="102" attributes="0">
-                                                  <Component id="sv_urine" min="-2" pref="97" max="-2" attributes="0"/>
-                                                  <EmptySpace type="separate" max="-2" attributes="0"/>
-                                                  <Component id="cn_urine" min="-2" pref="108" max="-2" attributes="0"/>
+                                                  <EmptySpace pref="90" max="32767" attributes="0"/>
                                               </Group>
                                           </Group>
-                                          <EmptySpace pref="67" max="32767" attributes="0"/>
                                       </Group>
-                                      <Component id="h1_urine" alignment="1" max="32767" attributes="0"/>
                                   </Group>
                                 </DimensionLayout>
                                 <DimensionLayout dim="1">
@@ -417,115 +425,138 @@
                                           <Component id="h1_urine" min="-2" max="-2" attributes="0"/>
                                           <EmptySpace max="-2" attributes="0"/>
                                           <Component id="jLabel4" min="-2" pref="4" max="-2" attributes="0"/>
-                                          <EmptySpace type="separate" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
-                                              <Group type="103" alignment="0" groupAlignment="3" attributes="0">
-                                                  <Component id="h2_pemeriksaan" alignment="3" min="-2" pref="24" max="-2" attributes="0"/>
-                                                  <Component id="h2_hasil" alignment="3" min="-2" pref="24" max="-2" attributes="0"/>
+                                              <Group type="102" attributes="0">
+                                                  <EmptySpace type="separate" max="-2" attributes="0"/>
+                                                  <Group type="103" groupAlignment="0" attributes="0">
+                                                      <Component id="h2_hasil" alignment="0" min="-2" pref="38" max="-2" attributes="0"/>
+                                                      <Group type="103" groupAlignment="3" attributes="0">
+                                                          <Component id="h2_permeriksaan2" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                          <Component id="h2_hasil2" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                      </Group>
+                                                  </Group>
+                                                  <EmptySpace max="32767" attributes="0"/>
                                               </Group>
-                                              <Group type="103" groupAlignment="3" attributes="0">
-                                                  <Component id="h2_permeriksaan2" alignment="3" min="-2" pref="24" max="-2" attributes="0"/>
-                                                  <Component id="h2_hasil2" alignment="3" min="-2" pref="24" max="-2" attributes="0"/>
+                                              <Group type="102" alignment="1" attributes="0">
+                                                  <EmptySpace max="32767" attributes="0"/>
+                                                  <Component id="h2_pemeriksaan" min="-2" pref="38" max="-2" attributes="0"/>
+                                                  <EmptySpace max="-2" attributes="0"/>
                                               </Group>
                                           </Group>
-                                          <EmptySpace max="32767" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
                                               <Group type="103" alignment="1" groupAlignment="3" attributes="0">
-                                                  <Component id="cmbWarna" alignment="3" min="-2" max="-2" attributes="0"/>
-                                                  <Component id="jLabel348" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
-                                                  <Component id="cmbSendimenEritrosit" alignment="3" min="-2" max="-2" attributes="0"/>
+                                                  <Component id="cmbWarna" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                  <Component id="jLabel348" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                  <Component id="cmbSendimenEritrosit" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                                               </Group>
-                                              <Component id="jLabel330" alignment="1" min="-2" pref="25" max="-2" attributes="0"/>
+                                              <Component id="jLabel330" alignment="1" min="-2" pref="38" max="-2" attributes="0"/>
                                           </Group>
                                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="3" attributes="0">
-                                              <Component id="jLabel331" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
-                                              <Component id="cmbKejernihan" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="jLabel349" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
-                                              <Component id="cmbLekosit" alignment="3" min="-2" max="-2" attributes="0"/>
+                                              <Component id="jLabel331" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="cmbKejernihan" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="jLabel349" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="cmbLekosit" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                                           </Group>
                                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="3" attributes="0">
-                                              <Component id="jLabel332" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
-                                              <Component id="cmbBeratJenis" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="jLabel350" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
-                                              <Component id="neg_S" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="pos_S" alignment="3" min="-2" max="-2" attributes="0"/>
+                                              <Component id="jLabel332" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="cmbBeratJenis" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="jLabel350" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="neg_S" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="pos_S" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                                           </Group>
                                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="3" attributes="0">
-                                              <Component id="jLabel333" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
-                                              <Component id="cmbReaksi" alignment="3" min="-2" max="-2" attributes="0"/>
+                                              <Component id="jLabel333" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="cmbReaksi" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                                           </Group>
                                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="3" attributes="0">
-                                              <Component id="jLabel334" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
-                                              <Component id="cmbProtein" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="jLabel351" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
-                                              <Component id="cmbEpitel" alignment="3" min="-2" max="-2" attributes="0"/>
+                                              <Component id="jLabel334" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="cmbProtein" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="jLabel351" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="cmbEpitel" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                                           </Group>
                                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="3" attributes="0">
-                                              <Component id="jLabel335" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
-                                              <Component id="neg_PE" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="pos_PE" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="jLabel352" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
-                                              <Component id="cmbKristal" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="cmbKristal2" alignment="3" min="-2" max="-2" attributes="0"/>
+                                              <Component id="jLabel335" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="neg_PE" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="pos_PE" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="jLabel352" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="cmbKristal" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="cmbKristal2" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                                           </Group>
                                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="3" attributes="0">
-                                              <Component id="jLabel336" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
-                                              <Component id="neg_PBJ" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="pos_PBJ" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="jLabel353" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
-                                              <Component id="cmbBakteri" alignment="3" min="-2" max="-2" attributes="0"/>
+                                              <Component id="jLabel336" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="neg_PBJ" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="pos_PBJ" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="jLabel353" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="cmbBakteri" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                                           </Group>
                                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="3" attributes="0">
-                                              <Component id="jLabel337" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
-                                              <Component id="cmbReduksi" alignment="3" min="-2" max="-2" attributes="0"/>
+                                              <Component id="jLabel337" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="cmbReduksi" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                                           </Group>
                                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="3" attributes="0">
-                                              <Component id="jLabel338" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
-                                              <Component id="jLabel342" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="jLabel343" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="jLabel344" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="jLabel345" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="jLabel354" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
-                                              <Component id="cmbBilirubin" alignment="3" min="-2" max="-2" attributes="0"/>
+                                              <Component id="jLabel338" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="jLabel354" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="cmbBilirubin" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="jCheckBox1" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="jCheckBox2" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="jCheckBox3" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="jCheckBox4" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                          </Group>
+                                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                          <Group type="103" groupAlignment="0" attributes="0">
+                                              <Group type="102" attributes="0">
+                                                  <Group type="103" groupAlignment="0" attributes="0">
+                                                      <Group type="103" groupAlignment="3" attributes="0">
+                                                          <Component id="jLabel355" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                          <Component id="cmbUrobilinogen" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                      </Group>
+                                                      <Group type="103" alignment="0" groupAlignment="3" attributes="0">
+                                                          <Component id="neg_BK" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                          <Component id="pos_BK" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                      </Group>
+                                                  </Group>
+                                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                                  <Group type="103" groupAlignment="3" attributes="0">
+                                                      <Component id="jLabel356" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                      <Component id="cmbUrobilin" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                  </Group>
+                                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                                  <Group type="103" groupAlignment="3" attributes="0">
+                                                      <Component id="jLabel357" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                      <Component id="cmbNitrit" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                  </Group>
+                                              </Group>
+                                              <Component id="jLabel346" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Group type="102" alignment="0" attributes="0">
+                                                  <Component id="jLabel339" min="-2" pref="38" max="-2" attributes="0"/>
+                                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                                  <Group type="103" groupAlignment="3" attributes="0">
+                                                      <Component id="jLabel340" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                      <Component id="neg_DS" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                      <Component id="pos_DS" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                  </Group>
+                                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                                  <Group type="103" groupAlignment="3" attributes="0">
+                                                      <Component id="jLabel341" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                      <Component id="neg_TK" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                      <Component id="pos_TK" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                  </Group>
+                                              </Group>
                                           </Group>
                                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="3" attributes="0">
-                                              <Component id="jLabel339" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
-                                              <Component id="neg_BK" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="pos_BK" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="jLabel355" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
-                                              <Component id="cmbUrobilinogen" alignment="3" min="-2" max="-2" attributes="0"/>
+                                              <Component id="sv_urine" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="cn_urine" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                                           </Group>
-                                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                          <Group type="103" groupAlignment="3" attributes="0">
-                                              <Component id="jLabel340" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
-                                              <Component id="pos_DS" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="neg_DS" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="jLabel356" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
-                                              <Component id="cmbUrobilin" alignment="3" min="-2" max="-2" attributes="0"/>
-                                          </Group>
-                                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                          <Group type="103" groupAlignment="3" attributes="0">
-                                              <Component id="jLabel341" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
-                                              <Component id="neg_TK" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="pos_TK" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="jLabel357" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
-                                              <Component id="cmbNitrit" alignment="3" min="-2" max="-2" attributes="0"/>
-                                          </Group>
-                                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                              <Component id="cn_urine" min="-2" pref="34" max="-2" attributes="0"/>
-                                              <Component id="sv_urine" max="32767" attributes="0"/>
-                                          </Group>
-                                          <EmptySpace max="-2" attributes="0"/>
+                                          <EmptySpace min="-2" max="-2" attributes="0"/>
                                       </Group>
                                   </Group>
                                 </DimensionLayout>
@@ -925,188 +956,6 @@
                                     </Property>
                                     <Property name="focusable" type="boolean" value="false"/>
                                     <Property name="horizontalTextPosition" type="int" value="4"/>
-                                  </Properties>
-                                </Component>
-                                <Component class="javax.swing.JLabel" name="jLabel339">
-                                  <Properties>
-                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
-                                    </Property>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Georgia" size="12" style="0"/>
-                                    </Property>
-                                    <Property name="text" type="java.lang.String" value="Benda Keton"/>
-                                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
-                                      <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder/>
-                                      </Border>
-                                    </Property>
-                                    <Property name="focusable" type="boolean" value="false"/>
-                                    <Property name="horizontalTextPosition" type="int" value="4"/>
-                                  </Properties>
-                                </Component>
-                                <Component class="javax.swing.JRadioButton" name="neg_BK">
-                                  <Properties>
-                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
-                                    </Property>
-                                    <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
-                                      <ComponentRef name="groupBendaKeton"/>
-                                    </Property>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Georgia" size="12" style="0"/>
-                                    </Property>
-                                    <Property name="text" type="java.lang.String" value="Negative"/>
-                                  </Properties>
-                                </Component>
-                                <Component class="javax.swing.JRadioButton" name="pos_BK">
-                                  <Properties>
-                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
-                                    </Property>
-                                    <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
-                                      <ComponentRef name="groupBendaKeton"/>
-                                    </Property>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Georgia" size="12" style="0"/>
-                                    </Property>
-                                    <Property name="text" type="java.lang.String" value="Positive"/>
-                                  </Properties>
-                                </Component>
-                                <Component class="javax.swing.JLabel" name="jLabel340">
-                                  <Properties>
-                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
-                                    </Property>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Georgia" size="12" style="0"/>
-                                    </Property>
-                                    <Property name="text" type="java.lang.String" value="Darah Samar"/>
-                                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
-                                      <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder/>
-                                      </Border>
-                                    </Property>
-                                    <Property name="focusable" type="boolean" value="false"/>
-                                    <Property name="horizontalTextPosition" type="int" value="4"/>
-                                  </Properties>
-                                </Component>
-                                <Component class="javax.swing.JRadioButton" name="pos_DS">
-                                  <Properties>
-                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
-                                    </Property>
-                                    <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
-                                      <ComponentRef name="groupDarahSamar"/>
-                                    </Property>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Georgia" size="12" style="0"/>
-                                    </Property>
-                                    <Property name="text" type="java.lang.String" value="Positive"/>
-                                  </Properties>
-                                </Component>
-                                <Component class="javax.swing.JRadioButton" name="neg_DS">
-                                  <Properties>
-                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
-                                    </Property>
-                                    <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
-                                      <ComponentRef name="groupDarahSamar"/>
-                                    </Property>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Georgia" size="12" style="0"/>
-                                    </Property>
-                                    <Property name="text" type="java.lang.String" value="Negative"/>
-                                  </Properties>
-                                </Component>
-                                <Component class="javax.swing.JLabel" name="jLabel341">
-                                  <Properties>
-                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
-                                    </Property>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Georgia" size="12" style="0"/>
-                                    </Property>
-                                    <Property name="text" type="java.lang.String" value="Tes Kehamilan"/>
-                                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
-                                      <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder/>
-                                      </Border>
-                                    </Property>
-                                    <Property name="focusable" type="boolean" value="false"/>
-                                    <Property name="horizontalTextPosition" type="int" value="4"/>
-                                  </Properties>
-                                </Component>
-                                <Component class="javax.swing.JRadioButton" name="neg_TK">
-                                  <Properties>
-                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
-                                    </Property>
-                                    <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
-                                      <ComponentRef name="groupTesKehamilan"/>
-                                    </Property>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Georgia" size="12" style="0"/>
-                                    </Property>
-                                    <Property name="text" type="java.lang.String" value="Negative"/>
-                                  </Properties>
-                                </Component>
-                                <Component class="javax.swing.JRadioButton" name="pos_TK">
-                                  <Properties>
-                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
-                                    </Property>
-                                    <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
-                                      <ComponentRef name="groupTesKehamilan"/>
-                                    </Property>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Georgia" size="12" style="0"/>
-                                    </Property>
-                                    <Property name="text" type="java.lang.String" value="Positive"/>
-                                  </Properties>
-                                </Component>
-                                <Component class="javax.swing.JLabel" name="jLabel342">
-                                  <Properties>
-                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
-                                    </Property>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Tahoma" size="12" style="0"/>
-                                    </Property>
-                                    <Property name="text" type="java.lang.String" value="pk 6.00"/>
-                                  </Properties>
-                                </Component>
-                                <Component class="javax.swing.JLabel" name="jLabel343">
-                                  <Properties>
-                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
-                                    </Property>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Tahoma" size="12" style="0"/>
-                                    </Property>
-                                    <Property name="text" type="java.lang.String" value="12.00"/>
-                                  </Properties>
-                                </Component>
-                                <Component class="javax.swing.JLabel" name="jLabel344">
-                                  <Properties>
-                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
-                                    </Property>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Tahoma" size="12" style="0"/>
-                                    </Property>
-                                    <Property name="text" type="java.lang.String" value="18.00"/>
-                                  </Properties>
-                                </Component>
-                                <Component class="javax.swing.JLabel" name="jLabel345">
-                                  <Properties>
-                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
-                                    </Property>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Tahoma" size="12" style="0"/>
-                                    </Property>
-                                    <Property name="text" type="java.lang.String" value="22.00"/>
                                   </Properties>
                                 </Component>
                                 <Component class="javax.swing.JLabel" name="jLabel348">
@@ -1534,6 +1383,189 @@
                                         <LineBorder thickness="2"/>
                                       </Border>
                                     </Property>
+                                  </Properties>
+                                </Component>
+                                <Component class="javax.swing.JLabel" name="jLabel346">
+                                  <Properties>
+                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                                    </Property>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                      <Font name="Georgia" size="12" style="0"/>
+                                    </Property>
+                                    <Property name="text" type="java.lang.String" value=" "/>
+                                    <Property name="focusable" type="boolean" value="false"/>
+                                    <Property name="horizontalTextPosition" type="int" value="4"/>
+                                  </Properties>
+                                </Component>
+                                <Component class="javax.swing.JCheckBox" name="jCheckBox1">
+                                  <Properties>
+                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                                    </Property>
+                                    <Property name="text" type="java.lang.String" value="6.00"/>
+                                  </Properties>
+                                </Component>
+                                <Component class="javax.swing.JCheckBox" name="jCheckBox2">
+                                  <Properties>
+                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                                    </Property>
+                                    <Property name="text" type="java.lang.String" value="12.00"/>
+                                  </Properties>
+                                </Component>
+                                <Component class="javax.swing.JCheckBox" name="jCheckBox3">
+                                  <Properties>
+                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                                    </Property>
+                                    <Property name="text" type="java.lang.String" value="18.00"/>
+                                  </Properties>
+                                </Component>
+                                <Component class="javax.swing.JCheckBox" name="jCheckBox4">
+                                  <Properties>
+                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                                    </Property>
+                                    <Property name="text" type="java.lang.String" value="22.00"/>
+                                  </Properties>
+                                </Component>
+                                <Component class="javax.swing.JLabel" name="jLabel339">
+                                  <Properties>
+                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                                    </Property>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                      <Font name="Georgia" size="12" style="0"/>
+                                    </Property>
+                                    <Property name="text" type="java.lang.String" value="Benda Keton"/>
+                                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                                      <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+                                        <LineBorder/>
+                                      </Border>
+                                    </Property>
+                                    <Property name="focusable" type="boolean" value="false"/>
+                                    <Property name="horizontalTextPosition" type="int" value="4"/>
+                                  </Properties>
+                                </Component>
+                                <Component class="javax.swing.JRadioButton" name="neg_BK">
+                                  <Properties>
+                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                                    </Property>
+                                    <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+                                      <ComponentRef name="groupBendaKeton"/>
+                                    </Property>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                      <Font name="Georgia" size="12" style="0"/>
+                                    </Property>
+                                    <Property name="text" type="java.lang.String" value="Negative"/>
+                                  </Properties>
+                                </Component>
+                                <Component class="javax.swing.JRadioButton" name="pos_BK">
+                                  <Properties>
+                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                                    </Property>
+                                    <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+                                      <ComponentRef name="groupBendaKeton"/>
+                                    </Property>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                      <Font name="Georgia" size="12" style="0"/>
+                                    </Property>
+                                    <Property name="text" type="java.lang.String" value="Positive"/>
+                                  </Properties>
+                                </Component>
+                                <Component class="javax.swing.JLabel" name="jLabel340">
+                                  <Properties>
+                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                                    </Property>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                      <Font name="Georgia" size="12" style="0"/>
+                                    </Property>
+                                    <Property name="text" type="java.lang.String" value="Darah Samar"/>
+                                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                                      <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+                                        <LineBorder/>
+                                      </Border>
+                                    </Property>
+                                    <Property name="focusable" type="boolean" value="false"/>
+                                    <Property name="horizontalTextPosition" type="int" value="4"/>
+                                  </Properties>
+                                </Component>
+                                <Component class="javax.swing.JRadioButton" name="neg_DS">
+                                  <Properties>
+                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                                    </Property>
+                                    <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+                                      <ComponentRef name="groupDarahSamar"/>
+                                    </Property>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                      <Font name="Georgia" size="12" style="0"/>
+                                    </Property>
+                                    <Property name="text" type="java.lang.String" value="Negative"/>
+                                  </Properties>
+                                </Component>
+                                <Component class="javax.swing.JRadioButton" name="pos_DS">
+                                  <Properties>
+                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                                    </Property>
+                                    <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+                                      <ComponentRef name="groupDarahSamar"/>
+                                    </Property>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                      <Font name="Georgia" size="12" style="0"/>
+                                    </Property>
+                                    <Property name="text" type="java.lang.String" value="Positive"/>
+                                  </Properties>
+                                </Component>
+                                <Component class="javax.swing.JLabel" name="jLabel341">
+                                  <Properties>
+                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                                    </Property>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                      <Font name="Georgia" size="12" style="0"/>
+                                    </Property>
+                                    <Property name="text" type="java.lang.String" value="Tes Kehamilan"/>
+                                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                                      <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+                                        <LineBorder/>
+                                      </Border>
+                                    </Property>
+                                    <Property name="focusable" type="boolean" value="false"/>
+                                    <Property name="horizontalTextPosition" type="int" value="4"/>
+                                  </Properties>
+                                </Component>
+                                <Component class="javax.swing.JRadioButton" name="neg_TK">
+                                  <Properties>
+                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                                    </Property>
+                                    <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+                                      <ComponentRef name="groupTesKehamilan"/>
+                                    </Property>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                      <Font name="Georgia" size="12" style="0"/>
+                                    </Property>
+                                    <Property name="text" type="java.lang.String" value="Negative"/>
+                                  </Properties>
+                                </Component>
+                                <Component class="javax.swing.JRadioButton" name="pos_TK">
+                                  <Properties>
+                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                                    </Property>
+                                    <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+                                      <ComponentRef name="groupTesKehamilan"/>
+                                    </Property>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                      <Font name="Georgia" size="12" style="0"/>
+                                    </Property>
+                                    <Property name="text" type="java.lang.String" value="Positive"/>
                                   </Properties>
                                 </Component>
                                 <Component class="javax.swing.JButton" name="sv_urine">
@@ -3633,7 +3665,7 @@
                                                   </Group>
                                               </Group>
                                           </Group>
-                                          <EmptySpace pref="70" max="32767" attributes="0"/>
+                                          <EmptySpace pref="78" max="32767" attributes="0"/>
                                       </Group>
                                   </Group>
                                 </DimensionLayout>
@@ -5304,7 +5336,7 @@
                                   <Group type="102" alignment="0" attributes="0">
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Component id="jPanel2" min="-2" max="-2" attributes="0"/>
-                                      <EmptySpace pref="169" max="32767" attributes="0"/>
+                                      <EmptySpace pref="177" max="32767" attributes="0"/>
                                   </Group>
                               </Group>
                             </DimensionLayout>
@@ -8999,7 +9031,7 @@
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="102" alignment="0" attributes="0">
                                       <Component id="jPanel8" min="-2" max="-2" attributes="0"/>
-                                      <EmptySpace min="0" pref="452" max="32767" attributes="0"/>
+                                      <EmptySpace min="0" pref="460" max="32767" attributes="0"/>
                                   </Group>
                               </Group>
                             </DimensionLayout>
