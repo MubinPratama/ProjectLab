@@ -1072,7 +1072,7 @@ private void loadLayanan() {
         pos_TK.setText("Positive");
 
         sv_urine.setBackground(new java.awt.Color(0, 255, 0));
-        sv_urine.setFont(new java.awt.Font("Georgia", 1, 12)); // NOI18N
+        sv_urine.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
         sv_urine.setText("SAVE");
         sv_urine.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         sv_urine.setBorderPainted(false);
@@ -1083,7 +1083,7 @@ private void loadLayanan() {
         });
 
         cn_urine.setBackground(new java.awt.Color(255, 102, 102));
-        cn_urine.setFont(new java.awt.Font("Georgia", 1, 12)); // NOI18N
+        cn_urine.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
         cn_urine.setText("CANCEL");
         cn_urine.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         cn_urine.setBorderPainted(false);
@@ -2041,81 +2041,81 @@ private void loadLayanan() {
         pemeriksaan1.setAutoscrolls(true);
 
         tpha.setBackground(new java.awt.Color(255, 255, 255));
-        tpha.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        tpha.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         tpha.setText("  TPHA");
         tpha.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         vdrl.setBackground(new java.awt.Color(255, 255, 255));
-        vdrl.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        vdrl.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         vdrl.setText("  VDRL");
         vdrl.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         wr.setBackground(new java.awt.Color(255, 255, 255));
-        wr.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        wr.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         wr.setText("  WR");
         wr.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         HBsAg.setBackground(new java.awt.Color(255, 255, 255));
-        HBsAg.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        HBsAg.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         HBsAg.setText("  HBsAg");
         HBsAg.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         antihbs.setBackground(new java.awt.Color(255, 255, 255));
-        antihbs.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        antihbs.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         antihbs.setText("  Anti - HBs");
         antihbs.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         HbeAg.setBackground(new java.awt.Color(255, 255, 255));
-        HbeAg.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        HbeAg.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         HbeAg.setText("  Hbe Ag");
         HbeAg.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         antiHBe.setBackground(new java.awt.Color(255, 255, 255));
-        antiHBe.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        antiHBe.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         antiHBe.setText("  Anti - HBe");
         antiHBe.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         antiHBc.setBackground(new java.awt.Color(255, 255, 255));
-        antiHBc.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        antiHBc.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         antiHBc.setText("  Anti - HBc");
         antiHBc.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         antiHA.setBackground(new java.awt.Color(255, 255, 255));
-        antiHA.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        antiHA.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         antiHA.setText("  Anti - HA");
         antiHA.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         AFP.setBackground(new java.awt.Color(255, 255, 255));
-        AFP.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        AFP.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         AFP.setText("  AFP (alfa-fetoprotein)");
         AFP.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         EA.setBackground(new java.awt.Color(255, 255, 255));
-        EA.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        EA.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         EA.setText("  EA (carcing-embryonic Ag)");
         EA.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         IgG.setBackground(new java.awt.Color(255, 255, 255));
-        IgG.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
-        IgG.setText("  Imunoglobulin : IgG");
+        IgG.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        IgG.setText("  Imunoglobulin :                  IgG");
         IgG.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         IgA.setBackground(new java.awt.Color(255, 255, 255));
-        IgA.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
-        IgA.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        IgA.setText(" IgA");
+        IgA.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        IgA.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        IgA.setText("<html>IgA&nbsp;</html>");
         IgA.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         IgM.setBackground(new java.awt.Color(255, 255, 255));
-        IgM.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
-        IgM.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        IgM.setText(" IgM");
+        IgM.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        IgM.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        IgM.setText("<html>IgM&nbsp;</html>");
         IgM.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         IgE.setBackground(new java.awt.Color(255, 255, 255));
-        IgE.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
-        IgE.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        IgE.setText(" IgE");
+        IgE.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        IgE.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        IgE.setText("<html>IgE&nbsp;</html>");
         IgE.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         hasil1.setBackground(new java.awt.Color(255, 255, 255));
@@ -2125,12 +2125,12 @@ private void loadLayanan() {
 
         rbtnTPHANeg.setBackground(new java.awt.Color(255, 255, 255));
         groupTPHA.add(rbtnTPHANeg);
-        rbtnTPHANeg.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        rbtnTPHANeg.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         rbtnTPHANeg.setText("Negative");
 
         rbtnTPHAPos.setBackground(new java.awt.Color(255, 255, 255));
         groupTPHA.add(rbtnTPHAPos);
-        rbtnTPHAPos.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        rbtnTPHAPos.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         rbtnTPHAPos.setText("Positive");
         rbtnTPHAPos.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -2140,12 +2140,12 @@ private void loadLayanan() {
 
         rbtnVDRLNeg.setBackground(new java.awt.Color(255, 255, 255));
         groupVDRL.add(rbtnVDRLNeg);
-        rbtnVDRLNeg.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        rbtnVDRLNeg.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         rbtnVDRLNeg.setText("Negative");
 
         rbtnVDRLPos.setBackground(new java.awt.Color(255, 255, 255));
         groupVDRL.add(rbtnVDRLPos);
-        rbtnVDRLPos.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        rbtnVDRLPos.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         rbtnVDRLPos.setText("Positive");
         rbtnVDRLPos.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -2155,25 +2155,25 @@ private void loadLayanan() {
 
         rbtnWRNeg.setBackground(new java.awt.Color(255, 255, 255));
         groupWR.add(rbtnWRNeg);
-        rbtnWRNeg.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        rbtnWRNeg.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         rbtnWRNeg.setText("Negative");
 
         rbtnWRPos.setBackground(new java.awt.Color(255, 255, 255));
         groupWR.add(rbtnWRPos);
-        rbtnWRPos.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        rbtnWRPos.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         rbtnWRPos.setText("Positive");
 
         rbtnHBsAgNeg.setBackground(new java.awt.Color(255, 255, 255));
         groupHBsAg.add(rbtnHBsAgNeg);
-        rbtnHBsAgNeg.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        rbtnHBsAgNeg.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         rbtnHBsAgNeg.setText("Negative");
 
         rbtnHBsAgPos.setBackground(new java.awt.Color(255, 255, 255));
         groupHBsAg.add(rbtnHBsAgPos);
-        rbtnHBsAgPos.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        rbtnHBsAgPos.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         rbtnHBsAgPos.setText("Positive");
 
-        cmbAntiHBs.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cmbAntiHBs.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         cmbAntiHBs.setMaximumRowCount(40);
         cmbAntiHBs.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]1/1", "[+]1/2", "[+]1/3", "[+]1/4", "[+]1/5", "[+]1/6", "[+]1/7", "[+]1/8", "[+]1/9", "[+]1/10", "[+]1/11", "[+]1/12", "[+]1/13", "[+]1/14", "[+]1/15", "[+]1/16", "[+]1/100", "[+]1/200", "[+]1/300", "[+]1/400", "[+]1/500", "[+]1/600", "[+]1/700", "[+]1/800", "[+]1/1900", "[+]1/1000", "[+]1/1100", "[+]1/1200", "[+]1/1300", "[+]1/1400", "[+]1/1500", "[+]1/1600", "[+]1/1700", "[+]1/1800", "[+]1/1900", "[+]1/2000" }));
         cmbAntiHBs.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
@@ -2183,76 +2183,76 @@ private void loadLayanan() {
             }
         });
 
-        cmbHbeAg.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cmbHbeAg.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         cmbHbeAg.setMaximumRowCount(40);
         cmbHbeAg.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]1/1", "[+]1/2", "[+]1/3", "[+]1/4", "[+]1/5", "[+]1/6", "[+]1/7", "[+]1/8", "[+]1/9", "[+]1/10", "[+]1/11", "[+]1/12", "[+]1/13", "[+]1/14", "[+]1/15", "[+]1/16", "[+]1/100", "[+]1/200", "[+]1/300", "[+]1/400", "[+]1/500", "[+]1/600", "[+]1/700", "[+]1/800", "[+]1/1900", "[+]1/1000", "[+]1/1100", "[+]1/1200", "[+]1/1300", "[+]1/1400", "[+]1/1500", "[+]1/1600", "[+]1/1700", "[+]1/1800", "[+]1/1900", "[+]1/2000" }));
         cmbHbeAg.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
 
-        cmbAntiHBe.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cmbAntiHBe.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         cmbAntiHBe.setMaximumRowCount(40);
         cmbAntiHBe.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]1/1", "[+]1/2", "[+]1/3", "[+]1/4", "[+]1/5", "[+]1/6", "[+]1/7", "[+]1/8", "[+]1/9", "[+]1/10", "[+]1/11", "[+]1/12", "[+]1/13", "[+]1/14", "[+]1/15", "[+]1/16", "[+]1/100", "[+]1/200", "[+]1/300", "[+]1/400", "[+]1/500", "[+]1/600", "[+]1/700", "[+]1/800", "[+]1/1900", "[+]1/1000", "[+]1/1100", "[+]1/1200", "[+]1/1300", "[+]1/1400", "[+]1/1500", "[+]1/1600", "[+]1/1700", "[+]1/1800", "[+]1/1900", "[+]1/2000" }));
         cmbAntiHBe.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
 
-        cmbAntiHBc.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cmbAntiHBc.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         cmbAntiHBc.setMaximumRowCount(40);
         cmbAntiHBc.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]1/1", "[+]1/2", "[+]1/3", "[+]1/4", "[+]1/5", "[+]1/6", "[+]1/7", "[+]1/8", "[+]1/9", "[+]1/10", "[+]1/11", "[+]1/12", "[+]1/13", "[+]1/14", "[+]1/15", "[+]1/16", "[+]1/100", "[+]1/200", "[+]1/300", "[+]1/400", "[+]1/500", "[+]1/600", "[+]1/700", "[+]1/800", "[+]1/1900", "[+]1/1000", "[+]1/1100", "[+]1/1200", "[+]1/1300", "[+]1/1400", "[+]1/1500", "[+]1/1600", "[+]1/1700", "[+]1/1800", "[+]1/1900", "[+]1/2000" }));
         cmbAntiHBc.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
 
-        cmbAntiHA.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cmbAntiHA.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         cmbAntiHA.setMaximumRowCount(40);
         cmbAntiHA.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]/Negative", "[+]1/1", "[+]1/2", "[+]1/3", "[+]1/4", "[+]1/5", "[+]1/6", "[+]1/7", "[+]1/8", "[+]1/9", "[+]1/10", "[+]1/11", "[+]1/12", "[+]1/13", "[+]1/14", "[+]1/15", "[+]1/16", "[+]1/100", "[+]1/200", "[+]1/300", "[+]1/400", "[+]1/500", "[+]1/600", "[+]1/700", "[+]1/800", "[+]1/1900", "[+]1/1000", "[+]1/1100", "[+]1/1200", "[+]1/1300", "[+]1/1400", "[+]1/1500", "[+]1/1600", "[+]1/1700", "[+]1/1800", "[+]1/1900", "[+]1/2000" }));
         cmbAntiHA.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
 
-        txtAFP.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        txtAFP.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         txtAFP.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
-        txtEA.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        txtEA.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         txtEA.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
-        txtIgG.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        txtIgG.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         txtIgG.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
-        txtIgA.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        txtIgA.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         txtIgA.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
-        txtIgM.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        txtIgM.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         txtIgM.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
-        txtIgE.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        txtIgE.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         txtIgE.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         ngAFP.setBackground(new java.awt.Color(255, 255, 255));
-        ngAFP.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        ngAFP.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         ngAFP.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         ngAFP.setText("N : < 15 ng/ml");
         ngAFP.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         ugEA.setBackground(new java.awt.Color(255, 255, 255));
-        ugEA.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        ugEA.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         ugEA.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         ugEA.setText("< 7.5 ug/l");
         ugEA.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         mgIgG.setBackground(new java.awt.Color(255, 255, 255));
-        mgIgG.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        mgIgG.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         mgIgG.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         mgIgG.setText("N:800-1800 mg/dl");
         mgIgG.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         mgIgA.setBackground(new java.awt.Color(255, 255, 255));
-        mgIgA.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        mgIgA.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         mgIgA.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         mgIgA.setText("90-450 mg/dl ");
         mgIgA.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         mgIgM.setBackground(new java.awt.Color(255, 255, 255));
-        mgIgM.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        mgIgM.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         mgIgM.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         mgIgM.setText("80-280 md/dl ");
         mgIgM.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         mgIgE.setBackground(new java.awt.Color(255, 255, 255));
-        mgIgE.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        mgIgE.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         mgIgE.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         mgIgE.setText("<700 IU/ml ");
         mgIgE.setToolTipText("");
@@ -2264,134 +2264,134 @@ private void loadLayanan() {
         pemeriksaan2.setText("PEMERIKSAAN");
 
         typhusH.setBackground(new java.awt.Color(255, 255, 255));
-        typhusH.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
-        typhusH.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        typhusH.setText("  Widel : Typhus              H  ");
+        typhusH.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        typhusH.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        typhusH.setText("  Widel :           Typhus              H  ");
         typhusH.setToolTipText("");
         typhusH.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         paraAH.setBackground(new java.awt.Color(255, 255, 255));
-        paraAH.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
-        paraAH.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        paraAH.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        paraAH.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         paraAH.setText("Paratyphus A H  ");
         paraAH.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         paraBH.setBackground(new java.awt.Color(255, 255, 255));
-        paraBH.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
-        paraBH.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        paraBH.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        paraBH.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         paraBH.setText("Paratyphus B H  ");
         paraBH.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         paraCH.setBackground(new java.awt.Color(255, 255, 255));
-        paraCH.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
-        paraCH.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        paraCH.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        paraCH.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         paraCH.setText("Paratyphus C H  ");
         paraCH.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         typhusO.setBackground(new java.awt.Color(255, 255, 255));
-        typhusO.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
-        typhusO.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        typhusO.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        typhusO.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         typhusO.setText("Typhus        O  ");
         typhusO.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         paraAO.setBackground(new java.awt.Color(255, 255, 255));
-        paraAO.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
-        paraAO.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        paraAO.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        paraAO.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         paraAO.setText("Paratyphus A O  ");
         paraAO.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         paraBO.setBackground(new java.awt.Color(255, 255, 255));
-        paraBO.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
-        paraBO.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        paraBO.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        paraBO.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         paraBO.setText("Paratyphus B O  ");
         paraBO.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         asto.setBackground(new java.awt.Color(255, 255, 255));
-        asto.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
-        asto.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        asto.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        asto.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         asto.setText("  ASTO");
         asto.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         raf.setBackground(new java.awt.Color(255, 255, 255));
-        raf.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        raf.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         raf.setText("  RAF (factor-rheumatoid)");
         raf.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         crp.setBackground(new java.awt.Color(255, 255, 255));
-        crp.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        crp.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         crp.setText("  CRP (C-reactive protein)");
         crp.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         t4.setBackground(new java.awt.Color(255, 255, 255));
-        t4.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        t4.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         t4.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         t4.setText("  T4");
         t4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         t3uptake.setBackground(new java.awt.Color(255, 255, 255));
-        t3uptake.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        t3uptake.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         t3uptake.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         t3uptake.setText("  T3 up-take");
         t3uptake.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         t3.setBackground(new java.awt.Color(255, 255, 255));
-        t3.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        t3.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         t3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         t3.setText("  T3");
         t3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         tsh.setBackground(new java.awt.Color(255, 255, 255));
-        tsh.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        tsh.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         tsh.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         tsh.setText("  TSH");
         tsh.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         ft1.setBackground(new java.awt.Color(255, 255, 255));
-        ft1.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        ft1.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         ft1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         ft1.setText("  FT I (free thyroxine index)");
         ft1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
-        cmbTyphusH.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cmbTyphusH.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         cmbTyphusH.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]Negatif", "[+]1/80", "[+]1/160", "[+]1/240", "[+]1/320" }));
         cmbTyphusH.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
 
-        cmbParatyphusAH.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cmbParatyphusAH.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         cmbParatyphusAH.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]Negatif", "[+]1/80", "[+]1/160", "[+]1/240", "[+]1/320" }));
         cmbParatyphusAH.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
 
-        cmbParatyphusBH.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cmbParatyphusBH.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         cmbParatyphusBH.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]Negatif", "[+]1/80", "[+]1/160", "[+]1/240", "[+]1/320" }));
         cmbParatyphusBH.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
 
-        cmbParatyphusCH.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cmbParatyphusCH.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         cmbParatyphusCH.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]Negatif", "[+]1/80", "[+]1/160", "[+]1/240", "[+]1/320" }));
         cmbParatyphusCH.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
 
-        cmbTyphusO.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cmbTyphusO.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         cmbTyphusO.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]Negatif", "[+]1/80", "[+]1/160", "[+]1/240", "[+]1/320" }));
         cmbTyphusO.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
 
-        cmbParatyphusAO.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cmbParatyphusAO.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         cmbParatyphusAO.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "[-]Negatif", "[+]1/80", "[+]1/160", "[+]1/240", "[+]1/320" }));
         cmbParatyphusAO.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
 
-        txtASTO.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        txtASTO.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         txtASTO.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         rbtnCRPPos.setBackground(new java.awt.Color(255, 255, 255));
         groupCRP.add(rbtnCRPPos);
-        rbtnCRPPos.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        rbtnCRPPos.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         rbtnCRPPos.setText("Positive");
 
         rbtnCRPNeg.setBackground(new java.awt.Color(255, 255, 255));
         groupCRP.add(rbtnCRPNeg);
-        rbtnCRPNeg.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        rbtnCRPNeg.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         rbtnCRPNeg.setText("Negative");
 
         rbtnRAfNeg.setBackground(new java.awt.Color(255, 255, 255));
         groupRAF.add(rbtnRAfNeg);
-        rbtnRAfNeg.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        rbtnRAfNeg.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         rbtnRAfNeg.setText("Negative");
         rbtnRAfNeg.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -2401,50 +2401,50 @@ private void loadLayanan() {
 
         rbtnRAfPos.setBackground(new java.awt.Color(255, 255, 255));
         groupRAF.add(rbtnRAfPos);
-        rbtnRAfPos.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        rbtnRAfPos.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         rbtnRAfPos.setText("Positive");
 
-        txtT4.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        txtT4.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         txtT4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
-        txtT3Uptake.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        txtT3Uptake.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         txtT3Uptake.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
-        txtFTI.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        txtFTI.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         txtFTI.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
-        txtT3.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        txtT3.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         txtT3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
-        txtTSH.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        txtTSH.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         txtTSH.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabelt4.setBackground(new java.awt.Color(255, 255, 255));
-        jLabelt4.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabelt4.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         jLabelt4.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabelt4.setText("  N : 5 - 13 ug/dl");
         jLabelt4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabelT3up.setBackground(new java.awt.Color(255, 255, 255));
-        jLabelT3up.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabelT3up.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         jLabelT3up.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabelT3up.setText("  23 - 32 %");
         jLabelT3up.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabelFT.setBackground(new java.awt.Color(255, 255, 255));
-        jLabelFT.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabelFT.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         jLabelFT.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabelFT.setText("  1.2 - 4.2");
         jLabelFT.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabelT3.setBackground(new java.awt.Color(255, 255, 255));
-        jLabelT3.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabelT3.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         jLabelT3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabelT3.setText("  0.6 - 2.4 ng/ml");
         jLabelT3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabelTSH.setBackground(new java.awt.Color(255, 255, 255));
-        jLabelTSH.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabelTSH.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         jLabelTSH.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabelTSH.setText("  <7 ulu/ml");
         jLabelTSH.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
@@ -2455,7 +2455,7 @@ private void loadLayanan() {
         hasil2.setText("HASIL");
 
         sv_serologi.setBackground(new java.awt.Color(0, 255, 0));
-        sv_serologi.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        sv_serologi.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
         sv_serologi.setText("SAVE");
         sv_serologi.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         sv_serologi.setBorderPainted(false);
@@ -2466,7 +2466,7 @@ private void loadLayanan() {
         });
 
         cn_serologi.setBackground(new java.awt.Color(255, 102, 102));
-        cn_serologi.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        cn_serologi.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
         cn_serologi.setText("CANCEL");
         cn_serologi.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         cn_serologi.setBorderPainted(false);
@@ -2481,7 +2481,7 @@ private void loadLayanan() {
         cmbParatyphusBO.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
 
         jLabelASTO.setBackground(new java.awt.Color(255, 255, 255));
-        jLabelASTO.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
+        jLabelASTO.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
         jLabelASTO.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabelASTO.setText("N : <2000 S Todd  ");
         jLabelASTO.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
