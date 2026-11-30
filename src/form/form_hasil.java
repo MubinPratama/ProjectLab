@@ -991,7 +991,7 @@ private void loadLayanan() {
 
         jLabel357.setBackground(new java.awt.Color(255, 255, 255));
         jLabel357.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel357.setText("<html>&nbsp;Nitrit</html>");
+        jLabel357.setText("Nitrit");
         jLabel357.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         jLabel357.setFocusable(false);
         jLabel357.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
@@ -1376,7 +1376,7 @@ private void loadLayanan() {
 
         jLabel199.setBackground(new java.awt.Color(255, 255, 255));
         jLabel199.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel199.setText("<html>13-16 (Laki)<br>12-14 (Perem) g/dl</html>");
+        jLabel199.setText("<html>&nbsp;13-16 (Laki)<br>&nbsp;12-14 (Perem) g/dl</html>");
         jLabel199.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel184.setBackground(new java.awt.Color(255, 255, 255));
@@ -1416,62 +1416,67 @@ private void loadLayanan() {
 
         jLabel191.setBackground(new java.awt.Color(255, 255, 255));
         jLabel191.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel191.setText("<html>&nbsp;Hitung Jenis : <br>&nbsp;basofil</html>");
+        jLabel191.setText("<html>&nbsp;Hitung Jenis : basofil</html>");
         jLabel191.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel192.setBackground(new java.awt.Color(255, 255, 255));
         jLabel192.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel192.setText("Eosinofil");
+        jLabel192.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        jLabel192.setText("<html>Eosinofil&nbsp;</html>");
         jLabel192.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel193.setBackground(new java.awt.Color(255, 255, 255));
         jLabel193.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel193.setText("Batang");
+        jLabel193.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        jLabel193.setText("<html>&nbsp;Batang&nbsp;</html>");
         jLabel193.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel194.setBackground(new java.awt.Color(255, 255, 255));
         jLabel194.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel194.setText("Segmen");
+        jLabel194.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        jLabel194.setText("<html>&nbsp;Segmen&nbsp;</html>");
         jLabel194.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel195.setBackground(new java.awt.Color(255, 255, 255));
         jLabel195.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel195.setText("Limfosit");
+        jLabel195.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        jLabel195.setText("<html>&nbsp;Limfosit&nbsp;</html>");
         jLabel195.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel196.setBackground(new java.awt.Color(255, 255, 255));
         jLabel196.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel196.setText("Monosit");
+        jLabel196.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        jLabel196.setText("<html>&nbsp;Monosit&nbsp;</html>");
         jLabel196.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel200.setBackground(new java.awt.Color(255, 255, 255));
         jLabel200.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel200.setText("<html>40-48 (Laki)<br>37-43 (Perem) Vol%</html>");
+        jLabel200.setText("<html>&nbsp;40-48 (Laki)<br>&nbsp;37-43 (Perem) Vol%</html>");
         jLabel200.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel201.setBackground(new java.awt.Color(255, 255, 255));
         jLabel201.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel201.setText("<html>4.5-5.5 (Laki)<br>4-5 (Perem) Juta/ul</html>");
+        jLabel201.setText("<html>&nbsp;4.5-5.5 (Laki)<br>&nbsp;4-5 (Perem) Juta/ul</html>");
         jLabel201.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel202.setBackground(new java.awt.Color(255, 255, 255));
         jLabel202.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel202.setText("82 - 92 u3");
+        jLabel202.setText("<html>&nbsp;82 - 92 u3</html>");
         jLabel202.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel203.setBackground(new java.awt.Color(255, 255, 255));
         jLabel203.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel203.setText("27 - 31 pg");
+        jLabel203.setText("<html>&nbsp;27 - 31 pg</html>");
         jLabel203.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel204.setBackground(new java.awt.Color(255, 255, 255));
         jLabel204.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel204.setText("32 - 36 %");
+        jLabel204.setText("<html>&nbsp;27 - 31 pg</html>");
         jLabel204.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel205.setBackground(new java.awt.Color(255, 255, 255));
         jLabel205.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel205.setText("<html>5-15/1000 eritrosit<br>25000-75000</html>");
+        jLabel205.setText("<html>&nbsp;5-15/1000 eritrosit<br>&nbsp;25000-75000</html>");
         jLabel205.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel206.setBackground(new java.awt.Color(255, 255, 255));
@@ -1526,7 +1531,7 @@ private void loadLayanan() {
 
         jLabel219.setBackground(new java.awt.Color(255, 255, 255));
         jLabel219.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel219.setText("<html>&lt;<10 mm/setelah (Laki)<br>&lt;<15 1jam (Per)");
+        jLabel219.setText("<html>&nbsp;&lt;<10 mm/setelah (Laki)<br>&nbsp;&lt;<15 1jam (Per)");
         jLabel219.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel220.setBackground(new java.awt.Color(255, 255, 255));
@@ -1536,7 +1541,7 @@ private void loadLayanan() {
 
         jLabel221.setBackground(new java.awt.Color(255, 255, 255));
         jLabel221.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel221.setText("<html>300-800/100 lapangan<br>150000-350000/ul</html>");
+        jLabel221.setText("<html>&nbsp;300-800/100 lapangan<br>&nbsp;150000-350000/ul</html>");
         jLabel221.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel222.setBackground(new java.awt.Color(255, 255, 255));
@@ -1556,7 +1561,7 @@ private void loadLayanan() {
 
         jLabel225.setBackground(new java.awt.Color(255, 255, 255));
         jLabel225.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel225.setText("<html>Ice-While<br>&nbsp;10-15 menit</html>");
+        jLabel225.setText("<html>&nbsp;Ice-While<br>&nbsp;10-15 menit</html>");
         jLabel225.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel226.setBackground(new java.awt.Color(255, 255, 255));
@@ -1566,7 +1571,7 @@ private void loadLayanan() {
 
         jLabel227.setBackground(new java.awt.Color(255, 255, 255));
         jLabel227.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel227.setText("<html>Quick<br>&nbsp;11-14 detik</html>");
+        jLabel227.setText("<html>&nbsp;Quick<br>&nbsp;11-14 detik</html>");
         jLabel227.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel228.setBackground(new java.awt.Color(255, 255, 255));
@@ -1576,7 +1581,7 @@ private void loadLayanan() {
 
         jLabel229.setBackground(new java.awt.Color(255, 255, 255));
         jLabel229.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
-        jLabel229.setText("<html>Rumpel<br>&nbsp;<10 Poteciae</html>");
+        jLabel229.setText("<html>&nbsp;Rumpel<br>&nbsp;<10 Poteciae</html>");
         jLabel229.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel230.setBackground(new java.awt.Color(255, 255, 255));

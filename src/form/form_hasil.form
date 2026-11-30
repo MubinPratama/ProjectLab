@@ -1345,7 +1345,7 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="12" style="0"/>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&amp;nbsp;Nitrit&lt;/html&gt;"/>
+                                    <Property name="text" type="java.lang.String" value="Nitrit"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder/>
@@ -2122,7 +2122,7 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="12" style="0"/>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;13-16 (Laki)&lt;br&gt;12-14 (Perem) g/dl&lt;/html&gt;"/>
+                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&amp;nbsp;13-16 (Laki)&lt;br&gt;&amp;nbsp;12-14 (Perem) g/dl&lt;/html&gt;"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder/>
@@ -2250,7 +2250,7 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="12" style="0"/>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&amp;nbsp;Hitung Jenis : &lt;br&gt;&amp;nbsp;basofil&lt;/html&gt;"/>
+                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&amp;nbsp;Hitung Jenis : basofil&lt;/html&gt;"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder/>
@@ -2269,7 +2269,8 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="12" style="0"/>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="Eosinofil"/>
+                                    <Property name="horizontalAlignment" type="int" value="4"/>
+                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;Eosinofil&amp;nbsp;&lt;/html&gt;"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder/>
@@ -2285,7 +2286,8 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="12" style="0"/>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="Batang"/>
+                                    <Property name="horizontalAlignment" type="int" value="4"/>
+                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&amp;nbsp;Batang&amp;nbsp;&lt;/html&gt;"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder/>
@@ -2301,7 +2303,8 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="12" style="0"/>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="Segmen"/>
+                                    <Property name="horizontalAlignment" type="int" value="4"/>
+                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&amp;nbsp;Segmen&amp;nbsp;&lt;/html&gt;"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder/>
@@ -2317,7 +2320,8 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="12" style="0"/>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="Limfosit"/>
+                                    <Property name="horizontalAlignment" type="int" value="4"/>
+                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&amp;nbsp;Limfosit&amp;nbsp;&lt;/html&gt;"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder/>
@@ -2333,7 +2337,8 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="12" style="0"/>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="Monosit"/>
+                                    <Property name="horizontalAlignment" type="int" value="4"/>
+                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&amp;nbsp;Monosit&amp;nbsp;&lt;/html&gt;"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder/>
@@ -2349,7 +2354,7 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="12" style="0"/>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;40-48 (Laki)&lt;br&gt;37-43 (Perem) Vol%&lt;/html&gt;"/>
+                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&amp;nbsp;40-48 (Laki)&lt;br&gt;&amp;nbsp;37-43 (Perem) Vol%&lt;/html&gt;"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder/>
@@ -2365,7 +2370,7 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="12" style="0"/>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;4.5-5.5 (Laki)&lt;br&gt;4-5 (Perem) Juta/ul&lt;/html&gt;"/>
+                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&amp;nbsp;4.5-5.5 (Laki)&lt;br&gt;&amp;nbsp;4-5 (Perem) Juta/ul&lt;/html&gt;"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder/>
@@ -2381,7 +2386,7 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="12" style="0"/>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="82 - 92 u3"/>
+                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&amp;nbsp;82 - 92 u3&lt;/html&gt;"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder/>
@@ -2397,7 +2402,7 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="12" style="0"/>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="27 - 31 pg"/>
+                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&amp;nbsp;27 - 31 pg&lt;/html&gt;"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder/>
@@ -2413,7 +2418,7 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="12" style="0"/>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="32 - 36 %"/>
+                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&amp;nbsp;27 - 31 pg&lt;/html&gt;"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder/>
@@ -2429,7 +2434,7 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="12" style="0"/>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;5-15/1000 eritrosit&lt;br&gt;25000-75000&lt;/html&gt;"/>
+                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&amp;nbsp;5-15/1000 eritrosit&lt;br&gt;&amp;nbsp;25000-75000&lt;/html&gt;"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder/>
@@ -2605,7 +2610,7 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="12" style="0"/>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&amp;lt;&lt;10 mm/setelah (Laki)&lt;br&gt;&amp;lt;&lt;15 1jam (Per)"/>
+                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&amp;nbsp;&amp;lt;&lt;10 mm/setelah (Laki)&lt;br&gt;&amp;nbsp;&amp;lt;&lt;15 1jam (Per)"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder/>
@@ -2637,7 +2642,7 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="12" style="0"/>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;300-800/100 lapangan&lt;br&gt;150000-350000/ul&lt;/html&gt;"/>
+                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&amp;nbsp;300-800/100 lapangan&lt;br&gt;&amp;nbsp;150000-350000/ul&lt;/html&gt;"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder/>
@@ -2701,7 +2706,7 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="12" style="0"/>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;Ice-While&lt;br&gt;&amp;nbsp;10-15 menit&lt;/html&gt;"/>
+                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&amp;nbsp;Ice-While&lt;br&gt;&amp;nbsp;10-15 menit&lt;/html&gt;"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder/>
@@ -2733,7 +2738,7 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="12" style="0"/>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;Quick&lt;br&gt;&amp;nbsp;11-14 detik&lt;/html&gt;"/>
+                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&amp;nbsp;Quick&lt;br&gt;&amp;nbsp;11-14 detik&lt;/html&gt;"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder/>
@@ -2765,7 +2770,7 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="12" style="0"/>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;Rumpel&lt;br&gt;&amp;nbsp;&lt;10 Poteciae&lt;/html&gt;"/>
+                                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&amp;nbsp;Rumpel&lt;br&gt;&amp;nbsp;&lt;10 Poteciae&lt;/html&gt;"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                                         <LineBorder/>
