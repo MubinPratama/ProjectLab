@@ -278,7 +278,7 @@
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="102" alignment="0" attributes="0">
                                       <Component id="jPanel10" min="-2" max="-2" attributes="0"/>
-                                      <EmptySpace min="0" pref="122" max="32767" attributes="0"/>
+                                      <EmptySpace min="0" pref="150" max="32767" attributes="0"/>
                                   </Group>
                               </Group>
                             </DimensionLayout>
@@ -1636,7 +1636,7 @@
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="102" alignment="0" attributes="0">
                                       <Component id="jPanel7" min="-2" max="-2" attributes="0"/>
-                                      <EmptySpace min="0" pref="88" max="32767" attributes="0"/>
+                                      <EmptySpace min="0" pref="116" max="32767" attributes="0"/>
                                   </Group>
                               </Group>
                             </DimensionLayout>
@@ -3247,7 +3247,7 @@
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="102" alignment="0" attributes="0">
                                       <Component id="jPanel9" min="-2" max="-2" attributes="0"/>
-                                      <EmptySpace min="0" pref="41" max="32767" attributes="0"/>
+                                      <EmptySpace min="0" pref="69" max="32767" attributes="0"/>
                                   </Group>
                               </Group>
                             </DimensionLayout>
@@ -8001,7 +8001,7 @@
                                     <Property name="text" type="java.lang.String" value="Gula Darah"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder/>
+                                        <LineBorder thickness="2"/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -8015,7 +8015,7 @@
                                     <Property name="text" type="java.lang.String" value="&lt;html&gt;&#xa;Darah&lt;br&gt;[mg/dl]&#xa;&lt;/html&gt;"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder/>
+                                        <LineBorder thickness="2"/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -8503,10 +8503,10 @@
                                       <Font name="Georgia" size="14" style="1"/>
                                     </Property>
                                     <Property name="horizontalAlignment" type="int" value="0"/>
-                                    <Property name="text" type="java.lang.String" value="&lt;html&gt; ENZIM Cara Kinetik [optimised UV] 37 Cel &lt;/html&gt;"/>
+                                    <Property name="text" type="java.lang.String" value=" ENZIM              Cara Kinetik [optimised UV] 37 Cel&#xa;"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder/>
+                                        <LineBorder thickness="2"/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -9204,10 +9204,10 @@
                                       <Font name="Georgia" size="14" style="1"/>
                                     </Property>
                                     <Property name="horizontalAlignment" type="int" value="0"/>
-                                    <Property name="text" type="java.lang.String" value="&lt;html&gt; ENZIM Cara Kinetik [optimised UV] 25 Cel &lt;/html&gt;"/>
+                                    <Property name="text" type="java.lang.String" value=" ENZIM         Cara Kinetik [optimised UV] 25 Cel"/>
                                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder/>
+                                        <LineBorder thickness="2"/>
                                       </Border>
                                     </Property>
                                   </Properties>
@@ -9413,17 +9413,14 @@
                           <Layout>
                             <DimensionLayout dim="0">
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Group type="102" alignment="0" attributes="0">
-                                      <Component id="jPanel8" min="-2" max="-2" attributes="0"/>
-                                      <EmptySpace min="0" pref="28" max="32767" attributes="0"/>
-                                  </Group>
+                                  <Component id="jPanel8" alignment="0" max="32767" attributes="0"/>
                               </Group>
                             </DimensionLayout>
                             <DimensionLayout dim="1">
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="102" alignment="0" attributes="0">
                                       <Component id="jPanel8" min="-2" max="-2" attributes="0"/>
-                                      <EmptySpace min="0" pref="412" max="32767" attributes="0"/>
+                                      <EmptySpace min="0" pref="382" max="32767" attributes="0"/>
                                   </Group>
                               </Group>
                             </DimensionLayout>
@@ -9441,9 +9438,9 @@
                                   <Group type="103" groupAlignment="0" attributes="0">
                                       <Component id="jLabel318" max="32767" attributes="0"/>
                                       <Group type="102" alignment="0" attributes="0">
-                                          <EmptySpace max="-2" attributes="0"/>
-                                          <Group type="103" groupAlignment="0" attributes="0">
-                                              <Group type="102" attributes="0">
+                                          <EmptySpace pref="36" max="32767" attributes="0"/>
+                                          <Group type="103" groupAlignment="1" attributes="0">
+                                              <Group type="102" alignment="1" attributes="0">
                                                   <Group type="103" groupAlignment="0" attributes="0">
                                                       <Component id="jLabel299" alignment="0" min="-2" pref="86" max="-2" attributes="0"/>
                                                       <Group type="103" alignment="0" groupAlignment="2" attributes="0">
@@ -9477,100 +9474,119 @@
                                                           <Component id="TKonsistensi" min="-2" pref="145" max="-2" attributes="0"/>
                                                       </Group>
                                                   </Group>
-                                                  <EmptySpace pref="32" max="32767" attributes="0"/>
+                                                  <EmptySpace pref="21" max="32767" attributes="0"/>
                                                   <Group type="103" groupAlignment="0" attributes="0">
                                                       <Group type="102" attributes="0">
                                                           <Component id="jLabel301" min="-2" pref="162" max="-2" attributes="0"/>
                                                           <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>
                                                           <Component id="jLabel310" min="-2" pref="145" max="-2" attributes="0"/>
                                                       </Group>
-                                                      <Group type="102" attributes="0">
-                                                          <Group type="103" groupAlignment="2" attributes="0">
-                                                              <Component id="jLabel302" alignment="2" min="-2" pref="162" max="-2" attributes="0"/>
-                                                              <Component id="jLabel303" alignment="2" min="-2" pref="162" max="-2" attributes="0"/>
-                                                              <Component id="jLabel304" alignment="2" min="-2" pref="162" max="-2" attributes="0"/>
-                                                              <Component id="jLabel305" alignment="2" min="-2" pref="162" max="-2" attributes="0"/>
-                                                              <Component id="jLabel306" alignment="2" min="-2" pref="162" max="-2" attributes="0"/>
-                                                              <Component id="jLabel307" alignment="2" min="-2" pref="162" max="-2" attributes="0"/>
-                                                              <Component id="jLabel308" alignment="2" min="-2" pref="162" max="-2" attributes="0"/>
-                                                              <Component id="jLabel309" alignment="2" min="-2" pref="162" max="-2" attributes="0"/>
-                                                          </Group>
-                                                          <EmptySpace max="-2" attributes="0"/>
-                                                          <Group type="103" groupAlignment="1" attributes="0">
-                                                              <Group type="103" alignment="1" groupAlignment="0" max="-2" attributes="0">
+                                                      <Group type="103" alignment="0" groupAlignment="1" attributes="0">
+                                                          <Group type="102" alignment="0" attributes="0">
+                                                              <Group type="103" groupAlignment="0" attributes="0">
+                                                                  <Group type="103" groupAlignment="0" attributes="0">
+                                                                      <Group type="103" groupAlignment="2" attributes="0">
+                                                                          <Component id="jLabel304" alignment="2" min="-2" pref="162" max="-2" attributes="0"/>
+                                                                          <Component id="jLabel305" alignment="2" min="-2" pref="162" max="-2" attributes="0"/>
+                                                                      </Group>
+                                                                      <Component id="jLabel303" alignment="1" min="-2" pref="162" max="-2" attributes="0"/>
+                                                                  </Group>
+                                                                  <Component id="jLabel306" alignment="1" min="-2" pref="162" max="-2" attributes="0"/>
+                                                                  <Component id="jLabel307" alignment="1" min="-2" pref="162" max="-2" attributes="0"/>
+                                                                  <Component id="jLabel308" alignment="1" min="-2" pref="162" max="-2" attributes="0"/>
+                                                                  <Component id="jLabel309" alignment="1" min="-2" pref="162" max="-2" attributes="0"/>
+                                                              </Group>
+                                                              <EmptySpace max="-2" attributes="0"/>
+                                                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                                                   <Group type="102" alignment="1" attributes="0">
                                                                       <Component id="TEhistolyticaN" min="-2" pref="66" max="-2" attributes="0"/>
-                                                                      <EmptySpace max="-2" attributes="0"/>
-                                                                      <Component id="TEhistolyticaP" max="32767" attributes="0"/>
+                                                                      <EmptySpace max="32767" attributes="0"/>
+                                                                      <Component id="TEhistolyticaP" min="-2" pref="69" max="-2" attributes="0"/>
+                                                                  </Group>
+                                                                  <Group type="102" alignment="0" attributes="0">
+                                                                      <Component id="TEcoliN" min="-2" pref="66" max="-2" attributes="0"/>
+                                                                      <EmptySpace max="32767" attributes="0"/>
+                                                                      <Component id="TEcoliP" min="-2" pref="69" max="-2" attributes="0"/>
                                                                   </Group>
                                                                   <Group type="102" alignment="1" attributes="0">
-                                                                      <Component id="TEcoliN" min="-2" pref="66" max="-2" attributes="0"/>
-                                                                      <EmptySpace max="-2" attributes="0"/>
-                                                                      <Component id="TEcoliP" max="32767" attributes="0"/>
+                                                                      <Component id="TTelurcacingN" min="-2" pref="66" max="-2" attributes="0"/>
+                                                                      <EmptySpace max="32767" attributes="0"/>
+                                                                      <Component id="TTelurcacingP" min="-2" pref="69" max="-2" attributes="0"/>
                                                                   </Group>
-                                                                  <Component id="TEritrosit" alignment="0" max="32767" attributes="0"/>
-                                                                  <Component id="TLekosit" alignment="0" max="32767" attributes="0"/>
-                                                                  <Group type="102" alignment="0" attributes="0">
-                                                                      <Group type="103" groupAlignment="1" attributes="0">
-                                                                          <Component id="TLLN" max="32767" attributes="0"/>
-                                                                          <Component id="TTrichiurisN" max="32767" attributes="0"/>
-                                                                          <Component id="TAnkylotomaN" min="-2" pref="66" max="-2" attributes="0"/>
-                                                                      </Group>
-                                                                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                                                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                                                          <Component id="TTrichiurisP" alignment="0" max="32767" attributes="0"/>
-                                                                          <Component id="TAnkylotomaP" alignment="0" max="32767" attributes="0"/>
-                                                                          <Component id="TLLP" min="-2" pref="74" max="-2" attributes="0"/>
-                                                                      </Group>
-                                                                      <EmptySpace min="-2" pref="3" max="-2" attributes="0"/>
+                                                                  <Component id="TEritrosit" alignment="0" min="-2" pref="145" max="-2" attributes="0"/>
+                                                                  <Group type="102" attributes="0">
+                                                                      <Component id="TAnkylotomaN" min="-2" pref="66" max="-2" attributes="0"/>
+                                                                      <EmptySpace max="32767" attributes="0"/>
+                                                                      <Component id="TAnkylotomaP" min="-2" pref="69" max="-2" attributes="0"/>
+                                                                  </Group>
+                                                                  <Group type="102" attributes="0">
+                                                                      <Component id="TTrichiurisN" min="-2" pref="66" max="-2" attributes="0"/>
+                                                                      <EmptySpace max="32767" attributes="0"/>
+                                                                      <Component id="TTrichiurisP" min="-2" pref="69" max="-2" attributes="0"/>
+                                                                  </Group>
+                                                                  <Group type="102" attributes="0">
+                                                                      <Component id="TLLN" min="-2" pref="66" max="-2" attributes="0"/>
+                                                                      <EmptySpace max="32767" attributes="0"/>
+                                                                      <Component id="TLLP" min="-2" pref="69" max="-2" attributes="0"/>
                                                                   </Group>
                                                               </Group>
-                                                              <Group type="102" alignment="0" attributes="0">
-                                                                  <Component id="TTelurcacingN" min="-2" pref="66" max="-2" attributes="0"/>
-                                                                  <EmptySpace max="-2" attributes="0"/>
-                                                                  <Component id="TTelurcacingP" min="-2" pref="76" max="-2" attributes="0"/>
-                                                              </Group>
+                                                          </Group>
+                                                          <Group type="102" attributes="0">
+                                                              <Component id="jLabel302" min="-2" pref="162" max="-2" attributes="0"/>
+                                                              <EmptySpace min="-2" pref="4" max="-2" attributes="0"/>
+                                                              <Component id="TLekosit" min="-2" pref="145" max="-2" attributes="0"/>
                                                           </Group>
                                                       </Group>
                                                   </Group>
-                                                  <EmptySpace pref="33" max="32767" attributes="0"/>
-                                                  <Group type="103" groupAlignment="0" attributes="0">
-                                                      <Component id="jLabel313" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                      <Component id="jLabel314" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                      <Component id="jLabel315" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                      <Component id="jLabel316" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                      <Component id="jLabel317" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                                                      <Component id="jLabel311" min="-2" pref="170" max="-2" attributes="0"/>
-                                                  </Group>
-                                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                                  <Group type="103" groupAlignment="0" attributes="0">
-                                                      <Group type="102" alignment="0" attributes="0">
+                                                  <EmptySpace pref="22" max="32767" attributes="0"/>
+                                                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                                      <Group type="102" attributes="0">
                                                           <Group type="103" groupAlignment="0" attributes="0">
-                                                              <Component id="TAmylumN" alignment="0" min="-2" pref="66" max="-2" attributes="0"/>
-                                                              <Component id="TLemakN" alignment="0" min="-2" pref="66" max="-2" attributes="0"/>
+                                                              <Component id="jLabel313" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
+                                                              <Component id="jLabel311" min="-2" pref="170" max="-2" attributes="0"/>
+                                                          </Group>
+                                                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                                              <Group type="102" attributes="0">
+                                                                  <Component id="TAmylumN" min="-2" pref="66" max="-2" attributes="0"/>
+                                                                  <EmptySpace max="32767" attributes="0"/>
+                                                                  <Component id="TAmylumP" min="-2" pref="69" max="-2" attributes="0"/>
+                                                              </Group>
+                                                              <Component id="jLabel312" min="-2" pref="145" max="-2" attributes="0"/>
+                                                          </Group>
+                                                      </Group>
+                                                      <Group type="102" attributes="0">
+                                                          <Group type="103" groupAlignment="0" attributes="0">
+                                                              <Component id="jLabel315" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
+                                                              <Component id="jLabel316" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
+                                                              <Component id="jLabel317" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
+                                                              <Component id="jLabel314" alignment="1" min="-2" pref="170" max="-2" attributes="0"/>
+                                                          </Group>
+                                                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                                          <Group type="103" groupAlignment="0" attributes="0">
                                                               <Component id="TSeratN" alignment="0" min="-2" pref="66" max="-2" attributes="0"/>
                                                               <Component id="TSeratototN" alignment="0" min="-2" pref="66" max="-2" attributes="0"/>
                                                               <Component id="TDarahsamarN" alignment="0" min="-2" pref="66" max="-2" attributes="0"/>
+                                                              <Component id="TLemakN" alignment="1" min="-2" pref="66" max="-2" attributes="0"/>
                                                           </Group>
-                                                          <EmptySpace max="-2" attributes="0"/>
-                                                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                                              <Component id="TLemakP" alignment="0" min="-2" pref="79" max="-2" attributes="0"/>
-                                                              <Component id="TSeratP" alignment="0" min="-2" pref="79" max="-2" attributes="0"/>
-                                                              <Component id="TSeratototP" alignment="0" min="-2" pref="79" max="-2" attributes="0"/>
-                                                              <Component id="TDarahsamarP" alignment="0" min="-2" pref="79" max="-2" attributes="0"/>
-                                                              <Component id="TAmylumP" alignment="0" min="-2" pref="79" max="-2" attributes="0"/>
+                                                          <EmptySpace max="32767" attributes="0"/>
+                                                          <Group type="103" groupAlignment="0" attributes="0">
+                                                              <Component id="TLemakP" alignment="1" min="-2" pref="69" max="-2" attributes="0"/>
+                                                              <Component id="TSeratP" alignment="1" min="-2" pref="69" max="-2" attributes="0"/>
+                                                              <Component id="TSeratototP" alignment="1" min="-2" pref="69" max="-2" attributes="0"/>
+                                                              <Component id="TDarahsamarP" alignment="1" min="-2" pref="69" max="-2" attributes="0"/>
                                                           </Group>
                                                       </Group>
-                                                      <Component id="jLabel312" min="-2" pref="145" max="-2" attributes="0"/>
                                                   </Group>
+                                                  <EmptySpace pref="34" max="32767" attributes="0"/>
                                               </Group>
-                                              <Group type="102" alignment="0" attributes="0">
+                                              <Group type="102" alignment="1" attributes="0">
                                                   <Component id="sv_tinja" min="-2" pref="97" max="-2" attributes="0"/>
                                                   <EmptySpace type="separate" max="-2" attributes="0"/>
                                                   <Component id="cn_tinja" min="-2" pref="108" max="-2" attributes="0"/>
+                                                  <EmptySpace max="32767" attributes="0"/>
                                               </Group>
                                           </Group>
-                                          <EmptySpace max="32767" attributes="0"/>
                                       </Group>
                                       <Component id="jLabel293" alignment="1" max="32767" attributes="0"/>
                                   </Group>
@@ -9585,176 +9601,145 @@
                                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
                                               <Group type="102" alignment="0" attributes="0">
-                                                  <EmptySpace min="-2" pref="148" max="-2" attributes="0"/>
-                                                  <Component id="TSeratototN" min="-2" pref="31" max="-2" attributes="0"/>
-                                              </Group>
-                                              <Group type="102" alignment="0" attributes="0">
-                                                  <EmptySpace min="-2" pref="148" max="-2" attributes="0"/>
-                                                  <Component id="jLabel316" min="-2" pref="31" max="-2" attributes="0"/>
-                                              </Group>
-                                              <Group type="102" alignment="0" attributes="0">
-                                                  <EmptySpace min="-2" pref="111" max="-2" attributes="0"/>
-                                                  <Component id="TSeratN" min="-2" pref="31" max="-2" attributes="0"/>
-                                              </Group>
-                                              <Group type="102" alignment="0" attributes="0">
-                                                  <EmptySpace min="-2" pref="111" max="-2" attributes="0"/>
-                                                  <Component id="jLabel315" min="-2" pref="31" max="-2" attributes="0"/>
-                                              </Group>
-                                              <Group type="102" alignment="0" attributes="0">
-                                                  <EmptySpace min="-2" pref="74" max="-2" attributes="0"/>
-                                                  <Component id="TLemakN" min="-2" pref="31" max="-2" attributes="0"/>
-                                              </Group>
-                                              <Group type="102" alignment="0" attributes="0">
-                                                  <EmptySpace min="-2" pref="74" max="-2" attributes="0"/>
-                                                  <Component id="jLabel314" min="-2" pref="31" max="-2" attributes="0"/>
-                                              </Group>
-                                              <Group type="102" alignment="0" attributes="0">
-                                                  <EmptySpace min="185" pref="185" max="-2" attributes="0"/>
                                                   <Group type="103" groupAlignment="0" attributes="0">
-                                                      <Component id="TDarahsamarN" min="-2" pref="31" max="-2" attributes="0"/>
-                                                      <Component id="jLabel317" min="-2" pref="31" max="-2" attributes="0"/>
+                                                      <Component id="jLabel301" alignment="0" min="-2" pref="38" max="-2" attributes="0"/>
+                                                      <Component id="jLabel310" alignment="0" min="-2" pref="38" max="-2" attributes="0"/>
                                                   </Group>
+                                                  <EmptySpace max="-2" attributes="0"/>
+                                                  <Group type="103" groupAlignment="0" attributes="0">
+                                                      <Component id="jLabel302" alignment="0" min="-2" pref="38" max="-2" attributes="0"/>
+                                                      <Component id="TLekosit" alignment="0" min="-2" pref="38" max="-2" attributes="0"/>
+                                                  </Group>
+                                                  <Group type="103" groupAlignment="0" attributes="0">
+                                                      <Group type="102" alignment="0" attributes="0">
+                                                          <EmptySpace min="-2" pref="136" max="-2" attributes="0"/>
+                                                          <Group type="103" groupAlignment="3" attributes="0">
+                                                              <Component id="TDarahsamarP" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              <Component id="TDarahsamarN" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                          </Group>
+                                                      </Group>
+                                                      <Group type="102" attributes="0">
+                                                          <EmptySpace max="-2" attributes="0"/>
+                                                          <Group type="103" groupAlignment="3" attributes="0">
+                                                              <Component id="jLabel303" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              <Component id="TEritrosit" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              <Component id="jLabel314" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              <Component id="TLemakN" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              <Component id="TLemakP" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                          </Group>
+                                                          <Group type="103" groupAlignment="0" attributes="0">
+                                                              <Group type="102" alignment="1" attributes="0">
+                                                                  <EmptySpace max="-2" attributes="0"/>
+                                                                  <Group type="103" groupAlignment="3" attributes="0">
+                                                                      <Component id="TEcoliP" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                                      <Component id="jLabel315" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                                      <Component id="TSeratN" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                                      <Component id="TSeratP" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                                  </Group>
+                                                                  <EmptySpace max="-2" attributes="0"/>
+                                                                  <Group type="103" groupAlignment="3" attributes="0">
+                                                                      <Component id="jLabel305" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                                      <Component id="TEhistolyticaN" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                                      <Component id="TEhistolyticaP" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                                  </Group>
+                                                              </Group>
+                                                              <Group type="102" alignment="0" attributes="0">
+                                                                  <EmptySpace min="-2" pref="47" max="-2" attributes="0"/>
+                                                                  <Group type="103" groupAlignment="3" attributes="0">
+                                                                      <Component id="TSeratototN" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                                      <Component id="jLabel316" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                                      <Component id="TSeratototP" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                                  </Group>
+                                                              </Group>
+                                                          </Group>
+                                                          <EmptySpace max="-2" attributes="0"/>
+                                                          <Group type="103" groupAlignment="0" attributes="0">
+                                                              <Group type="103" groupAlignment="3" attributes="0">
+                                                                  <Component id="jLabel306" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                                  <Component id="TTelurcacingN" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                                  <Component id="TTelurcacingP" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                              </Group>
+                                                              <Component id="jLabel317" alignment="0" min="-2" pref="38" max="-2" attributes="0"/>
+                                                          </Group>
+                                                      </Group>
+                                                  </Group>
+                                                  <EmptySpace min="-2" pref="3" max="-2" attributes="0"/>
                                               </Group>
                                               <Group type="102" alignment="0" attributes="0">
                                                   <Group type="103" groupAlignment="3" attributes="0">
-                                                      <Component id="jLabel311" alignment="3" min="-2" pref="31" max="-2" attributes="0"/>
-                                                      <Component id="jLabel312" alignment="3" min="-2" pref="31" max="-2" attributes="0"/>
+                                                      <Component id="jLabel311" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                      <Component id="jLabel312" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                                                   </Group>
                                                   <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>
-                                                  <Group type="103" groupAlignment="0" attributes="0">
-                                                      <Group type="102" alignment="0" attributes="0">
-                                                          <EmptySpace min="-2" pref="148" max="-2" attributes="0"/>
-                                                          <Component id="TDarahsamarP" min="-2" pref="31" max="-2" attributes="0"/>
-                                                      </Group>
-                                                      <Group type="102" alignment="0" attributes="0">
-                                                          <EmptySpace min="-2" pref="111" max="-2" attributes="0"/>
-                                                          <Component id="TSeratototP" min="-2" pref="31" max="-2" attributes="0"/>
-                                                      </Group>
-                                                      <Group type="102" alignment="0" attributes="0">
-                                                          <EmptySpace min="-2" pref="74" max="-2" attributes="0"/>
-                                                          <Component id="TSeratP" min="-2" pref="31" max="-2" attributes="0"/>
-                                                      </Group>
-                                                      <Group type="102" alignment="0" attributes="0">
-                                                          <EmptySpace min="-2" pref="37" max="-2" attributes="0"/>
-                                                          <Component id="TLemakP" min="-2" pref="31" max="-2" attributes="0"/>
-                                                      </Group>
-                                                      <Component id="TAmylumP" alignment="0" min="-2" pref="31" max="-2" attributes="0"/>
-                                                      <Group type="103" alignment="0" groupAlignment="3" attributes="0">
-                                                          <Component id="jLabel313" alignment="3" min="-2" pref="31" max="-2" attributes="0"/>
-                                                          <Component id="TAmylumN" alignment="3" min="-2" pref="31" max="-2" attributes="0"/>
-                                                      </Group>
+                                                  <Group type="103" groupAlignment="3" attributes="0">
+                                                      <Component id="jLabel313" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                      <Component id="TAmylumN" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                      <Component id="TAmylumP" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                                                   </Group>
                                               </Group>
                                               <Group type="102" alignment="0" attributes="0">
-                                                  <Component id="jLabel300" min="-2" pref="31" max="-2" attributes="0"/>
+                                                  <Component id="jLabel300" min="-2" pref="38" max="-2" attributes="0"/>
                                                   <EmptySpace max="-2" attributes="0"/>
-                                                  <Component id="TWarna" min="-2" pref="31" max="-2" attributes="0"/>
+                                                  <Component id="TWarna" min="-2" pref="38" max="-2" attributes="0"/>
                                                   <EmptySpace max="-2" attributes="0"/>
-                                                  <Component id="TKonsistensi" min="-2" pref="31" max="-2" attributes="0"/>
+                                                  <Component id="TKonsistensi" min="-2" pref="38" max="-2" attributes="0"/>
                                                   <EmptySpace max="-2" attributes="0"/>
                                                   <Group type="103" groupAlignment="2" attributes="0">
-                                                      <Component id="TLendirN" alignment="2" min="-2" pref="31" max="-2" attributes="0"/>
-                                                      <Component id="TLendirP" alignment="2" min="-2" pref="31" max="-2" attributes="0"/>
-                                                      <Component id="jLabel297" alignment="2" min="-2" pref="31" max="-2" attributes="0"/>
+                                                      <Component id="TLendirN" alignment="2" min="-2" pref="38" max="-2" attributes="0"/>
+                                                      <Component id="TLendirP" alignment="2" min="-2" pref="38" max="-2" attributes="0"/>
+                                                      <Component id="jLabel297" alignment="2" min="-2" pref="38" max="-2" attributes="0"/>
+                                                      <Component id="jLabel304" alignment="2" min="-2" pref="38" max="-2" attributes="0"/>
+                                                      <Component id="TEcoliN" alignment="2" min="-2" pref="38" max="-2" attributes="0"/>
                                                   </Group>
                                                   <EmptySpace max="-2" attributes="0"/>
                                                   <Group type="103" groupAlignment="2" attributes="0">
-                                                      <Component id="TDarahN" alignment="2" min="-2" pref="31" max="-2" attributes="0"/>
-                                                      <Component id="TDarahP" alignment="2" min="-2" pref="31" max="-2" attributes="0"/>
-                                                      <Component id="jLabel298" alignment="2" min="-2" pref="31" max="-2" attributes="0"/>
+                                                      <Component id="TDarahN" alignment="2" min="-2" pref="38" max="-2" attributes="0"/>
+                                                      <Component id="TDarahP" alignment="2" min="-2" pref="38" max="-2" attributes="0"/>
+                                                      <Component id="jLabel298" alignment="2" min="-2" pref="38" max="-2" attributes="0"/>
                                                   </Group>
                                                   <EmptySpace max="-2" attributes="0"/>
                                                   <Group type="103" groupAlignment="0" attributes="0">
                                                       <Group type="103" alignment="0" groupAlignment="3" attributes="0">
-                                                          <Component id="TNanahN" alignment="3" min="-2" pref="31" max="-2" attributes="0"/>
-                                                          <Component id="jLabel299" alignment="3" min="-2" pref="31" max="-2" attributes="0"/>
+                                                          <Component id="TNanahN" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                          <Component id="jLabel299" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                                                       </Group>
-                                                      <Component id="TNanahP" min="-2" pref="31" max="-2" attributes="0"/>
+                                                      <Component id="TNanahP" min="-2" pref="38" max="-2" attributes="0"/>
                                                   </Group>
                                               </Group>
                                               <Group type="102" alignment="0" attributes="0">
-                                                  <Component id="jLabel294" min="-2" pref="31" max="-2" attributes="0"/>
+                                                  <Component id="jLabel294" min="-2" pref="38" max="-2" attributes="0"/>
                                                   <EmptySpace max="-2" attributes="0"/>
-                                                  <Component id="jLabel295" min="-2" pref="31" max="-2" attributes="0"/>
+                                                  <Component id="jLabel295" min="-2" pref="38" max="-2" attributes="0"/>
                                                   <EmptySpace max="-2" attributes="0"/>
-                                                  <Component id="jLabel296" min="-2" pref="31" max="-2" attributes="0"/>
+                                                  <Component id="jLabel296" min="-2" pref="38" max="-2" attributes="0"/>
+                                              </Group>
+                                          </Group>
+                                          <Group type="103" groupAlignment="0" attributes="0">
+                                              <Group type="102" alignment="0" attributes="0">
+                                                  <EmptySpace min="-2" pref="4" max="-2" attributes="0"/>
+                                                  <Component id="jLabel307" min="-2" pref="38" max="-2" attributes="0"/>
                                               </Group>
                                               <Group type="102" alignment="0" attributes="0">
-                                                  <Group type="103" groupAlignment="0" attributes="0">
-                                                      <Component id="jLabel301" alignment="0" min="-2" pref="31" max="-2" attributes="0"/>
-                                                      <Component id="jLabel310" alignment="0" min="-2" pref="31" max="-2" attributes="0"/>
-                                                  </Group>
                                                   <EmptySpace max="-2" attributes="0"/>
-                                                  <Group type="103" groupAlignment="0" attributes="0">
-                                                      <Group type="102" alignment="0" attributes="0">
-                                                          <EmptySpace min="184" pref="184" max="-2" attributes="0"/>
-                                                          <Group type="103" groupAlignment="2" attributes="0">
-                                                              <Component id="TAnkylotomaN" alignment="2" min="-2" pref="31" max="-2" attributes="0"/>
-                                                              <Component id="TAnkylotomaP" alignment="2" min="-2" pref="31" max="-2" attributes="0"/>
-                                                              <Component id="jLabel307" alignment="2" min="-2" pref="31" max="-2" attributes="0"/>
-                                                          </Group>
-                                                          <EmptySpace max="-2" attributes="0"/>
-                                                          <Group type="103" groupAlignment="2" attributes="0">
-                                                              <Component id="jLabel308" alignment="2" min="-2" pref="31" max="-2" attributes="0"/>
-                                                              <Component id="TTrichiurisN" alignment="2" min="-2" pref="31" max="-2" attributes="0"/>
-                                                              <Component id="TTrichiurisP" alignment="2" min="-2" pref="31" max="-2" attributes="0"/>
-                                                          </Group>
-                                                          <EmptySpace max="-2" attributes="0"/>
-                                                          <Group type="103" groupAlignment="2" attributes="0">
-                                                              <Component id="TLLP" alignment="2" min="-2" pref="31" max="-2" attributes="0"/>
-                                                              <Component id="TLLN" alignment="2" min="-2" pref="31" max="-2" attributes="0"/>
-                                                              <Component id="jLabel309" alignment="2" min="-2" pref="31" max="-2" attributes="0"/>
-                                                          </Group>
-                                                      </Group>
-                                                      <Group type="102" alignment="0" attributes="0">
-                                                          <EmptySpace min="-2" pref="148" max="-2" attributes="0"/>
-                                                          <Component id="jLabel306" min="-2" pref="31" max="-2" attributes="0"/>
-                                                      </Group>
-                                                      <Component id="jLabel302" alignment="0" min="-2" pref="31" max="-2" attributes="0"/>
-                                                      <Group type="102" alignment="0" attributes="0">
-                                                          <EmptySpace min="-2" pref="37" max="-2" attributes="0"/>
-                                                          <Component id="jLabel303" min="-2" pref="31" max="-2" attributes="0"/>
-                                                      </Group>
-                                                      <Group type="102" alignment="0" attributes="0">
-                                                          <EmptySpace min="-2" pref="74" max="-2" attributes="0"/>
-                                                          <Component id="jLabel304" min="-2" pref="31" max="-2" attributes="0"/>
-                                                      </Group>
-                                                      <Group type="102" alignment="0" attributes="0">
-                                                          <EmptySpace min="-2" pref="111" max="-2" attributes="0"/>
-                                                          <Component id="jLabel305" min="-2" pref="31" max="-2" attributes="0"/>
-                                                      </Group>
-                                                      <Group type="102" alignment="0" attributes="0">
-                                                          <EmptySpace min="-2" pref="148" max="-2" attributes="0"/>
-                                                          <Group type="103" groupAlignment="0" attributes="0">
-                                                              <Component id="TTelurcacingP" min="-2" pref="31" max="-2" attributes="0"/>
-                                                              <Component id="TTelurcacingN" min="-2" pref="31" max="-2" attributes="0"/>
-                                                          </Group>
-                                                      </Group>
-                                                      <Component id="TLekosit" alignment="0" min="-2" pref="31" max="-2" attributes="0"/>
-                                                      <Group type="102" alignment="0" attributes="0">
-                                                          <EmptySpace min="-2" pref="37" max="-2" attributes="0"/>
-                                                          <Component id="TEritrosit" min="-2" pref="31" max="-2" attributes="0"/>
-                                                      </Group>
-                                                      <Group type="102" alignment="0" attributes="0">
-                                                          <EmptySpace min="-2" pref="74" max="-2" attributes="0"/>
-                                                          <Component id="TEcoliN" min="-2" pref="31" max="-2" attributes="0"/>
-                                                      </Group>
-                                                      <Group type="102" alignment="0" attributes="0">
-                                                          <EmptySpace min="-2" pref="74" max="-2" attributes="0"/>
-                                                          <Component id="TEcoliP" min="-2" pref="31" max="-2" attributes="0"/>
-                                                      </Group>
-                                                      <Group type="102" alignment="0" attributes="0">
-                                                          <EmptySpace min="-2" pref="111" max="-2" attributes="0"/>
-                                                          <Component id="TEhistolyticaN" min="-2" pref="31" max="-2" attributes="0"/>
-                                                      </Group>
-                                                      <Group type="102" alignment="0" attributes="0">
-                                                          <EmptySpace min="-2" pref="111" max="-2" attributes="0"/>
-                                                          <Component id="TEhistolyticaP" min="-2" pref="31" max="-2" attributes="0"/>
-                                                      </Group>
+                                                  <Group type="103" groupAlignment="3" attributes="0">
+                                                      <Component id="TAnkylotomaN" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                                      <Component id="TAnkylotomaP" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                                                   </Group>
                                               </Group>
                                           </Group>
-                                          <EmptySpace pref="20" max="32767" attributes="0"/>
+                                          <EmptySpace max="-2" attributes="0"/>
+                                          <Group type="103" groupAlignment="3" attributes="0">
+                                              <Component id="jLabel308" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="TTrichiurisN" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="TTrichiurisP" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                          </Group>
+                                          <EmptySpace max="-2" attributes="0"/>
+                                          <Group type="103" groupAlignment="3" attributes="0">
+                                              <Component id="jLabel309" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="TLLN" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="TLLP" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                          </Group>
+                                          <EmptySpace pref="15" max="32767" attributes="0"/>
                                           <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                               <Component id="cn_tinja" alignment="0" max="32767" attributes="0"/>
                                               <Component id="sv_tinja" alignment="0" min="-2" pref="34" max="-2" attributes="0"/>
@@ -9777,13 +9762,28 @@
                                     <Property name="text" type="java.lang.String" value="HASIL PEMERIKSAAN TINJA"/>
                                   </Properties>
                                 </Component>
+                                <Component class="javax.swing.JLabel" name="jLabel318">
+                                  <Properties>
+                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                                    </Property>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                      <Font name="Georgia" size="14" style="0"/>
+                                    </Property>
+                                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                                      <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+                                        <LineBorder thickness="2"/>
+                                      </Border>
+                                    </Property>
+                                  </Properties>
+                                </Component>
                                 <Component class="javax.swing.JLabel" name="jLabel294">
                                   <Properties>
                                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                                       <Color blue="ff" green="ff" red="ff" type="rgb"/>
                                     </Property>
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Georgia" size="18" style="1"/>
+                                      <Font name="Georgia" size="14" style="1"/>
                                     </Property>
                                     <Property name="horizontalAlignment" type="int" value="0"/>
                                     <Property name="text" type="java.lang.String" value="RUTIN"/>
@@ -9880,7 +9880,7 @@
                                       <Color blue="ff" green="ff" red="ff" type="rgb"/>
                                     </Property>
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Georgia" size="18" style="1"/>
+                                      <Font name="Georgia" size="14" style="1"/>
                                     </Property>
                                     <Property name="horizontalAlignment" type="int" value="0"/>
                                     <Property name="text" type="java.lang.String" value="MAKROSKOPI"/>
@@ -9890,6 +9890,11 @@
                                   <Properties>
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="14" style="0"/>
+                                    </Property>
+                                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                                      <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+                                        <LineBorder/>
+                                      </Border>
                                     </Property>
                                   </Properties>
                                 </Component>
@@ -10001,7 +10006,7 @@
                                       <Color blue="ff" green="ff" red="ff" type="rgb"/>
                                     </Property>
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Georgia" size="18" style="1"/>
+                                      <Font name="Georgia" size="14" style="1"/>
                                     </Property>
                                     <Property name="horizontalAlignment" type="int" value="0"/>
                                     <Property name="text" type="java.lang.String" value="PEMERIKSAAN"/>
@@ -10148,12 +10153,22 @@
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="14" style="0"/>
                                     </Property>
+                                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                                      <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+                                        <LineBorder/>
+                                      </Border>
+                                    </Property>
                                   </Properties>
                                 </Component>
                                 <Component class="javax.swing.JTextField" name="TEritrosit">
                                   <Properties>
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                       <Font name="Georgia" size="14" style="0"/>
+                                    </Property>
+                                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                                      <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+                                        <LineBorder/>
+                                      </Border>
                                     </Property>
                                   </Properties>
                                 </Component>
@@ -10331,7 +10346,7 @@
                                       <Color blue="ff" green="ff" red="ff" type="rgb"/>
                                     </Property>
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Georgia" size="18" style="1"/>
+                                      <Font name="Georgia" size="14" style="1"/>
                                     </Property>
                                     <Property name="horizontalAlignment" type="int" value="0"/>
                                     <Property name="text" type="java.lang.String" value="MIKROSKOPI"/>
@@ -10343,7 +10358,7 @@
                                       <Color blue="ff" green="ff" red="ff" type="rgb"/>
                                     </Property>
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Georgia" size="18" style="1"/>
+                                      <Font name="Georgia" size="14" style="1"/>
                                     </Property>
                                     <Property name="horizontalAlignment" type="int" value="0"/>
                                     <Property name="text" type="java.lang.String" value="PEMERIKSAAN"/>
@@ -10355,7 +10370,7 @@
                                       <Color blue="ff" green="ff" red="ff" type="rgb"/>
                                     </Property>
                                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Georgia" size="18" style="1"/>
+                                      <Font name="Georgia" size="14" style="1"/>
                                     </Property>
                                     <Property name="horizontalAlignment" type="int" value="0"/>
                                     <Property name="text" type="java.lang.String" value="PENCERNAAN"/>
@@ -10584,21 +10599,6 @@
                                       <Font name="Georgia" size="14" style="0"/>
                                     </Property>
                                     <Property name="text" type="java.lang.String" value="Pos"/>
-                                  </Properties>
-                                </Component>
-                                <Component class="javax.swing.JLabel" name="jLabel318">
-                                  <Properties>
-                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
-                                    </Property>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Georgia" size="14" style="0"/>
-                                    </Property>
-                                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
-                                      <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                                        <LineBorder thickness="2"/>
-                                      </Border>
-                                    </Property>
                                   </Properties>
                                 </Component>
                                 <Component class="javax.swing.JButton" name="sv_tinja">
