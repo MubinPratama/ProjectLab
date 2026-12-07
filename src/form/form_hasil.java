@@ -30,15 +30,12 @@ import javax.swing.table.DefaultTableModel;
  */
 public class form_hasil extends javax.swing.JPanel {
 
-    /**
-     * Creates new form form_hasil
-     */
     public form_hasil() {
         initComponents();
         loadIdPendaftaran();
         loadLayanan();
         
-     jScrollPane1.getVerticalScrollBar().setUnitIncrement(25);    
+    jScrollPane1.getVerticalScrollBar().setUnitIncrement(25);    
      
     id_daftar.addActionListener(new ActionListener() {
     @Override
