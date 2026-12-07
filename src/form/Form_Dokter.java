@@ -30,36 +30,64 @@ public class Form_Dokter extends javax.swing.JPanel {
         bt_batal.setVisible(false);
     }
     
+//    private void tampilkanData() {
+//    DefaultTableModel model = new DefaultTableModel();
+//    model.addColumn("ID Dokter");
+//    model.addColumn("Nama");
+//    model.addColumn("Kontak");
+//    model.addColumn("Spesialis");
+//    model.addColumn("Alamat");
+//
+//    try {
+//        String sql = "SELECT * FROM dokter";
+//        Connection kon = koneksi.koneksiDb();
+//        Statement stm = kon.createStatement();
+//        ResultSet res = stm.executeQuery(sql);
+//
+//        while (res.next()) {
+//            model.addRow(new Object[]{
+//                res.getString("Id_Dokter"),
+//                res.getString("Nama"),
+//                res.getString("Kontak"),
+//                res.getString("spesialis"),
+//                res.getString("Alamat"),
+//            });
+//        }
+//
+//        tabel_dokter.setModel(model);
+//    } catch (Exception e) {
+//        JOptionPane.showMessageDialog(this, "Gagal menampilkan data: " + e.getMessage());
+//    }
+//}
+
     private void tampilkanData() {
-    DefaultTableModel model = new DefaultTableModel();
-    model.addColumn("ID Dokter");
-    model.addColumn("Nama");
-    model.addColumn("Kontak");
-    model.addColumn("Spesialis");
-    model.addColumn("Alamat");
+        DefaultTableModel model = new DefaultTableModel();
+        model.addColumn("ID Dokter");
+        model.addColumn("Nama");
+        model.addColumn("Kontak");
+        model.addColumn("Alamat");
 
-    try {
-        String sql = "SELECT * FROM dokter";
-        Connection kon = koneksi.koneksiDb();
-        Statement stm = kon.createStatement();
-        ResultSet res = stm.executeQuery(sql);
+        try {
+            String sql = "SELECT Id_Dokter, Nama, Kontak, Alamat FROM dokter";
+            Connection kon = koneksi.koneksiDb();
+            Statement stm = kon.createStatement();
+            ResultSet res = stm.executeQuery(sql);
 
-        while (res.next()) {
-            model.addRow(new Object[]{
-                res.getString("Id_Dokter"),
-                res.getString("Nama"),
-                res.getString("Kontak"),
-                res.getString("spesialis"),
-                res.getString("Alamat"),
-            });
+            while (res.next()) {
+                model.addRow(new Object[]{
+                    res.getString("Id_Dokter"),
+                    res.getString("Nama"),
+                    res.getString("Kontak"),
+                    res.getString("Alamat")
+                });
+            }
+
+            tabel_dokter.setModel(model);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Gagal menampilkan data: " + e.getMessage());
         }
-
-        tabel_dokter.setModel(model);
-    } catch (Exception e) {
-        JOptionPane.showMessageDialog(this, "Gagal menampilkan data: " + e.getMessage());
     }
-}
-
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -90,8 +118,6 @@ public class Form_Dokter extends javax.swing.JPanel {
         Nama_dokter = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
         Kontak = new javax.swing.JTextField();
-        jLabel8 = new javax.swing.JLabel();
-        Spesialis = new javax.swing.JTextField();
         jLabel9 = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
         Alamat = new javax.swing.JTextArea();
@@ -250,7 +276,7 @@ public class Form_Dokter extends javax.swing.JPanel {
         jLabel7.setText("DATA DOKTER");
 
         jLabel3.setFont(new java.awt.Font("Georgia", 1, 18)); // NOI18N
-        jLabel3.setText("ID DOKTER");
+        jLabel3.setText("ID Dokter");
 
         Id_Dokter.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
         Id_Dokter.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(0, 0, 0)));
@@ -277,17 +303,6 @@ public class Form_Dokter extends javax.swing.JPanel {
             }
         });
 
-        jLabel8.setFont(new java.awt.Font("Georgia", 1, 18)); // NOI18N
-        jLabel8.setText("Spesialis");
-
-        Spesialis.setFont(new java.awt.Font("Georgia", 0, 14)); // NOI18N
-        Spesialis.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(0, 0, 0)));
-        Spesialis.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                SpesialisActionPerformed(evt);
-            }
-        });
-
         jLabel9.setFont(new java.awt.Font("Georgia", 1, 18)); // NOI18N
         jLabel9.setText("Alamat");
 
@@ -306,8 +321,6 @@ public class Form_Dokter extends javax.swing.JPanel {
                 .addGroup(TambahDokterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(Id_Dokter, javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(Nama_dokter)
-                    .addComponent(Kontak)
-                    .addComponent(Spesialis)
                     .addComponent(jScrollPane2, javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(TambahDokterLayout.createSequentialGroup()
                         .addGroup(TambahDokterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -315,13 +328,13 @@ public class Form_Dokter extends javax.swing.JPanel {
                             .addComponent(jLabel7)
                             .addComponent(jLabel4)
                             .addComponent(jLabel5)
-                            .addComponent(jLabel8)
-                            .addComponent(jLabel9)
                             .addGroup(TambahDokterLayout.createSequentialGroup()
-                                .addComponent(bt_Simpan, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(bt_batalTambah, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(0, 509, Short.MAX_VALUE)))
+                                .addComponent(bt_Simpan, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(bt_batalTambah, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabel9))
+                        .addGap(0, 509, Short.MAX_VALUE))
+                    .addComponent(Kontak))
                 .addContainerGap())
         );
         TambahDokterLayout.setVerticalGroup(
@@ -342,10 +355,6 @@ public class Form_Dokter extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(Kontak, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel8)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(Spesialis, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
                 .addComponent(jLabel9)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -353,7 +362,7 @@ public class Form_Dokter extends javax.swing.JPanel {
                 .addGroup(TambahDokterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(bt_batalTambah, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(bt_Simpan, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(31, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         mainPanel.add(TambahDokter, "card2");
@@ -418,28 +427,78 @@ public class Form_Dokter extends javax.swing.JPanel {
 
     private void bt_SimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bt_SimpanActionPerformed
         // TODO add your handling code here:
+//        try {
+//        String sql = "INSERT INTO dokter(id_dokter, nama, kontak, spesialis, alamat)VALUES (?, ?, ?, ?, ?)" +
+//                "ON DUPLICATE KEY UPDATE nama = VALUES(nama), kontak = VALUES(kontak),"+
+//                "spesialis = VALUES(spesialis), alamat = VALUES(alamat) ";
+//        Connection kon = koneksi.koneksiDb();
+//        PreparedStatement pst = kon.prepareStatement(sql);
+//        pst.setString(1, Id_Dokter.getText());
+//        pst.setString(2, Nama_dokter.getText());
+//        pst.setString(3, Kontak.getText());
+//        pst.setString(4, Spesialis.getText());
+//        pst.setString(5, Alamat.getText());
+//        
+//        pst.executeUpdate();
+//        JOptionPane.showMessageDialog(null, "Data berhasil disimpan! / ");
+//        Id_Dokter.setText("");
+//        Nama_dokter.setText("");
+//        Kontak.setText("");
+//        Spesialis.setText("");
+//        Alamat.setText("");
+//        } catch (Exception e) {
+//            JOptionPane.showMessageDialog(null, "Gagal menyimpan data: " + e.getMessage());
+//        }
+
+                                        
         try {
-        String sql = "INSERT INTO dokter(id_dokter, nama, kontak, spesialis, alamat)VALUES (?, ?, ?, ?, ?)" +
-                "ON DUPLICATE KEY UPDATE nama = VALUES(nama), kontak = VALUES(kontak),"+
-                "spesialis = VALUES(spesialis), alamat = VALUES(alamat) ";
-        Connection kon = koneksi.koneksiDb();
-        PreparedStatement pst = kon.prepareStatement(sql);
-        pst.setString(1, Id_Dokter.getText());
-        pst.setString(2, Nama_dokter.getText());
-        pst.setString(3, Kontak.getText());
-        pst.setString(4, Spesialis.getText());
-        pst.setString(5, Alamat.getText());
-        
-        pst.executeUpdate();
-        JOptionPane.showMessageDialog(null, "Data berhasil disimpan! / ");
-        Id_Dokter.setText("");
-        Nama_dokter.setText("");
-        Kontak.setText("");
-        Spesialis.setText("");
-        Alamat.setText("");
-    } catch (Exception e) {
-        JOptionPane.showMessageDialog(null, "Gagal menyimpan data: " + e.getMessage());
-    }
+            Connection kon = koneksi.koneksiDb();
+            PreparedStatement pst;
+            String idText = Id_Dokter.getText().trim();
+
+            if (idText.isEmpty()) {
+                // ID kosong -> biarkan MySQL mengisi otomatis lewat AUTO_INCREMENT
+                String sql = "INSERT INTO dokter (Nama, Kontak, Alamat) VALUES (?, ?, ?)";
+                pst = kon.prepareStatement(sql);
+                pst.setString(1, Nama_dokter.getText());
+                pst.setString(2, Kontak.getText());
+                pst.setString(3, Alamat.getText());
+            } else {
+                // ID diisi manual atau sedang mode Edit -> simpan dengan ID tersebut
+                String sql = "INSERT INTO dokter (Id_Dokter, Nama, Kontak, Alamat) VALUES (?, ?, ?, ?) " +
+                             "ON DUPLICATE KEY UPDATE Nama = VALUES(Nama), Kontak = VALUES(Kontak), " +
+                             "Alamat = VALUES(Alamat)";
+                pst = kon.prepareStatement(sql);
+                pst.setInt(1, Integer.parseInt(idText));
+                pst.setString(2, Nama_dokter.getText());
+                pst.setString(3, Kontak.getText());
+                pst.setString(4, Alamat.getText());
+            }
+            
+            pst.executeUpdate();
+            JOptionPane.showMessageDialog(null, "Data berhasil disimpan!");
+            
+            // Bersihkan form
+            Id_Dokter.setText("");
+            Nama_dokter.setText("");
+            Kontak.setText("");
+            Alamat.setText("");
+            
+            // Refresh tabel dan kembali ke tampilan data
+            tampilkanData();
+            mainPanel.removeAll();
+            mainPanel.add(dataDokter);
+            mainPanel.repaint();
+            mainPanel.revalidate();
+            
+            bt_hapus.setVisible(false);
+            bt_batal.setVisible(false);
+            bt_tambah.setText("TAMBAH");
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(null, "ID Dokter harus berupa angka!");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Gagal menyimpan data: " + e.getMessage());
+        }
     }//GEN-LAST:event_bt_SimpanActionPerformed
 
     private void bt_tambahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bt_tambahActionPerformed
@@ -451,14 +510,14 @@ public class Form_Dokter extends javax.swing.JPanel {
         String id = tabel_dokter.getValueAt(selectedRow, 0).toString();
         String nama = tabel_dokter.getValueAt(selectedRow, 1).toString();
         String kontak = tabel_dokter.getValueAt(selectedRow, 2).toString();
-        String spesialis = tabel_dokter.getValueAt(selectedRow, 3).toString();
-        String alamat = tabel_dokter.getValueAt(selectedRow, 4).toString();
+//        String spesialis = tabel_dokter.getValueAt(selectedRow, 3).toString();
+        String alamat = tabel_dokter.getValueAt(selectedRow, 3).toString();
 
         // Masukkan ke text field di panel Formulir
         Id_Dokter.setText(id);
         Nama_dokter.setText(nama);
         Kontak.setText(kontak);
-        Spesialis.setText(spesialis);
+//        Spesialis.setText(spesialis);
         Alamat.setText(alamat);
 
         // Tampilkan panel formulir
@@ -500,34 +559,53 @@ public class Form_Dokter extends javax.swing.JPanel {
 
     private void bt_cardatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bt_cardatActionPerformed
         // TODO add your handling code here:
-        String Sql = "SELECT * FROM dokter WHERE Nama like '%"+caridata.getText()+"%'";
-        Connection kon = koneksi.koneksiDb();
+//        String Sql = "SELECT * FROM dokter WHERE Nama like '%"+caridata.getText()+"%'";
+//        Connection kon = koneksi.koneksiDb();
+//
+//        try{
+//            java.sql.Statement stat = kon.createStatement();
+//            ResultSet hasil = stat.executeQuery(Sql);
+//
+//            DefaultTableModel model = (DefaultTableModel) tabel_dokter.getModel();
+//            model.setRowCount(0);
+//            while(hasil.next()){
+//                String a = hasil.getString("id_dokter");
+//                String b = hasil.getString("Nama");
+//                String c = hasil.getString("Kontak");
+//                String d = hasil.getString("spesialis");
+//                String e = hasil.getString("Alamat");
+//
+//                String[] data = {a, b, c, d, e};
+//                model.addRow(data);
+//
+//            }
+//        }catch(Exception e){
+//
+//        }
 
-        try{
-            java.sql.Statement stat = kon.createStatement();
-            ResultSet hasil = stat.executeQuery(Sql);
+        String sql = "SELECT Id_Dokter, Nama, Kontak, Alamat FROM dokter WHERE Nama LIKE ?";
+        
+        try {
+            Connection kon = koneksi.koneksiDb();
+            PreparedStatement pst = kon.prepareStatement(sql);
+            pst.setString(1, "%" + caridata.getText() + "%");
+            ResultSet hasil = pst.executeQuery();
 
             DefaultTableModel model = (DefaultTableModel) tabel_dokter.getModel();
             model.setRowCount(0);
-            while(hasil.next()){
-                String a = hasil.getString("id_dokter");
-                String b = hasil.getString("Nama");
-                String c = hasil.getString("Kontak");
-                String d = hasil.getString("spesialis");
-                String e = hasil.getString("Alamat");
-
-                String[] data = {a, b, c, d, e};
+            while (hasil.next()) {
+                String[] data = {
+                    hasil.getString("Id_Dokter"),
+                    hasil.getString("Nama"),
+                    hasil.getString("Kontak"),
+                    hasil.getString("Alamat")
+                };
                 model.addRow(data);
-
             }
-        }catch(Exception e){
-
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Gagal mencari data: " + e.getMessage());
         }
     }//GEN-LAST:event_bt_cardatActionPerformed
-
-    private void SpesialisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SpesialisActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_SpesialisActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -535,7 +613,6 @@ public class Form_Dokter extends javax.swing.JPanel {
     private javax.swing.JTextField Id_Dokter;
     private javax.swing.JTextField Kontak;
     private javax.swing.JTextField Nama_dokter;
-    private javax.swing.JTextField Spesialis;
     private javax.swing.JPanel TambahDokter;
     private javax.swing.JButton bt_Simpan;
     private javax.swing.JButton bt_batal;
@@ -551,7 +628,6 @@ public class Form_Dokter extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
