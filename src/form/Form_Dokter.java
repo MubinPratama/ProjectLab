@@ -513,10 +513,12 @@ public class Form_Dokter extends javax.swing.JPanel {
                 String a = hasil.getString("id_dokter");
                 String b = hasil.getString("Nama");
                 String c = hasil.getString("Kontak");
-                String d = hasil.getString("spesialis");
+//                String d = hasil.getString("spesialis");
                 String e = hasil.getString("Alamat");
 
-                String[] data = {a, b, c, d, e};
+                String[] data = {a, b, c, 
+//                    d,
+                    e};
                 model.addRow(data);
 
             }
