@@ -239,6 +239,10 @@
                   </Properties>
                 </Component>
                 <Container class="javax.swing.JScrollPane" name="jScrollPane1">
+                  <Properties>
+                    <Property name="alignmentX" type="float" value="2.0"/>
+                    <Property name="alignmentY" type="float" value="2.0"/>
+                  </Properties>
 
                   <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                   <SubComponents>
@@ -251,6 +255,9 @@
                           <Font name="Georgia" size="12" style="0"/>
                         </Property>
                       </Properties>
+                      <AuxValues>
+                        <AuxValue name="JavaCodeGenerator_SerializeTo" type="java.lang.String" value="form_hasil_TabHasil"/>
+                      </AuxValues>
 
                       <Layout class="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout"/>
                       <SubComponents>
@@ -353,9 +360,9 @@
                                                       <Group type="102" alignment="0" attributes="0">
                                                           <Group type="103" groupAlignment="0" attributes="0">
                                                               <Group type="102" alignment="0" attributes="0">
-                                                                  <Component id="jCheckBox1" min="-2" max="-2" attributes="0"/>
+                                                                  <Component id="ru6" min="-2" max="-2" attributes="0"/>
                                                                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                                                  <Component id="jCheckBox2" min="-2" max="-2" attributes="0"/>
+                                                                  <Component id="ru12" min="-2" max="-2" attributes="0"/>
                                                               </Group>
                                                               <Component id="neg_BK" alignment="0" max="-2" attributes="0"/>
                                                               <Component id="neg_DS" alignment="0" max="-2" attributes="0"/>
@@ -367,9 +374,9 @@
                                                               <Component id="pos_DS" max="-2" attributes="0"/>
                                                               <Component id="pos_BK" max="-2" attributes="0"/>
                                                               <Group type="102" attributes="0">
-                                                                  <Component id="jCheckBox3" min="-2" max="-2" attributes="0"/>
+                                                                  <Component id="ru18" min="-2" max="-2" attributes="0"/>
                                                                   <EmptySpace max="-2" attributes="0"/>
-                                                                  <Component id="jCheckBox4" min="-2" pref="61" max="-2" attributes="0"/>
+                                                                  <Component id="ru22" min="-2" pref="61" max="-2" attributes="0"/>
                                                               </Group>
                                                           </Group>
                                                       </Group>
@@ -504,10 +511,10 @@
                                               <Component id="jLabel338" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                                               <Component id="jLabel354" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                                               <Component id="cmbBilirubin" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                              <Component id="jCheckBox1" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                              <Component id="jCheckBox2" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                              <Component id="jCheckBox3" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                              <Component id="jCheckBox4" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="ru6" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="ru12" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="ru18" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                              <Component id="ru22" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                                           </Group>
                                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
@@ -1397,7 +1404,7 @@
                                     <Property name="horizontalTextPosition" type="int" value="4"/>
                                   </Properties>
                                 </Component>
-                                <Component class="javax.swing.JCheckBox" name="jCheckBox1">
+                                <Component class="javax.swing.JCheckBox" name="ru6">
                                   <Properties>
                                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                                       <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -1405,7 +1412,7 @@
                                     <Property name="text" type="java.lang.String" value="6.00"/>
                                   </Properties>
                                 </Component>
-                                <Component class="javax.swing.JCheckBox" name="jCheckBox2">
+                                <Component class="javax.swing.JCheckBox" name="ru12">
                                   <Properties>
                                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                                       <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -1413,7 +1420,7 @@
                                     <Property name="text" type="java.lang.String" value="12.00"/>
                                   </Properties>
                                 </Component>
-                                <Component class="javax.swing.JCheckBox" name="jCheckBox3">
+                                <Component class="javax.swing.JCheckBox" name="ru18">
                                   <Properties>
                                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                                       <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -1421,7 +1428,7 @@
                                     <Property name="text" type="java.lang.String" value="18.00"/>
                                   </Properties>
                                 </Component>
-                                <Component class="javax.swing.JCheckBox" name="jCheckBox4">
+                                <Component class="javax.swing.JCheckBox" name="ru22">
                                   <Properties>
                                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                                       <Color blue="ff" green="ff" red="ff" type="rgb"/>

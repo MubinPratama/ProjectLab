@@ -279,7 +279,7 @@ public class Login extends javax.swing.JFrame {
             ResultSet rs = st.executeQuery(sql);
             if(rs.next()){
                     String level = rs.getString("Akses");
-                    new Menu(level).setVisible(true);
+//                    new Menu(level).setVisible(true);
                     this.dispose();
             }else{
                 JOptionPane.showMessageDialog(null,"Maaf password atau username anda salah");
@@ -290,6 +290,7 @@ public class Login extends javax.swing.JFrame {
         }
         catch(SQLException e){
             JOptionPane.showMessageDialog(null, e);
+            e.printStackTrace();
         }
     }//GEN-LAST:event_LoginActionPerformed
 

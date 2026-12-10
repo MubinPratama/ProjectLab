@@ -30,15 +30,13 @@ import javax.swing.table.DefaultTableModel;
  */
 public class form_hasil extends javax.swing.JPanel {
 
-    /**
-     * Creates new form form_hasil
-     */
     public form_hasil() {
         initComponents();
         loadIdPendaftaran();
         loadLayanan();
         
-                    
+    jScrollPane1.getVerticalScrollBar().setUnitIncrement(25);    
+     
     id_daftar.addActionListener(new ActionListener() {
     @Override
     public void actionPerformed(ActionEvent e) {
@@ -266,10 +264,10 @@ private void loadLayanan() {
         cmbNitrit = new javax.swing.JComboBox<>();
         jLabel4 = new javax.swing.JLabel();
         jLabel346 = new javax.swing.JLabel();
-        jCheckBox1 = new javax.swing.JCheckBox();
-        jCheckBox2 = new javax.swing.JCheckBox();
-        jCheckBox3 = new javax.swing.JCheckBox();
-        jCheckBox4 = new javax.swing.JCheckBox();
+        ru6 = new javax.swing.JCheckBox();
+        ru12 = new javax.swing.JCheckBox();
+        ru18 = new javax.swing.JCheckBox();
+        ru22 = new javax.swing.JCheckBox();
         jLabel339 = new javax.swing.JLabel();
         neg_BK = new javax.swing.JRadioButton();
         pos_BK = new javax.swing.JRadioButton();
@@ -760,6 +758,9 @@ private void loadLayanan() {
         jLabel3.setFont(new java.awt.Font("Georgia", 0, 18)); // NOI18N
         jLabel3.setText("Tambah Layanan");
 
+        jScrollPane1.setAlignmentX(2.0F);
+        jScrollPane1.setAlignmentY(2.0F);
+
         TabHasil.setBackground(new java.awt.Color(255, 255, 255));
         TabHasil.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
 
@@ -1012,17 +1013,17 @@ private void loadLayanan() {
         jLabel346.setFocusable(false);
         jLabel346.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
 
-        jCheckBox1.setBackground(new java.awt.Color(255, 255, 255));
-        jCheckBox1.setText("6.00");
+        ru6.setBackground(new java.awt.Color(255, 255, 255));
+        ru6.setText("6.00");
 
-        jCheckBox2.setBackground(new java.awt.Color(255, 255, 255));
-        jCheckBox2.setText("12.00");
+        ru12.setBackground(new java.awt.Color(255, 255, 255));
+        ru12.setText("12.00");
 
-        jCheckBox3.setBackground(new java.awt.Color(255, 255, 255));
-        jCheckBox3.setText("18.00");
+        ru18.setBackground(new java.awt.Color(255, 255, 255));
+        ru18.setText("18.00");
 
-        jCheckBox4.setBackground(new java.awt.Color(255, 255, 255));
-        jCheckBox4.setText("22.00");
+        ru22.setBackground(new java.awt.Color(255, 255, 255));
+        ru22.setText("22.00");
 
         jLabel339.setBackground(new java.awt.Color(255, 255, 255));
         jLabel339.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
@@ -1152,9 +1153,9 @@ private void loadLayanan() {
                             .addGroup(jPanel10Layout.createSequentialGroup()
                                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(jPanel10Layout.createSequentialGroup()
-                                        .addComponent(jCheckBox1)
+                                        .addComponent(ru6)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                        .addComponent(jCheckBox2))
+                                        .addComponent(ru12))
                                     .addComponent(neg_BK)
                                     .addComponent(neg_DS)
                                     .addComponent(neg_TK))
@@ -1164,9 +1165,9 @@ private void loadLayanan() {
                                     .addComponent(pos_DS)
                                     .addComponent(pos_BK)
                                     .addGroup(jPanel10Layout.createSequentialGroup()
-                                        .addComponent(jCheckBox3)
+                                        .addComponent(ru18)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(jCheckBox4, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                                        .addComponent(ru22, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                         .addGap(18, 18, Short.MAX_VALUE)
                         .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(h2_permeriksaan2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -1274,10 +1275,10 @@ private void loadLayanan() {
                     .addComponent(jLabel338, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel354, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cmbBilirubin, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jCheckBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jCheckBox2, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jCheckBox3, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jCheckBox4, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(ru6, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(ru12, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(ru18, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(ru22, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel10Layout.createSequentialGroup()
@@ -5394,53 +5395,98 @@ private void loadLayanan() {
     private void sv_urineActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sv_urineActionPerformed
         // TODO add your handling code here:
         Connection kon = koneksi.koneksiDb();
-        String sql = "INSERT INTO hasil_urine (id_pendaftaran, warna, kejernihan, berat_jenis, reaksi, protein, "
-    + "protein_esbach, protein_bence_jones, reduksi, "
-    + "benda_keton, darah_samar, tes_kehamilan, "
-    + "sendimen_eritrosit, lekosit, silinder, epitel, kristal_jenis, kristal_bentuk, "
-    + "bakteri, bilirubin, urobilinogen, urobilin, nitrit) "
-    + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        
+        if (id_daftar.getSelectedItem() == null || id_daftar.getSelectedItem().toString().trim().isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Pilih ID Pendaftaran terlebih dahulu!", "Peringatan", JOptionPane.WARNING_MESSAGE);
+        return;
+        }
+        
+        String sql = "INSERT INTO hasil_urine ("
+                + "id_pendaftaran, "
+                + "warna, "
+                + "kejernihan, "
+                + "berat_jenis, "
+                + "reaksi, "
+                + "protein, "    
+                + "protein_esbach, "
+                + "protein_bence_jones, "
+                + "reduksi, "
+                + "reduksi_urin_4_porsi, "
+                + "benda_keton, "
+                + "darah_samar, "
+                + "tes_kehamilan, "
+                + "sendimen_eritrosit, "
+                + "lekosit, "
+                + "silinder, "
+                + "epitel, "
+                + "kristal_jenis, "
+                + "kristal_bentuk, "
+                + "bakteri, "
+                + "bilirubin, "
+                + "urobilinogen, "
+                + "urobilin, "
+                + "nitrit) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        
+        // 1. Siapkan penampung string (gunakan StringBuilder atau ArrayList)
+        java.util.List<String> listReduksi = new java.util.ArrayList<>();
 
-try (PreparedStatement ps = kon.prepareStatement(sql)) {
-    ps.setString(1, id_daftar.getSelectedItem().toString()); // ID Pendaftaran
-    ps.setString(2, cmbWarna.getSelectedItem().toString());
-    ps.setString(3, cmbKejernihan.getSelectedItem().toString());
-    ps.setString(4, cmbBeratJenis.getSelectedItem().toString());
-    ps.setString(5, cmbReaksi.getSelectedItem().toString());
-    ps.setString(6, cmbProtein.getSelectedItem().toString());
-    
-    ps.setString(7, pos_PE.isSelected() ? "Positive" : "Negative"); // Protein Esbach
-    ps.setString(8, pos_PBJ.isSelected() ? "Positive" : "Negative"); // Protein Bence Jones
+        if (ru6.isSelected()) {
+            listReduksi.add("6.00");
+        }
+        if (ru12.isSelected()) {
+            listReduksi.add("12.00");
+        }
+        if (ru18.isSelected()) {
+            listReduksi.add("18.00");
+        }
+        if (ru22.isSelected()) {
+            listReduksi.add("22.00");
+        }
 
-    ps.setString(9, cmbReduksi.getSelectedItem().toString());
+        // 2. Gabungkan dengan tanda koma (contoh hasil: "6.00, 12.00")
+        String hasilReduksi4Porsi = String.join(", ", listReduksi);
 
-    ps.setString(10, pos_BK.isSelected() ? "Positive" : "Negative"); // Benda Keton
-    ps.setString(11, pos_DS.isSelected() ? "Positive" : "Negative"); // Darah Samar
-    ps.setString(12, pos_TK.isSelected() ? "Positive" : "Negative"); // Tes Kehamilan
+        // Opsional: Jika tidak ada yang dicentang, set null atau "-"
+        if (hasilReduksi4Porsi.isEmpty()) {
+            hasilReduksi4Porsi = null; // atau "-"
+        }
+        
+        try (PreparedStatement ps = kon.prepareStatement(sql)) {
+            ps.setString(1, id_daftar.getSelectedItem().toString()); // ID Pendaftaran
+            ps.setString(2, cmbWarna.getSelectedItem().toString());
+            ps.setString(3, cmbKejernihan.getSelectedItem().toString());
+            ps.setString(4, cmbBeratJenis.getSelectedItem().toString());
+            ps.setString(5, cmbReaksi.getSelectedItem().toString());
+            ps.setString(6, cmbProtein.getSelectedItem().toString());
+            ps.setString(7, pos_PE.isSelected() ? "Positive" : "Negative"); // Protein Esbach
+            ps.setString(8, pos_PBJ.isSelected() ? "Positive" : "Negative"); // Protein Bence Jones
+            ps.setString(9, cmbReduksi.getSelectedItem().toString());
+            ps.setString(10, hasilReduksi4Porsi);
+            ps.setString(11, pos_BK.isSelected() ? "Positive" : "Negative"); // Benda Keton
+            ps.setString(12, pos_DS.isSelected() ? "Positive" : "Negative"); // Darah Samar
+            ps.setString(13, pos_TK.isSelected() ? "Positive" : "Negative"); // Tes Kehamilan
+            ps.setString(14, cmbSendimenEritrosit.getSelectedItem().toString());
+            ps.setString(15, cmbLekosit.getSelectedItem().toString());
+            ps.setString(16, pos_S.isSelected() ? "Positive" : "Negative");
+            ps.setString(17, cmbEpitel.getSelectedItem().toString());
+            ps.setString(18, cmbKristal.getSelectedItem().toString());
+            ps.setString(19, cmbKristal2.getSelectedItem().toString());
+            ps.setString(20, cmbBakteri.getSelectedItem().toString());
+            ps.setString(21, cmbBilirubin.getSelectedItem().toString());
+            ps.setString(22, cmbUrobilinogen.getSelectedItem().toString());
+            ps.setString(23, cmbUrobilin.getSelectedItem().toString());
+            ps.setString(24, cmbNitrit.getSelectedItem().toString());
 
-    ps.setString(13, cmbSendimenEritrosit.getSelectedItem().toString());
-    ps.setString(14, cmbLekosit.getSelectedItem().toString());
-    ps.setString(15, pos_S.isSelected() ? "Positive" : "Negative");
+            ps.executeUpdate();
+            JOptionPane.showMessageDialog(null, "Data berhasil disimpan!");
+            tampilkanHasilUrineKeTabel();
+            resetFormUrin();
 
-    ps.setString(16, cmbEpitel.getSelectedItem().toString());
-    ps.setString(17, cmbKristal.getSelectedItem().toString());
-    ps.setString(18, cmbKristal2.getSelectedItem().toString());
-    
-    ps.setString(19, cmbBakteri.getSelectedItem().toString());
-    ps.setString(20, cmbBilirubin.getSelectedItem().toString());
-    ps.setString(21, cmbUrobilinogen.getSelectedItem().toString());
-    ps.setString(22, cmbUrobilin.getSelectedItem().toString());
-    ps.setString(23, cmbNitrit.getSelectedItem().toString());
-
-    ps.executeUpdate();
-    JOptionPane.showMessageDialog(null, "Data berhasil disimpan!");
-    tampilkanHasilUrineKeTabel();
-    resetFormUrin();
-    
-      ps.close();
-} catch (SQLException e) {
-    JOptionPane.showMessageDialog(null, "Gagal menyimpan: " + e.getMessage());
-}
+            ps.close();
+            } catch (SQLException e) {
+                JOptionPane.showMessageDialog(null, "Gagal menyimpan: " + e.getMessage());
+            }
     }//GEN-LAST:event_sv_urineActionPerformed
 
     private void sv_hematologiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sv_hematologiActionPerformed
@@ -5932,10 +5978,6 @@ try (PreparedStatement ps = kon.prepareStatement(sql)) {
     private javax.swing.JLabel hasil1;
     private javax.swing.JLabel hasil2;
     private javax.swing.JComboBox<String> id_daftar;
-    private javax.swing.JCheckBox jCheckBox1;
-    private javax.swing.JCheckBox jCheckBox2;
-    private javax.swing.JCheckBox jCheckBox3;
-    private javax.swing.JCheckBox jCheckBox4;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -6233,6 +6275,10 @@ try (PreparedStatement ps = kon.prepareStatement(sql)) {
     private javax.swing.JRadioButton rbtnVDRLPos;
     private javax.swing.JRadioButton rbtnWRNeg;
     private javax.swing.JRadioButton rbtnWRPos;
+    private javax.swing.JCheckBox ru12;
+    private javax.swing.JCheckBox ru18;
+    private javax.swing.JCheckBox ru22;
+    private javax.swing.JCheckBox ru6;
     private javax.swing.JButton sv_hasil;
     private javax.swing.JButton sv_hematologi;
     private javax.swing.JButton sv_kimia1;
@@ -6363,8 +6409,6 @@ public void resetFormUrin() {
     cmbReaksi.setSelectedIndex(0);
     cmbProtein.setSelectedIndex(0);
     cmbReduksi.setSelectedIndex(0);
-
-
     cmbSendimenEritrosit.setSelectedIndex(0);
     cmbLekosit.setSelectedIndex(0);
     cmbEpitel.setSelectedIndex(0);
@@ -6383,6 +6427,12 @@ public void resetFormUrin() {
     groupDarahSamar.clearSelection();
     groupTesKehamilan.clearSelection();
     groupSilinder.clearSelection();
+    
+    // Cek button
+    ru6.setSelected(false);
+    ru12.setSelected(false);
+    ru18.setSelected(false);
+    ru22.setSelected(false);
 }
 
 public void resetFormHematologi() {
@@ -6553,6 +6603,44 @@ private void tambahBarisJikaAda(DefaultTableModel model, String namaPemeriksaan,
 }
 
 public void tampilkanHasilUrineKeTabel() {
+//    // Ambil model tabel
+//    DefaultTableModel model = (DefaultTableModel) tb_rincian.getModel();
+//
+//    // Tambahkan baris hasil pemeriksaan satu per satu
+//    tambahBarisJikaAda(model,"Warna", cmbWarna.getSelectedItem().toString(), "Urine");
+//    tambahBarisJikaAda(model,"Kejernihan", cmbKejernihan.getSelectedItem().toString(), "Urine");
+//    tambahBarisJikaAda(model,"Berat Jenis", cmbBeratJenis.getSelectedItem().toString(), "Urine");
+//    tambahBarisJikaAda(model,"Reaksi", cmbReaksi.getSelectedItem().toString(), "Urine");
+//    tambahBarisJikaAda(model,"Protein", cmbProtein.getSelectedItem().toString(), "Urine");
+//    tambahBarisJikaAda(model,"Reduksi", cmbReduksi.getSelectedItem().toString(), "Urine");
+//    tambahBarisJikaAda(model,"Sendimen Eritrosit", cmbSendimenEritrosit.getSelectedItem().toString(), "Urine");
+//    tambahBarisJikaAda(model,"Lekosi", cmbLekosit.getSelectedItem().toString(), "Urine");
+//    tambahBarisJikaAda(model,"Epitel", cmbEpitel.getSelectedItem().toString(), "Urine");
+//    tambahBarisJikaAda(model,"Kristal Jenis", cmbKristal.getSelectedItem().toString(), "Urine");
+//    tambahBarisJikaAda(model,"Kristal Bentuk", cmbKristal2.getSelectedItem().toString(), "Urine");
+//    tambahBarisJikaAda(model,"Bakteri", cmbBakteri.getSelectedItem().toString(), "Urine");
+//    tambahBarisJikaAda(model,"Bilirubin", cmbBilirubin.getSelectedItem().toString(), "Urine");
+//    tambahBarisJikaAda(model,"Urobilinogen", cmbUrobilinogen.getSelectedItem().toString(), "Urine");
+//    tambahBarisJikaAda(model,"Urobilin", cmbUrobilin.getSelectedItem().toString(), "Urine");
+//    tambahBarisJikaAda(model,"Nitrit", cmbNitrit.getSelectedItem().toString(), "Urine");
+//
+//    // Contoh jika kamu pakai radio button untuk tes kehamilan
+//    String hasilPE = pos_PE.isSelected() ? "Positif" : neg_PE.isSelected() ? "Negatif" : "";
+//    String hasilPBJ = pos_PBJ.isSelected() ? "Positif" : neg_PBJ.isSelected() ? "Negatif" : "";
+//    String hasilBK = pos_BK.isSelected() ? "Positif" : neg_BK.isSelected() ? "Negatif" : "";
+//    String hasilDS = pos_DS.isSelected() ? "Positif" : neg_DS.isSelected() ? "Negatif" : "";
+//    String hasilTK = pos_TK.isSelected() ? "Positif" : neg_TK.isSelected() ? "Negatif" : "";
+//    String hasilS = pos_S.isSelected() ? "Positif" : neg_S.isSelected() ? "Negatif" : "";
+//    
+//    tambahBarisJikaAda(model,"Protein Esbach", hasilPE, "Urine");
+//    tambahBarisJikaAda(model,"Protein Esbach Jones", hasilPBJ, "Urine");
+//    tambahBarisJikaAda(model,"Benda Keton", hasilBK, "Urine");
+//    tambahBarisJikaAda(model,"Darah Samar", hasilDS, "Urine");
+//    tambahBarisJikaAda(model,"Tes Kehamilan", hasilTK, "Urine");
+//    tambahBarisJikaAda(model,"Silinder", hasilS, "Urine");
+//     
+
+
     // Ambil model tabel
     DefaultTableModel model = (DefaultTableModel) tb_rincian.getModel();
 
@@ -6588,7 +6676,17 @@ public void tampilkanHasilUrineKeTabel() {
     tambahBarisJikaAda(model,"Darah Samar", hasilDS, "Urine");
     tambahBarisJikaAda(model,"Tes Kehamilan", hasilTK, "Urine");
     tambahBarisJikaAda(model,"Silinder", hasilS, "Urine");
-     
+
+    // Tambahan untuk Checkbox Reduksi Urin 4 Porsi
+    java.util.List<String> listReduksi4Porsi = new java.util.ArrayList<>();
+    if (ru6.isSelected()) listReduksi4Porsi.add("6.00");
+    if (ru12.isSelected()) listReduksi4Porsi.add("12.00");
+    if (ru18.isSelected()) listReduksi4Porsi.add("18.00");
+    if (ru22.isSelected()) listReduksi4Porsi.add("22.00");
+    String hasilReduksi4Porsi = String.join(", ", listReduksi4Porsi);
+
+    tambahBarisJikaAda(model, "Reduksi Urin 4 Porsi", hasilReduksi4Porsi, "Urine");
+
 }
 
 public void tampilkanHasilHematologiKeTabel() {
