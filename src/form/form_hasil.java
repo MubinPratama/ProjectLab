@@ -5426,7 +5426,7 @@ private void loadLayanan() {
                 + "urobilinogen, "
                 + "urobilin, "
                 + "nitrit) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         
         // 1. Siapkan penampung string (gunakan StringBuilder atau ArrayList)
         java.util.List<String> listReduksi = new java.util.ArrayList<>();
@@ -5544,8 +5544,8 @@ private void loadLayanan() {
           try {
         String sql = "INSERT INTO hasil_serologi (id_pendaftaran, tpha, vdrl, wr, hbs_ag, anti_hbs, hbe_ag, anti_hbe, anti_hbc, anti_ha, " +
                 "afp, cea, igg, iga, igm, ige, widal_typhus_h, paratyphus_a_h, paratyphus_b_h, paratyphus_c_h, typhus_o, " +
-                "paratyphus_a_o, paratyphus_b_o, paratyphus_c_o, asto, crp, raf, t4, t3_uptake, fti, t3, tsh) " +
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                "paratyphus_a_o, paratyphus_b_o, asto, crp, raf, t4, t3_uptake, fti, t3, tsh) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         Connection kon = koneksi.koneksiDb();
         PreparedStatement ps = kon.prepareStatement(sql);
         ps.setString(1, id_daftar.getSelectedItem().toString());
@@ -5572,14 +5572,14 @@ private void loadLayanan() {
         ps.setString(22, cmbParatyphusAO.getSelectedItem().toString());
         ps.setString(23, cmbParatyphusBO.getSelectedItem().toString());
 //        ps.setString(24, cmbParatyphusCO.getSelectedItem().toString());
-        ps.setString(25, txtASTO.getText());
-        ps.setString(26, rbtnCRPNeg.isSelected() ? "Negative" : "Positive");
-        ps.setString(27, rbtnRAfNeg.isSelected() ? "Negative" : "Positive");
-        ps.setString(28, txtT4.getText());
-        ps.setString(29, txtT3Uptake.getText());
-        ps.setString(30, txtFTI.getText());
-        ps.setString(31, txtT3.getText());
-        ps.setString(32, txtTSH.getText());
+        ps.setString(24, txtASTO.getText());
+        ps.setString(25, rbtnCRPNeg.isSelected() ? "Negative" : "Positive");
+        ps.setString(26, rbtnRAfNeg.isSelected() ? "Negative" : "Positive");
+        ps.setString(27, txtT4.getText());
+        ps.setString(28, txtT3Uptake.getText());
+        ps.setString(29, txtFTI.getText());
+        ps.setString(30, txtT3.getText());
+        ps.setString(31, txtTSH.getText());
 
         ps.executeUpdate();
         JOptionPane.showMessageDialog(null, "Data serologi berhasil disimpan ke database!");
@@ -5653,12 +5653,41 @@ private void loadLayanan() {
          try {
         Connection kon = koneksi.koneksiDb(); // koneksi ke DB
         String sql = "INSERT INTO hasil_kimia2 (" +
-                "id_pendaftaran, gula_puasa, gula_postprandial, gula_sewaktu, gula_kurva_11, gula_kurva_16, " +
-                "toleransi_glukosa, toleransi_1jam, toleransi_2jam, toleransi_3jam, toleransi_2jam_ulang, " +
-                "ast_sgot, alt_sgpt, ldh, alfa_hbdh, reduksi, bd_keton, " +
-                "hba1c, cct, kreatinin_darah, kreatinin_urine, volume_urine_cct	, waktu_urine_cct, tinggi_badan_cct, berat_badan_cct, " +
-                "urea_clearance, ureum_darah, ureum_urine, volume_urine_cs, waktu_urine_cs, tinggi_badan_cs, berat_badan_cs, " +
-                "ck_cpk, gamma_gt, che) " +
+                "id_pendaftaran, "
+                + "gula_puasa, "
+                + "gula_postprandial,"
+                + " gula_sewaktu, "
+                + "gula_kurva_11, "
+                + "gula_kurva_16, " +
+                "toleransi_glukosa,"
+                + " toleransi_1jam,"
+                + " toleransi_2jam, "
+                + "toleransi_3jam, "
+                + "toleransi_2jam_ulang, " +
+                "ast_sgot, "
+                + "alt_sgpt, "
+                + "ldh, "
+                + "alfa_hbdh, "
+                + "reduksi, "
+                + "bd_keton, " +
+                "hba1c, "
+                + "cct, "
+                + "kreatinin_darah, "
+                + "kreatinin_urine, "
+                + "volume_urine_cct	"
+                + ", waktu_urine_cct,"
+                + " tinggi_badan_cct, "
+                + "berat_badan_cct, " +
+                "urea_clearance, "
+                + "ureum_darah, "
+                + "ureum_urine, "
+                + "volume_urine_cs, "
+                + "waktu_urine_cs, "
+                + "tinggi_badan_cs, "
+                + "berat_badan_cs, " +
+                "ck_cpk, "
+                + "gamma_gt, "
+                + "che) " +
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         PreparedStatement ps = kon.prepareStatement(sql);
